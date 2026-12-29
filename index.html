@@ -725,7 +725,67 @@ function pickLang(selected) {
     } catch (e) {}
   }
 
-  renderFilters();
+  const DELIVERY_DATA = {
+  duhok: { price: 3000, areas: ["ماڵتا (Malta)", "ماسیك (Masike)", "نزارکێ (Nizarke)", "زرکا (Zirka)", "سەنتەرێ باژێڕی (City Center)", "سێمێل (Semele)", "دۆمیز (Domiz)"] },
+  zakho: { price: 3000, areas: ["پرا دەلال (Pira Delal)", "سەنتەرێ زاخۆ (Zakho Center)", "بێدارێ (Bedare)", "باتێل (Batel)", "دەرکار (Darkar)"] },
+  amedi: { price: 5000, areas: ["سەنتەرێ ئامێدیێ (Amedi Center)", "دێرەلوک (Deralok)", "شێلادزێ (Shiladze)", "سرسەنگ (Sarsing)", "بامەرنێ (Bamarni)"] },
+  erbil: { price: 5000, areas: ["سەنتەر / قەڵا (Center)", "ئەمپایر (Empire)", "عنکاوا (Ankawa)", "دریم ستی (Dream City)", "شۆرش (Shorsh)", "گولان (Gulan)"] },
+  slemani: { price: 5000, areas: ["سەهۆڵەکە (Saholaka)", "بەختیاری (Bakhtiyari)", "ئازادی (Azadi)", "سەرچنار (Sarchinar)", "کەلار (Kalar)"] },
+  halabja: { price: 5000, areas: ["سەنتەرێ هەڵەبجە (Halabja Center)", "خورماڵ (Khurmal)", "سیروان (Sirwan)", "بیارە (Byara)"] },
+  kirkuk: { price: 5000, areas: ["ڕەحیماوا (Rahimawa)", "شورجە (Shorja)", "قادسیە (Qadisiya)", "ئازادی (Azadi)", "عەسکەری (Askari)"] },
+  mosul: { price: 5000, areas: ["الجانب الأيسر (Left Bank)", "الجانب الأيمن (Right Bank)", "الزهور (Al-Zuhur)", "تلعفر (Tal Afar)", "بعشيقة (Bashiqa)"] },
+  baghdad: { price: 5000, areas: ["المنصور (Mansour)", "الكرادة (Karrada)", "الجادرية (Jadriya)", "زيونة (Zayouna)", "الأعظمية (Adhamiyah)", "الكاظمية (Kadhimiya)", "الدورة (Dora)"] },
+  basra: { price: 5000, areas: ["العشار (Ashar)", "الجبيلة (Jubaila)", "الزبير (Zubair)", "أبي الخصيب (Abu Al-Khaseeb)"] },
+  najaf: { price: 5000, areas: ["المدينة القديمة (Old City)", "الكوفة (Kufa)", "حي السعد (Al-Saad)", "حي الأمير (Al-Ameer)"] },
+  karbala: { price: 5000, areas: ["المركز (Center)", "حي الحسين (Al-Hussein)", "حي العباس (Al-Abbas)", "الهندية (Al-Hindiya)"] },
+  babil: { price: 5000, areas: ["الحلة (Hillah)", "المسيب (Musayyib)", "المحاويل (Al-Mahawil)", "الهاشمية (Al-Hashimiya)"] },
+  diyala: { price: 5000, areas: ["بعقوبة (Baqubah)", "خانقين (Khanaqin)", "المقدادية (Al-Muqdadiyah)", "الخالص (Al-Khalis)"] },
+  salahaddin: { price: 5000, areas: ["تكريت (Tikrit)", "سامراء (Samarra)", "بيجي (Baiji)", "طوزخورماتو (Tuz Khurmatu)"] },
+  anbar: { price: 5000, areas: ["الرمادي (Ramadi)", "الفلوجة (Fallujah)", "هيت (Hit)", "القائم (Al-Qaim)"] },
+  wasit: { price: 5000, areas: ["الكوت (Kut)", "الحي (Al-Hai)", "النعمانية (Numaniyah)", "الصويرة (Suwayrah)"] },
+  dhiqar: { price: 5000, areas: ["الناصرية (Nasiriyah)", "الشطرة (Shatrah)", "سوق الشيوخ (Suq al-Shuyukh)", "الرفاعي (Rifai)"] },
+  maysan: { price: 5000, areas: ["العمارة (Amarah)", "علي الغربي (Ali al-Gharbi)", "الميمونة (Maymouna)", "قلعة صالح (Qalat Saleh)"] },
+  diwaniyah: { price: 5000, areas: ["الديوانية (Diwaniyah)", "عفك (Afak)", "الشامية (Shamiyah)", "الحمزة (Hamza)"] },
+  muthanna: { price: 5000, areas: ["السماوة (Samawah)", "الرميثة (Rumaitha)", "الخضر (Khidr)", "الوركاء (Warka)"] }
+};
+
+function initDelivery() {
+  const citySelect = document.getElementById("citySelect");
+  const areaSelect = document.getElementById("areaSelect");
+  const result = document.getElementById("deliveryResult");
+  if (!citySelect || !areaSelect || !result) return;
+
+  function render() {
+    const city = citySelect.value;
+    const entry = DELIVERY_DATA[city];
+    areaSelect.innerHTML = '<option value="">-- گەرەکێ هەلبژێرە --</option>';
+    if (!entry) {
+      result.textContent = "نرخێ گەهاندنێ: هەلبژێرە...";
+      window.selectedDeliveryFee = 0;
+      return;
+    }
+    entry.areas.forEach((area) => {
+      const opt = document.createElement("option");
+      opt.value = area;
+      opt.textContent = area;
+      areaSelect.appendChild(opt);
+    });
+    const feeText = entry.price.toLocaleString();
+    window.selectedDeliveryFee = entry.price;
+    result.textContent = `نرخێ گەهاندنێ: ${feeText} IQD`;
+  }
+
+  citySelect.addEventListener("change", render);
+  areaSelect.addEventListener("change", () => {
+    const entry = DELIVERY_DATA[citySelect.value];
+    if (!entry) return;
+    const feeText = entry.price.toLocaleString();
+    result.textContent = areaSelect.value
+      ? `گەهاندن بۆ ${areaSelect.value}: ${feeText} IQD`
+      : `نرخێ گەهاندنێ: ${feeText} IQD`;
+  });
+}
+initDelivery();
   renderProducts();
 </script>
 </body>
