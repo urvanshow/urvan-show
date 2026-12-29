@@ -325,20 +325,7 @@
   if (typeof renderOrders === "function") renderOrders();
   if (typeof renderCart === "function") renderCart();
  }
-  
-  );
-  if (toggleBtn && selected !== 'en') {
-    toggleBtn.click();
-  }
-}if (typeof setLang === "function") { setLang(next); }
-    else if (typeof applyLang === "function") { applyLang(next); }
-    else if (typeof changeLang === "function") { changeLang(next); }
 
-    if (typeof applyCartLang === "function") applyCartLang(next);
-    if (typeof renderProducts === "function") renderProducts();
-    if (typeof renderOrders === "function") renderOrders();
-    if (typeof renderCart === "function") renderCart();
-  }
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
   setTimeout(() => {
