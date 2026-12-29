@@ -178,7 +178,7 @@
     /* Modals */
     .modal-bg {
       display: none; position: fixed; inset: 0; background: rgba(2, 6, 17, 0.78);
-     z-index: 10000; align-items: center; justify-content: center; padding: 16px;
+      z-index: 10000; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
@@ -228,6 +228,144 @@
     .locked-note { margin-top: 8px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
     .rtl { direction: rtl; }
   </style>
+  <style id="urvanCheckoutStyle">
+    #cartModal,
+    #cartModal * {
+      box-sizing: border-box !important;
+    }
+    #cartModal .modal,
+    #cartModal .urvan-cart {
+      direction: rtl !important;
+      text-align: right !important;
+      background: #141517 !important;
+      color: #f3f4f6 !important;
+      border: 1px solid #26292e !important;
+      border-radius: 18px !important;
+      padding: 20px !important;
+      max-width: 560px !important;
+      width: 100% !important;
+      max-height: 88vh !important;
+      overflow-y: auto !important;
+      font-family: inherit !important;
+    }
+    #cartModal .urvan-fields {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 14px !important;
+      margin-top: 16px !important;
+    }
+    #cartModal .urvan-fields > div {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+    #cartModal .urvan-fields label {
+      display: block !important;
+      width: 100% !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      color: #e5e7eb !important;
+      margin: 0 !important;
+    }
+    #cartModal .urvan-fields input,
+    #cartModal .urvan-fields select,
+    #cartModal .urvan-fields textarea {
+      display: block !important;
+      width: 100% !important;
+      background: #1c1e22 !important;
+      color: #f9fafb !important;
+      border: 1px solid #32363e !important;
+      border-radius: 12px !important;
+      padding: 12px 14px !important;
+      font-size: 14px !important;
+      font-family: inherit !important;
+    }
+    #cartModal .urvan-fields textarea {
+      min-height: 92px !important;
+      resize: vertical !important;
+    }
+    #cartModal .urvan-fields input:focus,
+    #cartModal .urvan-fields select:focus,
+    #cartModal .urvan-fields textarea:focus {
+      outline: none !important;
+      border-color: #d92646 !important;
+    }
+    #cartModal .urvan-promo {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 10px !important;
+      width: 100% !important;
+    }
+    #cartModal .urvan-promo button {
+      flex: 0 0 auto !important;
+      height: 46px !important;
+      padding: 0 20px !important;
+      border-radius: 12px !important;
+      border: 1px solid #2b3a34 !important;
+      background: #1b2823 !important;
+      color: #e5e7eb !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+      white-space: nowrap !important;
+    }
+    #cartModal .urvan-promo input {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      height: 46px !important;
+    }
+    #cartModal .urvan-summary {
+      margin-top: 18px !important;
+      padding-top: 14px !important;
+      border-top: 1px solid #26292e !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+    #cartModal .urvan-summary .row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100% !important;
+      font-size: 14px !important;
+    }
+    #cartModal .urvan-summary .total {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      color: #22c55e !important;
+      padding-top: 6px !important;
+    }
+    #cartModal .cod-note {
+      font-size: 12px !important;
+      color: #9ca3af !important;
+      text-align: left !important;
+    }
+    #cartModal .urvan-submit {
+      display: block !important;
+      width: 100% !important;
+      margin-top: 14px !important;
+      padding: 14px 18px !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: #d62849 !important;
+      color: #ffffff !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      cursor: pointer !important;
+    }
+    #cartModal .urvan-close-secondary {
+      display: block !important;
+      width: 100% !important;
+      margin-top: 10px !important;
+      padding: 11px !important;
+      border-radius: 12px !important;
+      border: 1px solid #2f333c !important;
+      background: transparent !important;
+      color: #cbd5e1 !important;
+      cursor: pointer !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -267,13 +405,6 @@
   <div class="footer-note">© 2026 urvan.show</div>
 </footer>
 
-
-</div>
-
-  
-  
-   
-
 <!-- Language Picker Modal -->
 <div id="langModal" style="position:fixed;inset:0;background:rgba(5,12,28,0.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;">
   <div style="background:#0b1930;border:1px solid #1e3a5f;border-radius:20px;padding:32px 24px;width:100%;max-width:380px;text-align:center;color:#ffffff;font-family:sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
@@ -298,70 +429,79 @@
     </div>
   </div>
 </div>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
+  <div class="modal urvan-cart">
+    <div class="modal-head">
+      <h2 id="cartModalTitle">سەلە — urvan.show</h2>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <select id="cartLangSelect" onchange="setCartLang(this.value)" aria-label="Cart language">
+          <option value="ku">کوردی</option>
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+    </div>
+    <div id="cartItems"></div>
+
+    <div class="urvan-fields">
+      <h3>زانیاریێن گەهاندنێ</h3>
+
+      <label for="custName">ناڤێ تە</label>
+      <input id="custName" type="text" placeholder="ناڤێ تە">
+
+      <label for="custPhone">ژمارا مۆبایلێ</label>
+      <input id="custPhone" type="tel" placeholder="0751 140 2201">
+
+      <label for="custCity">باژێر</label>
+      <select id="custCity" onchange="renderCart()">
+        <option value="Duhok|3000" data-ku="دهۆک — 3,000 د.ع" data-ar="دهوك — 3,000 د.ع" data-en="Duhok — 3,000 IQD">دهۆک — 3,000 د.ع</option>
+        <option value="Erbil|5000" data-ku="هەولێر — 5,000 د.ع" data-ar="أربيل — 5,000 د.ع" data-en="Erbil — 5,000 IQD">هەولێر — 5,000 د.ع</option>
+        <option value="Sulaymaniyah|5000" data-ku="سلێمانی — 5,000 د.ع" data-ar="السليمانية — 5,000 د.ع" data-en="Sulaymaniyah — 5,000 IQD">سلێمانی — 5,000 د.ع</option>
+        <option value="Zakho|3000" data-ku="زاخۆ — 3,000 د.ع" data-ar="زاخو — 3,000 د.ع" data-en="Zakho — 3,000 IQD">زاخۆ — 3,000 د.ع</option>
+        <option value="Kirkuk|6000" data-ku="کەرکووک — 6,000 د.ع" data-ar="كركوك — 6,000 د.ع" data-en="Kirkuk — 6,000 IQD">کەرکووک — 6,000 د.ع</option>
+      </select>
+
+      <label for="custAddress">ناڤ و نیشان</label>
+      <input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
+
+      <label for="custNote">تێبینی (نە پێدڤییە)</label>
+      <textarea id="custNote" rows="3" placeholder="تێبینی..."></textarea>
+
+      <div class="urvan-promo">
+        <button type="button" onclick="applyPromo()">بکاربینە</button>
+        <input id="promoCode" type="text" placeholder="کۆدی بنڤیسە (ئەگەر هەبیت)">
+      </div>
+    </div>
+
+    <div class="urvan-summary">
+      <div class="row"><span>کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
+      <div class="row"><span>گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
+      <div class="row" id="discountRow" style="display:none;"><span>داشکاندن</span><span id="discountVal">0 د.ع</span></div>
+      <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
+      <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
+    </div>
+
+    <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
+    <div id="orderMessage"></div>
+    <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
+  </div>
+</div>
+
+<!-- Order History Modal -->
+<div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="historyTitle">Order History</h2>
+      <button class="close-btn" onclick="closeHistory()">&times;</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
 <script>
- function pickLang(selected) {
-  const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
-  window.currentLang = next;
-  localStorage.setItem("urvan_lang", next);
-  localStorage.setItem("lang", next);
-
-  const isLtr = next === "en";
-  document.documentElement.lang = next === "ku" ? "ku" : next;
-  document.documentElement.dir = isLtr ? "ltr" : "rtl";
-  document.body.dir = isLtr ? "ltr" : "rtl";
-
-  const modal = document.getElementById("langModal");
-  if (modal) modal.style.display = "none";
-
-  const cartSel = document.getElementById("cartLangSelect");
-  if (cartSel) cartSel.value = next;
-
-  if (typeof setLang === "function") { setLang(next); }
-  else if (typeof applyLang === "function") { applyLang(next); }
-  else if (typeof changeLang === "function") { changeLang(next); }
-
-  if (typeof applyCartLang === "function") applyCartLang(next);
-  if (typeof renderProducts === "function") renderProducts();
-  if (typeof renderOrders === "function") renderOrders();
-if (typeof renderCart === "function") renderCart();
-}
-function getDeliveryFeeIQD() {
-  const raw = cityEl ? String(cityEl.value || cityEl.selectedOptions?.[0]?.text || "") : "";
-  const match = raw.match(/([\d,]+)\s*د\.ع/);
-  if (match) return Number(match[1].replace(/,/g, "")) || 0;
-  if (raw.includes("هەولێر") || raw.includes("سلێمانی")) return 5000;
-  if (raw.includes("کەرکووک")) return 6000;
-  if (raw.includes("دهۆک") || raw.includes("زاخۆ")) return 3000;
-  return 0;
-}
-
-function updateCartTotals(discountIQD = 0) {
-  const subtotal = (Array.isArray(cart) ? cart : []).reduce(
-    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
-    0
-  );
-  const delivery = subtotal > 0 ? getDeliveryFeeIQD() : 0;
-  const discount = Number(discountIQD) || 0;
-  const total = Math.max(0, subtotal + delivery - discount);
-
-  const fmt = (n) => `${n.toLocaleString("en-US")} IQD`;
-const setText = (id, val) => {
-  const el = document.getElementById(id);
-  if (el) el.textContent = val;
-};
-
-setText("cartSubtotal", fmt(subtotal));
-setText("cartDelivery", fmt(delivery));
-setText("cartDiscount", fmt(discount));
-setText("cartTotal", fmt(total));
-if (typeof renderCart === "function") renderCart();
-  const subEl = document.querySelector("[data-subtotal], #subtotal");
-  const delEl = document.querySelector("[data-delivery], #delivery");
-  const totEl = document.querySelector("[data-total], #total");
-  if (subEl) subEl.textContent = fmt(subtotal);
-  if (delEl) delEl.textContent = fmt(delivery);
-  if (totEl) totEl.textContent = fmt(total);
-}
   let lang = "en";
   let currentCat = "All";
   let cart = [];
@@ -451,7 +591,7 @@ if (typeof renderCart === "function") renderCart();
   };
 
   const products = [
-{ id: 6, cat: "Watches", nameEn: " Black Watch", nameKu: "دەمژمێرا ڕەش", nameAr: "ساعة سوداء", price: 8000, img: "REPLACE_WITH_IMAGE_URL" },
+    { id: 6, cat: "Watches", nameEn: "Black Watch", nameKu: "دەمژمێرا ڕەش", nameAr: "ساعة سوداء", price: 8000, img: "REPLACE_WITH_IMAGE_URL" },
     { id: 2, cat: "Watches", nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 35000, img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80" },
     { id: 3, cat: "Watches", nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
     { id: 4, cat: "Bracelets", nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
@@ -470,28 +610,61 @@ if (typeof renderCart === "function") renderCart();
   function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
   function formatIQD(num) { return num.toLocaleString("en-US") + " IQD"; }
 
-  function toggleLang() {
-    lang = lang === "en" ? "ku" : (lang === "ku" ? "ar" : "en");
-    document.body.classList.toggle("rtl", lang !== "en");
+  function pickLang(selected) {
+    const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
+    window.currentLang = next;
+    lang = next;
+    localStorage.setItem("urvan_lang", next);
+    localStorage.setItem("lang", next);
+
+    const isLtr = next === "en";
+    document.documentElement.lang = next;
+    document.documentElement.dir = isLtr ? "ltr" : "rtl";
+    document.body.dir = isLtr ? "ltr" : "rtl";
+    document.body.classList.toggle("rtl", !isLtr);
+
+    const modal = document.getElementById("langModal");
+    if (modal) modal.style.display = "none";
+
+    const cartSel = document.getElementById("cartLangSelect");
+    if (cartSel) cartSel.value = next;
+
+    applyUIText();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  }
+
+  function applyUIText() {
     document.getElementById("langBtn").textContent = t("nextLabel");
     document.getElementById("heroSub").textContent = t("heroSub");
     document.getElementById("codBadge").textContent = t("codBadge");
     document.getElementById("cartLabel").textContent = t("cart");
     document.getElementById("historyBtn").textContent = t("orders");
     document.getElementById("cartModalTitle").textContent = t("yourCart");
-    document.getElementById("historyTitle").textContent = t("orderHistory");
+    const hTitle = document.getElementById("historyTitle");
+    if (hTitle) hTitle.textContent = t("orderHistory");
     document.getElementById("custName").placeholder = t("name");
     document.getElementById("custPhone").placeholder = t("phone");
     const cityEl = document.getElementById("custCity");
-if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
+    if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
     document.getElementById("orderBtn").textContent = t("placeOrder");
     document.getElementById("footerCredit").textContent = t("footerCredit");
+  }
+
+  function toggleLang() {
+    lang = lang === "en" ? "ku" : (lang === "ku" ? "ar" : "en");
+    window.currentLang = lang;
+    document.body.classList.toggle("rtl", lang !== "en");
+    applyUIText();
     renderFilters();
     renderProducts();
+    renderCart();
   }
 
   function renderFilters() {
     const el = document.getElementById("filters");
+    if (!el) return;
     el.innerHTML = categories.map(c =>
       `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`
     ).join("");
@@ -505,6 +678,7 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
 
   function renderProducts() {
     const grid = document.getElementById("productGrid");
+    if (!grid) return;
     const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
     grid.innerHTML = list.map(p => `
       <div class="card">
@@ -520,6 +694,7 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
 
   function addToCart(id) {
     const item = products.find(p => p.id === id);
+    if (!item) return;
     cart.push(item);
     document.getElementById("cartCount").textContent = cart.length;
     const btn = document.getElementById("add-" + id);
@@ -533,78 +708,84 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
     }
   }
 
-function openCart() {
-  const orderMsg = document.getElementById("orderMessage");
-  if (orderMsg) orderMsg.innerHTML = "";
-  const checkoutForm = document.getElementById("checkoutForm");
-  if (checkoutForm) checkoutForm.style.display = "block";
-  renderCart();
-  const modal = document.getElementById("cartModal");
-  if (modal) modal.classList.add("open");
-}
-
-function renderCart() {}
-function syncCheckoutSummary(discountIQD = 0) {
-  const items = Array.isArray(cart) ? cart : [];
-function getDeliveryFee() {
-  const citySelect = document.querySelector("#custCity, select");
-  const cityVal = citySelect ? String(citySelect.value || citySelect.selectedOptions?.[0]?.text || "") : "";
-  const feeMatch = cityVal.match(/([\d,]+)\s*د\.ع/);
-  if (feeMatch) return Number(feeMatch[1].replace(/,/g, "")) || 0;
-  if (cityVal.includes("دهۆک") || cityVal.includes("زاخۆ")) return 3000;
-  if (cityVal.includes("کەرکووک")) return 6000;
-  if (cityVal.includes("هەولێر") || cityVal.includes("سلێمانی")) return 5000;
-  return 0;
-}
-function getDeliveryFee() {
-  const cityEl = document.getElementById("custCity");
-  if (!cityEl || !cityEl.value) return 0;
-  return Number(cityEl.value.split("|")[1]) || 0;
-}
-
-function renderCart() {
-  const box = document.getElementById("cartItems");
-  const totalEl = document.getElementById("cartTotal");
-  if (!box) return;
-
-  const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
-  const unit = lang === "en" ? "IQD" : "د.ع";
-  const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-
-  if (!Array.isArray(cart) || cart.length === 0) {
-    box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-    setText("subtotalVal", fmt(0));
-    setText("deliveryVal", fmt(0));
-    setText("discountVal", fmt(0));
-    if (totalEl) totalEl.textContent = fmt(0);
-    return;
+  function getDeliveryFee() {
+    const cityEl = document.getElementById("custCity");
+    if (!cityEl || !cityEl.value) return 0;
+    return Number(cityEl.value.split("|")[1]) || 0;
   }
 
-  const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
-  const delivery = getDeliveryFee();
-  const discount = Number(window.promoDiscountIQD || 0);
-  const grandTotal = Math.max(0, subtotal + delivery - discount);
+  function renderCart() {
+    const box = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    if (!box) return;
 
-  box.innerHTML = cart.map((i, idx) => `
-    <div class="cart-item">
-      <span>${pName(i)}</span>
-      <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-    </div>`
-  ).join("");
+    const currentLang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : lang;
+    const unit = currentLang === "en" ? "IQD" : "د.ع";
+    const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
 
-  setText("subtotalVal", fmt(subtotal));
-  setText("deliveryVal", fmt(delivery));
-  setText("discountVal", fmt(discount));
-  if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
-}
+    if (!Array.isArray(cart) || cart.length === 0) {
+      box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
+      setText("subtotalVal", fmt(0));
+      setText("deliveryVal", fmt(0));
+      setText("discountVal", fmt(0));
+      if (totalEl) totalEl.textContent = fmt(0);
+      return;
+    }
+
+    const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+    const delivery = getDeliveryFee();
+    const discount = Number(window.promoDiscountIQD || 0);
+    const grandTotal = Math.max(0, subtotal + delivery - discount);
+
+    box.innerHTML = cart.map((i, idx) => `
+      <div class="cart-item">
+        <span>${pName(i)}</span>
+        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
+      </div>`
+    ).join("");
+
+    setText("subtotalVal", fmt(subtotal));
+    setText("deliveryVal", fmt(delivery));
+    setText("discountVal", fmt(discount));
+    if (totalEl) totalEl.textContent = fmt(grandTotal);
+  }
 
   function removeItem(idx) {
     cart.splice(idx, 1);
     document.getElementById("cartCount").textContent = cart.length;
+    renderCart();
+  }
+
+  function setCartLang(selectedLang) {
+    const normalized = ["ku", "ar", "en"].includes(selectedLang) ? selectedLang : "ku";
+    window.currentLang = normalized;
+    lang = normalized;
+    localStorage.setItem("lang", normalized);
+    const sel = document.getElementById("cartLangSelect");
+    if (sel) sel.value = normalized;
+    renderCart();
+  }
+
+  function openCart() {
+    const orderMsg = document.getElementById("orderMessage");
+    if (orderMsg) orderMsg.innerHTML = "";
+    const saved = (window.currentLang || localStorage.getItem("lang") || "ku").toLowerCase();
+    setCartLang(saved.startsWith("ar") ? "ar" : saved.startsWith("en") ? "en" : "ku");
+    renderCart();
+    const modal = document.getElementById("cartModal");
+    if (modal) modal.classList.add("open");
+  }
+
+  function closeCart() {
+    const modal = document.getElementById("cartModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  function applyPromo() {
     renderCart();
   }
 
@@ -629,30 +810,28 @@ function renderCart() {
 
     const payload = { action: "create", orderId, date, name, phone, city, items: itemsText, total: formatIQD(total) };
 
-    try {
-      await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-    } catch (e) {}
+    if (typeof SCRIPT_URL !== "undefined") {
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
 
     const orders = getOrders();
     orders.unshift({ ...payload, status: "Pending" });
     saveOrders(orders);
 
     cart = [];
-const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
-const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
-setText("cartCount", "0");
-setVal("custName", "");
-setVal("custPhone", "");
-setVal("custCity", "");
-setHtml("cartItems", "");
-setText("cartTotal", "");
-const formEl = document.getElementById("checkoutForm");
-if (formEl) formEl.style.display = "none";
+    document.getElementById("cartCount").textContent = "0";
+    document.getElementById("custName").value = "";
+    document.getElementById("custPhone").value = "";
+    document.getElementById("custAddress").value = "";
+    document.getElementById("custNote").value = "";
+    renderCart();
+
     document.getElementById("orderMessage").innerHTML = `
       <div class="status-box">
         <strong>${t("pendingMsg")}</strong><br/>
@@ -663,22 +842,23 @@ if (formEl) formEl.style.display = "none";
     btn.textContent = t("placeOrder");
   }
 
- async function openHistory() {
-  const modal = document.getElementById("historyModal");
-  if (!modal) return;
-  modal.classList.add("open");
-  renderHistory();
-  await syncStatuses();
-  renderHistory();
-}
-function closeHistory() {
-  const modal = document.getElementById("historyModal");
-  if (modal) modal.classList.remove("open");
-}
+  async function openHistory() {
+    const modal = document.getElementById("historyModal");
+    if (!modal) return;
+    modal.classList.add("open");
+    renderHistory();
+    await syncStatuses();
+    renderHistory();
+  }
+
+  function closeHistory() {
+    const modal = document.getElementById("historyModal");
+    if (modal) modal.classList.remove("open");
+  }
 
   async function syncStatuses() {
     const orders = getOrders();
-    if (orders.length === 0) return;
+    if (orders.length === 0 || typeof SCRIPT_URL === "undefined") return;
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -696,7 +876,8 @@ function closeHistory() {
   }
 
   function renderHistory() {
-    const list = document.getElementById("historyList");if (!list) return;
+    const list = document.getElementById("historyList");
+    if (!list) return;
     const orders = getOrders().filter(o => o.status !== "Cancelled");
     saveOrders(orders);
     if (orders.length === 0) {
@@ -732,6 +913,7 @@ function closeHistory() {
       saveOrders(orders);
     }
     renderHistory();
+    if (typeof SCRIPT_URL === "undefined") return;
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -748,290 +930,15 @@ function closeHistory() {
     } catch (e) {}
   }
 
-  const DELIVERY_DATA = {
-  duhok: { price: 3000, areas: ["ماڵتا (Malta)", "ماسیك (Masike)", "نزارکێ (Nizarke)", "زرکا (Zirka)", "سەنتەرێ باژێڕی (City Center)", "سێمێل (Semele)", "دۆمیز (Domiz)"] },
-  zakho: { price: 3000, areas: ["پرا دەلال (Pira Delal)", "سەنتەرێ زاخۆ (Zakho Center)", "بێدارێ (Bedare)", "باتێل (Batel)", "دەرکار (Darkar)"] },
-  amedi: { price: 5000, areas: ["سەنتەرێ ئامێدیێ (Amedi Center)", "دێرەلوک (Deralok)", "شێلادزێ (Shiladze)", "سرسەنگ (Sarsing)", "بامەرنێ (Bamarni)"] },
-  erbil: { price: 5000, areas: ["سەنتەر / قەڵا (Center)", "ئەمپایر (Empire)", "عنکاوا (Ankawa)", "دریم ستی (Dream City)", "شۆرش (Shorsh)", "گولان (Gulan)"] },
-  slemani: { price: 5000, areas: ["سەهۆڵەکە (Saholaka)", "بەختیاری (Bakhtiyari)", "ئازادی (Azadi)", "سەرچنار (Sarchinar)", "کەلار (Kalar)"] },
-  halabja: { price: 5000, areas: ["سەنتەرێ هەڵەبجە (Halabja Center)", "خورماڵ (Khurmal)", "سیروان (Sirwan)", "بیارە (Byara)"] },
-  kirkuk: { price: 5000, areas: ["ڕەحیماوا (Rahimawa)", "شورجە (Shorja)", "قادسیە (Qadisiya)", "ئازادی (Azadi)", "عەسکەری (Askari)"] },
-  mosul: { price: 5000, areas: ["الجانب الأيسر (Left Bank)", "الجانب الأيمن (Right Bank)", "الزهور (Al-Zuhur)", "تلعفر (Tal Afar)", "بعشيقة (Bashiqa)"] },
-  baghdad: { price: 5000, areas: ["المنصور (Mansour)", "الكرادة (Karrada)", "الجادرية (Jadriya)", "زيونة (Zayouna)", "الأعظمية (Adhamiyah)", "الكاظمية (Kadhimiya)", "الدورة (Dora)"] },
-  basra: { price: 5000, areas: ["العشار (Ashar)", "الجبيلة (Jubaila)", "الزبير (Zubair)", "أبي الخصيب (Abu Al-Khaseeb)"] },
-  najaf: { price: 5000, areas: ["المدينة القديمة (Old City)", "الكوفة (Kufa)", "حي السعد (Al-Saad)", "حي الأمير (Al-Ameer)"] },
-  karbala: { price: 5000, areas: ["المركز (Center)", "حي الحسين (Al-Hussein)", "حي العباس (Al-Abbas)", "الهندية (Al-Hindiya)"] },
-  babil: { price: 5000, areas: ["الحلة (Hillah)", "المسيب (Musayyib)", "المحاويل (Al-Mahawil)", "الهاشمية (Al-Hashimiya)"] },
-  diyala: { price: 5000, areas: ["بعقوبة (Baqubah)", "خانقين (Khanaqin)", "المقدادية (Al-Muqdadiyah)", "الخالص (Al-Khalis)"] },
-  salahaddin: { price: 5000, areas: ["تكريت (Tikrit)", "سامراء (Samarra)", "بيجي (Baiji)", "طوزخورماتو (Tuz Khurmatu)"] },
-  anbar: { price: 5000, areas: ["الرمادي (Ramadi)", "الفلوجة (Fallujah)", "هيت (Hit)", "القائم (Al-Qaim)"] },
-  wasit: { price: 5000, areas: ["الكوت (Kut)", "الحي (Al-Hai)", "النعمانية (Numaniyah)", "الصويرة (Suwayrah)"] },
-  dhiqar: { price: 5000, areas: ["الناصرية (Nasiriyah)", "الشطرة (Shatrah)", "سوق الشيوخ (Suq al-Shuyukh)", "الرفاعي (Rifai)"] },
-  maysan: { price: 5000, areas: ["العمارة (Amarah)", "علي الغربي (Ali al-Gharbi)", "الميمونة (Maymouna)", "قلعة صالح (Qalat Saleh)"] },
-  diwaniyah: { price: 5000, areas: ["الديوانية (Diwaniyah)", "عفك (Afak)", "الشامية (Shamiyah)", "الحمزة (Hamza)"] },
-  muthanna: { price: 5000, areas: ["السماوة (Samawah)", "الرميثة (Rumaitha)", "الخضر (Khidr)", "الوركاء (Warka)"] }
-};
-
-function initDelivery() {
-  const citySelect = document.getElementById("citySelect");
-  const areaSelect = document.getElementById("areaSelect");
-  const result = document.getElementById("deliveryResult");
-  if (!citySelect || !areaSelect || !result) return;
-
-  function render() {
-    const city = citySelect.value;
-    const entry = DELIVERY_DATA[city];
-    areaSelect.innerHTML = '<option value="">-- گەرەکێ هەلبژێرە --</option>';
-    if (!entry) {
-      result.textContent = "نرخێ گەهاندنێ: هەلبژێرە...";
-      window.selectedDeliveryFee = 0;
-      return;
-    }
-    entry.areas.forEach((area) => {
-      const opt = document.createElement("option");
-      opt.value = area;
-      opt.textContent = area;
-      areaSelect.appendChild(opt);
-    });
-    const feeText = entry.price.toLocaleString();
-    window.selectedDeliveryFee = entry.price;
-    result.textContent = `نرخێ گەهاندنێ: ${feeText} IQD`;
-  }
-
-  citySelect.addEventListener("change", render);
-  areaSelect.addEventListener("change", () => {
-    const entry = DELIVERY_DATA[citySelect.value];
-    if (!entry) return;
-    const feeText = entry.price.toLocaleString();
-    result.textContent = areaSelect.value
-      ? `گەهاندن بۆ ${areaSelect.value}: ${feeText} IQD`
-      : `نرخێ گەهاندنێ: ${feeText} IQD`;
-  });
-}
-initDelivery();
+  renderFilters();
   renderProducts();
- function setCartLang(lang) {
-  const normalized = ["ku", "ar", "en"].includes(lang) ? lang : "ku";
-  window.currentLang = normalized;
-  localStorage.setItem("lang", normalized);
-  const sel = document.getElementById("cartLangSelect");
-  if (sel) sel.value = normalized;
-  if (typeof applyCartLang === "function") applyCartLang(normalized);
-  if (typeof renderCart === "function") renderCart();
-}
-function openCart() {
-  const saved = (window.currentLang || localStorage.getItem("lang") || "ku").toLowerCase();
-  setCartLang(saved.startsWith("ar") ? "ar" : saved.startsWith("en") ? "en" : "ku");
-  const modal = document.getElementById("cartModal");
-  if (modal) modal.classList.add("open");
-}
-function closeCart() {
-  const modal = document.getElementById("cartModal");
-  if (modal) modal.classList.remove("open");
-}
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("wave-out");
+    }, 1700);
+  });
 </script>
-<div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
-  <div class="modal urvan-cart">
-    <div class="modal-head">
-        <h2 id="cartModalTitle">سەلە — urvan.show</h2>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <select id="cartLangSelect" onchange="setCartLang(this.value)" aria-label="Cart language">
-            <option value="ku">کوردی</option>
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-          </select>
-          <button class="close-btn" onclick="closeCart()">&times;</button>
-        </div>
-      </div>
-    <div id="cartItems"></div>
-
-    <div class="urvan-fields">
-      <h3>زانیاریێن گەهاندنێ</h3>
-
-      <label for="custName">ناڤێ تە</label>
-      <input id="custName" type="text" placeholder="ناڤێ تە">
-
-      <label for="custPhone">ژمارا مۆبایلێ</label>
-      <input id="custPhone" type="tel" placeholder="0751 140 2201">
-
-      <label for="custCity">باژێر</label>
-     <select id="custCity" onchange="renderCart()">
-        <option value="Duhok|3000" data-ku="دهۆک — 3,000 د.ع" data-ar="دهوك — 3,000 د.ع" data-en="Duhok — 3,000 IQD">دهۆک — 3,000 د.ع</option>
-     <option value="Erbil|5000" data-ku="هەولێر — 5,000 د.ع" data-ar="أربيل — 5,000 د.ع" data-en="Erbil — 5,000 IQD">هەولێر — 5,000 د.ع</option>
-<option value="Sulaymaniyah|5000" data-ku="سلێمانی — 5,000 د.ع" data-ar="السليمانية — 5,000 د.ع" data-en="Sulaymaniyah — 5,000 IQD">سلێمانی — 5,000 د.ع</option>
-<option value="Zakho|3000" data-ku="زاخۆ — 3,000 د.ع" data-ar="زاخو — 3,000 د.ع" data-en="Zakho — 3,000 IQD">زاخۆ — 3,000 د.ع</option>
-<option value="Kirkuk|6000" data-ku="کەرکووک — 6,000 د.ع" data-ar="كركوك — 6,000 د.ع" data-en="Kirkuk — 6,000 IQD">کەرکووک — 6,000 د.ع</option>
-      </select>
-
-      <label for="custAddress">ناڤ و نیشان</label>
-      <input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
-
-      <label for="custNote">تێبینی (نە پێدڤییە)</label>
-      <textarea id="custNote" rows="3" placeholder="تێبینی..."></textarea>
-
-      <div class="urvan-promo">
-        <button type="button" onclick="applyPromo()">بکاربینە</button>
-        <input id="promoCode" type="text" placeholder="کۆدی بنڤیسە (ئەگەر هەبیت)">
-      </div>
-    </div>
-
-    <div class="urvan-summary">
-      <div class="row"><span>کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
-      <div class="row"><span>گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
-      <div class="row" id="discountRow" style="display:none;"><span>داشکاندن</span><span id="discountVal">0 د.ع</span></div>
-      <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
-      <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
-    </div>
-
-    <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
-    <div id="orderMessage"></div>
-    <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
-  </div>
-</div>
 </body>
-</html><script>
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    const splash = document.getElementById("splash");
-    if (splash) splash.classList.add("wave-out");
-  }, 1700);
-});
-</script>
-<style id="urvanCheckoutStyle">
-  #cartModal,
-  #cartModal * {
-    box-sizing: border-box !important;
-  }
-  #cartModal .modal,
-  #cartModal .urvan-cart {
-    direction: rtl !important;
-    text-align: right !important;
-    background: #141517 !important;
-    color: #f3f4f6 !important;
-    border: 1px solid #26292e !important;
-    border-radius: 18px !important;
-    padding: 20px !important;
-    max-width: 560px !important;
-    width: 100% !important;
-    max-height: 88vh !important;
-    overflow-y: auto !important;
-    font-family: inherit !important;
-  }
-  #cartModal .urvan-fields {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    margin-top: 16px !important;
-  }
-  #cartModal .urvan-fields > div {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 6px !important;
-    width: 100% !important;
-  }
-  #cartModal .urvan-fields label {
-    display: block !important;
-    width: 100% !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #e5e7eb !important;
-    margin: 0 !important;
-  }
-  #cartModal .urvan-fields input,
-  #cartModal .urvan-fields select,
-  #cartModal .urvan-fields textarea {
-    display: block !important;
-    width: 100% !important;
-    background: #1c1e22 !important;
-    color: #f9fafb !important;
-    border: 1px solid #32363e !important;
-    border-radius: 12px !important;
-    padding: 12px 14px !important;
-    font-size: 14px !important;
-    font-family: inherit !important;
-  }
-  #cartModal .urvan-fields textarea {
-    min-height: 92px !important;
-    resize: vertical !important;
-  }
-  #cartModal .urvan-fields input:focus,
-  #cartModal .urvan-fields select:focus,
-  #cartModal .urvan-fields textarea:focus {
-    outline: none !important;
-    border-color: #d92646 !important;
-  }
-  #cartModal .urvan-promo {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 10px !important;
-    width: 100% !important;
-  }
-  #cartModal .urvan-promo button {
-    flex: 0 0 auto !important;
-    height: 46px !important;
-    padding: 0 20px !important;
-    border-radius: 12px !important;
-    border: 1px solid #2b3a34 !important;
-    background: #1b2823 !important;
-    color: #e5e7eb !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    white-space: nowrap !important;
-  }
-  #cartModal .urvan-promo input {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    height: 46px !important;
-  }
-  #cartModal .urvan-summary {
-    margin-top: 18px !important;
-    padding-top: 14px !important;
-    border-top: 1px solid #26292e !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 10px !important;
-  }
-  #cartModal .urvan-summary .row {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    width: 100% !important;
-    font-size: 14px !important;
-  }
-  #cartModal .urvan-summary .total {
-    font-size: 20px !important;
-    font-weight: 700 !important;
-    color: #22c55e !important;
-    padding-top: 6px !important;
-  }
-  #cartModal .cod-note {
-    font-size: 12px !important;
-    color: #9ca3af !important;
-    text-align: left !important;
-  }
-  #cartModal .urvan-submit {
-    display: block !important;
-    width: 100% !important;
-    margin-top: 14px !important;
-    padding: 14px 18px !important;
-    border: 0 !important;
-    border-radius: 999px !important;
-    background: #d62849 !important;
-    color: #ffffff !important;
-    font-size: 15px !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-  }
-  #cartModal .urvan-close-secondary {
-    display: block !important;
-    width: 100% !important;
-    margin-top: 10px !important;
-    padding: 11px !important;
-    border-radius: 12px !important;
-    border: 1px solid #2f333c !important;
-    background: transparent !important;
-    color: #cbd5e1 !important;
-    cursor: pointer !important;
-  }
-</style>
+</html>
