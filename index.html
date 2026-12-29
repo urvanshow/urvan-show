@@ -6,24 +6,28 @@
   <title>urvan.show | Watches & Accessories</title>
   <style>
     :root {
-      --bg: #0e0e11;
-      --card: #18181d;
-      --text: #f5f5f7;
-      --muted: #9a9aa5;
-      --accent: #d4af37;
+      --bg: #050b18;
+      --card: #0c1730;
+      --text: #f0f6ff;
+      --muted: #8fa6c9;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
       --green: #22c55e;
       --red: #ef4444;
-      --border: #2a2a32;
+      --border: #1e325c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 60px; }
+    body {
+      background: radial-gradient(circle at top, #0f244d 0%, var(--bg) 52%);
+      color: var(--text); min-height: 100vh; padding-bottom: 60px;
+    }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(14,14,17,0.92); backdrop-filter: blur(10px);
+      background: rgba(5, 11, 24, 0.9); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent); }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.6px; color: #60a5fa; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     button {
       cursor: pointer; border: none; border-radius: 10px; font-weight: 600;
@@ -31,23 +35,52 @@
     }
     button:active { transform: scale(0.97); }
     .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.08); color: var(--text); border: 1px solid var(--border);
       padding: 8px 12px; font-size: 0.85rem;
     }
     .btn-cart {
-      background: var(--accent); color: #111; padding: 8px 14px; font-size: 0.85rem;
+      background: var(--accent); color: #fff; padding: 8px 14px; font-size: 0.85rem;
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
-    .hero { text-align: center; padding: 40px 20px 24px; max-width: 720px; margin: 0 auto; }
-    .hero h1 { font-size: 2rem; margin-bottom: 10px; }
-    .hero p { color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+
+    /* Hero Banner with urvan.show background */
+    .hero {
+      position: relative; overflow: hidden;
+      text-align: center; padding: 64px 20px 44px;
+      max-width: 1050px; margin: 18px auto 10px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #0b1f47 0%, #061024 60%, #102a5c 100%);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .hero::before {
+      content: "URVAN.SHOW";
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(3.4rem, 11vw, 7.5rem);
+      font-weight: 900; letter-spacing: 0.1em;
+      color: rgba(59, 130, 246, 0.11);
+      white-space: nowrap; pointer-events: none; user-select: none;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 900; letter-spacing: 0.5px; margin-bottom: 10px;
+      background: linear-gradient(90deg, #e0f2fe, #60a5fa, #3b82f6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
     .badge {
-      display: inline-block; margin-top: 12px; padding: 6px 12px;
-      border-radius: 999px; background: #1f1f26; border: 1px solid var(--border);
-      font-size: 0.8rem; color: var(--accent);
+      display: inline-block; margin-top: 16px; padding: 7px 14px;
+      border-radius: 999px; background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      font-size: 0.82rem; color: #93c5fd; font-weight: 600;
     }
-    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 12px 16px 24px; }
-    .filter-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; font-size: 0.88rem; }
-    .filter-btn.active { background: var(--accent); color: #111; border-color: var(--accent); }
+
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 18px 16px 24px; }
+    .filter-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 16px; font-size: 0.88rem; }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px var(--accent-glow); }
+
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px; max-width: 1050px; margin: 0 auto; padding: 0 16px;
@@ -55,26 +88,30 @@
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.18s, border-color 0.2s;
     }
-    .card img { width: 100%; height: 190px; object-fit: cover; background: #222; }
+    .card:hover { transform: translateY(-3px); border-color: #3b82f6; }
+    .card img { width: 100%; height: 190px; object-fit: cover; background: #0f1d38; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-weight: 700; font-size: 1rem; }
-    .card-price { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+    .card-price { color: #60a5fa; font-weight: 700; font-size: 0.96rem; }
     .btn-add {
       margin-top: auto; width: 100%; padding: 10px;
-      background: #272730; color: var(--text); border: 1px solid var(--border);
+      background: #14264a; color: var(--text); border: 1px solid var(--border);
     }
+    .btn-add:hover { background: #1d3566; }
     .btn-add.added { background: var(--green); color: #052e16; border-color: var(--green); }
 
     /* Modals */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; position: fixed; inset: 0; background: rgba(2, 6, 17, 0.78);
       z-index: 50; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
       width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .close-btn { background: transparent; color: var(--muted); font-size: 1.4rem; padding: 2px 6px; }
@@ -85,11 +122,13 @@
     .input {
       width: 100%; padding: 11px 12px; margin-top: 8px;
       border-radius: 10px; border: 1px solid var(--border);
-      background: #0f0f13; color: var(--text); font-size: 0.92rem;
+      background: #071022; color: var(--text); font-size: 0.92rem;
     }
+    .input:focus { outline: none; border-color: var(--accent); }
     .btn-submit {
       width: 100%; padding: 12px; margin-top: 14px;
-      background: var(--accent); color: #111; font-size: 0.95rem;
+      background: var(--accent); color: #fff; font-size: 0.95rem;
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
     .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .status-box {
@@ -99,13 +138,13 @@
     }
     .order-card {
       border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      margin-bottom: 10px; background: #121216;
+      margin-bottom: 10px; background: #071022;
     }
     .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .pill {
       font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-    .pill.Pending { background: rgba(212,175,55,0.2); color: var(--accent); }
+    .pill.Pending { background: rgba(59,130,246,0.22); color: #93c5fd; }
     .pill.Approved { background: rgba(34,197,94,0.2); color: var(--green); }
     .pill.Cancelled { background: rgba(239,68,68,0.2); color: var(--red); }
     .btn-cancel {
@@ -129,9 +168,11 @@
 </header>
 
 <section class="hero">
-  <h1 id="heroTitle">Style That Speaks.</h1>
-  <p id="heroSub">Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.</p>
-  <span class="badge" id="codBadge">Cash on Delivery Available</span>
+  <div class="hero-content">
+    <h1>urvan.show</h1>
+    <p id="heroSub">Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.</p>
+    <span class="badge" id="codBadge">Cash on Delivery Available</span>
+  </div>
 </section>
 
 <div class="filters" id="filters"></div>
@@ -145,7 +186,7 @@
       <button class="close-btn" onclick="closeCart()">×</button>
     </div>
     <div id="cartItems"></div>
-    <div id="cartTotal" style="font-weight:700; margin:12px 0; color:var(--accent);"></div>
+    <div id="cartTotal" style="font-weight:700; margin:12px 0; color:#60a5fa;"></div>
 
     <div id="checkoutForm">
       <input class="input" id="custName" type="text" placeholder="Full Name" />
@@ -171,46 +212,128 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFp05f8F-j31df5J0B3xVw2a_o42GlWIfQ730-iDhocF0pF702PzKeRv2I6s5VSqJ9/exec";
 
-  let lang = "en";
+  let lang = "en"; // cycles: "en" -> "ku" -> "ar"
   let currentCat = "All";
   let cart = [];
 
+  const i18n = {
+    en: {
+      nextLabel: "بادینی",
+      heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.",
+      codBadge: "Cash on Delivery Available",
+      cart: "Cart",
+      orders: "Orders",
+      yourCart: "Your Cart",
+      orderHistory: "Order History",
+      name: "Full Name",
+      phone: "Phone Number",
+      city: "City / Address",
+      placeOrder: "Place Order (Cash on Delivery)",
+      addToCart: "Add to Cart",
+      added: "Added! ✓",
+      emptyCart: "Your cart is empty.",
+      total: "Total: ",
+      sending: "Sending...",
+      pendingMsg: "Your order is pending, you have to wait!",
+      orderIdLabel: "Order ID:",
+      noOrders: "No orders yet.",
+      cancelOrder: "Cancel Order",
+      cancelling: "Cancelling...",
+      approvedLock: "Approved — Cannot cancel",
+      cancelled: "Cancelled",
+      alreadyApproved: "This order was already approved and cannot be cancelled!",
+      fillDetails: "Please fill in your details."
+    },
+    ku: {
+      nextLabel: "عربي",
+      heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
+      codBadge: "پارەدان ل دەمێ وەرگرتنێ",
+      cart: "سەلە",
+      orders: "داخواز",
+      yourCart: "سەلا تە",
+      orderHistory: "مێژووا داخوازان",
+      name: "ناڤێ تەمام",
+      phone: "ژمارا مۆبایلێ",
+      city: "باژێڕ / ناڤونیشان",
+      placeOrder: "داخوازێ بکە",
+      addToCart: "زێدە بکە د سەلێ دا",
+      added: "هاتە زێدەکرن! ✓",
+      emptyCart: "سەلا تە یا ڤالایە.",
+      total: "کۆم: ",
+      sending: "دهێتە هنارتن...",
+      pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!",
+      orderIdLabel: "ژمارا داخوازێ:",
+      noOrders: "چ داخواز نینن.",
+      cancelOrder: "هەلوەشاندنا داخوازێ",
+      cancelling: "دهێتە هەلوەشاندن...",
+      approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
+      cancelled: "هاتە هەلوەشاندن",
+      alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
+      fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە."
+    },
+    ar: {
+      nextLabel: "EN",
+      heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.",
+      codBadge: "الدفع عند الاستلام متوفر",
+      cart: "السلة",
+      orders: "الطلبات",
+      yourCart: "سلتك",
+      orderHistory: "سجل الطلبات",
+      name: "الاسم الكامل",
+      phone: "رقم الهاتف",
+      city: "المدينة / العنوان",
+      placeOrder: "تأكيد الطلب (الدفع عند الاستلام)",
+      addToCart: "أضف إلى السلة",
+      added: "تمت الإضافة! ✓",
+      emptyCart: "سلتك فارغة.",
+      total: "المجموع: ",
+      sending: "جاري الإرسال...",
+      pendingMsg: "طلبك قيد الانتظار، يرجى الانتظار للموافقة!",
+      orderIdLabel: "رقم الطلب:",
+      noOrders: "لا توجد طلبات بعد.",
+      cancelOrder: "إلغاء الطلب",
+      cancelling: "جاري الإلغاء...",
+      approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
+      cancelled: "تم الإلغاء",
+      alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
+      fillDetails: "يرجى ملء جميع بياناتك."
+    }
+  };
+
   const products = [
-    { id: 1, cat: "Watches", nameEn: "Classic Blue Watch", nameKu: "دەمژمێرا شین یا کلاسیک", price: 25000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" },
-    { id: 2, cat: "Watches", nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", price: 35000, img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80" },
-    { id: 3, cat: "Watches", nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
-    { id: 4, cat: "Bracelets", nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
-    { id: 5, cat: "Cologne", nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" }
+    { id: 1, cat: "Watches", nameEn: "Classic Blue Watch", nameKu: "دەمژمێرا شین یا کلاسیک", nameAr: "ساعة زرقاء كلاسيكية", price: 25000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" },
+    { id: 2, cat: "Watches", nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 35000, img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80" },
+    { id: 3, cat: "Watches", nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
+    { id: 4, cat: "Bracelets", nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
+    { id: 5, cat: "Cologne", nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", nameAr: "عطر عود الليل", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" }
   ];
 
   const categories = [
-    { key: "All", en: "All", ku: "هەمی" },
-    { key: "Watches", en: "Watches", ku: "دەمژمێر" },
-    { key: "Bracelets", en: "Bracelets", ku: "بازنگ" },
-    { key: "Cologne", en: "Cologne", ku: "عەتر" }
+    { key: "All", en: "All", ku: "هەمی", ar: "الكل" },
+    { key: "Watches", en: "Watches", ku: "دەمژمێر", ar: "ساعات" },
+    { key: "Bracelets", en: "Bracelets", ku: "بازنگ", ar: "أساور" },
+    { key: "Cologne", en: "Cologne", ku: "عەتر", ar: "عطور" }
   ];
 
-  function formatIQD(num) {
-    return num.toLocaleString("en-US") + " IQD";
-  }
+  function t(key) { return i18n[lang][key]; }
+  function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
+  function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
+  function formatIQD(num) { return num.toLocaleString("en-US") + " IQD"; }
 
   function toggleLang() {
-    lang = lang === "en" ? "ku" : "en";
-    document.body.classList.toggle("rtl", lang === "ku");
-    document.getElementById("langBtn").textContent = lang === "en" ? "بادینی" : "EN";
-    document.getElementById("heroTitle").textContent = lang === "en" ? "Style That Speaks." : "ستایلێ تە دبێژیت.";
-    document.getElementById("heroSub").textContent = lang === "en"
-      ? "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan."
-      : "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.";
-    document.getElementById("codBadge").textContent = lang === "en" ? "Cash on Delivery Available" : "پارەدان ل دەمێ وەرگرتنێ";
-    document.getElementById("cartLabel").textContent = lang === "en" ? "Cart" : "سەلە";
-    document.getElementById("historyBtn").textContent = lang === "en" ? "Orders" : "داخواز";
-    document.getElementById("cartModalTitle").textContent = lang === "en" ? "Your Cart" : "سەلا تە";
-    document.getElementById("historyTitle").textContent = lang === "en" ? "Order History" : "مێژووا داخوازان";
-    document.getElementById("custName").placeholder = lang === "en" ? "Full Name" : "ناڤێ تەمام";
-    document.getElementById("custPhone").placeholder = lang === "en" ? "Phone Number" : "ژمارا مۆبایلێ";
-    document.getElementById("custCity").placeholder = lang === "en" ? "City / Address" : "باژێڕ / ناڤونیشان";
-    document.getElementById("orderBtn").textContent = lang === "en" ? "Place Order (Cash on Delivery)" : "داخوازێ بکە";
+    lang = lang === "en" ? "ku" : (lang === "ku" ? "ar" : "en");
+    document.body.classList.toggle("rtl", lang !== "en");
+    document.getElementById("langBtn").textContent = t("nextLabel");
+    document.getElementById("heroSub").textContent = t("heroSub");
+    document.getElementById("codBadge").textContent = t("codBadge");
+    document.getElementById("cartLabel").textContent = t("cart");
+    document.getElementById("historyBtn").textContent = t("orders");
+    document.getElementById("cartModalTitle").textContent = t("yourCart");
+    document.getElementById("historyTitle").textContent = t("orderHistory");
+    document.getElementById("custName").placeholder = t("name");
+    document.getElementById("custPhone").placeholder = t("phone");
+    document.getElementById("custCity").placeholder = t("city");
+    document.getElementById("orderBtn").textContent = t("placeOrder");
     renderFilters();
     renderProducts();
   }
@@ -218,7 +341,7 @@
   function renderFilters() {
     const el = document.getElementById("filters");
     el.innerHTML = categories.map(c =>
-      `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${lang === 'en' ? c.en : c.ku}</button>`
+      `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`
     ).join("");
   }
 
@@ -235,11 +358,9 @@
       <div class="card">
         <img src="${p.img}" alt="${p.nameEn}" />
         <div class="card-body">
-          <div class="card-title">${lang === "en" ? p.nameEn : p.nameKu}</div>
+          <div class="card-title">${pName(p)}</div>
           <div class="card-price">${formatIQD(p.price)}</div>
-          <button class="btn-add" id="add-${p.id}" onclick="addToCart(${p.id})">
-            ${lang === "en" ? "Add to Cart" : "زێدە بکە د سەلێ دا"}
-          </button>
+          <button class="btn-add" id="add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
         </div>
       </div>
     `).join("");
@@ -252,10 +373,10 @@
     const btn = document.getElementById("add-" + id);
     if (btn) {
       btn.classList.add("added");
-      btn.textContent = lang === "en" ? "Added! ✓" : "هاتە زێدەکرن! ✓";
+      btn.textContent = t("added");
       setTimeout(() => {
         btn.classList.remove("added");
-        btn.textContent = lang === "en" ? "Add to Cart" : "زێدە بکە د سەلێ دا";
+        btn.textContent = t("addToCart");
       }, 1000);
     }
   }
@@ -271,18 +392,18 @@
   function renderCart() {
     const box = document.getElementById("cartItems");
     if (cart.length === 0) {
-      box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${lang === "en" ? "Your cart is empty." : "سەلا تە یا ڤالایە."}</p>`;
+      box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
       document.getElementById("cartTotal").textContent = "";
       return;
     }
     const total = cart.reduce((s, i) => s + i.price, 0);
     box.innerHTML = cart.map((i, idx) => `
       <div class="cart-item">
-        <span>${lang === "en" ? i.nameEn : i.nameKu}</span>
+        <span>${pName(i)}</span>
         <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
       </div>
     `).join("");
-    document.getElementById("cartTotal").textContent = (lang === "en" ? "Total: " : "کۆم: ") + formatIQD(total);
+    document.getElementById("cartTotal").textContent = t("total") + formatIQD(total);
   }
 
   function removeItem(idx) {
@@ -291,19 +412,15 @@
     renderCart();
   }
 
-  function getOrders() {
-    return JSON.parse(localStorage.getItem("urvan_orders") || "[]");
-  }
-  function saveOrders(list) {
-    localStorage.setItem("urvan_orders", JSON.stringify(list));
-  }
+  function getOrders() { return JSON.parse(localStorage.getItem("urvan_orders") || "[]"); }
+  function saveOrders(list) { localStorage.setItem("urvan_orders", JSON.stringify(list)); }
 
   async function sendOrder() {
-    if (cart.length === 0) return alert(lang === "en" ? "Cart is empty!" : "سەلە یا ڤالایە!");
+    if (cart.length === 0) return alert(t("emptyCart"));
     const name = document.getElementById("custName").value.trim();
     const phone = document.getElementById("custPhone").value.trim();
     const city = document.getElementById("custCity").value.trim();
-    if (!name || !phone || !city) return alert(lang === "en" ? "Please fill in your details." : "هیڤییە زانیارییێن خۆ تژی بکە.");
+    if (!name || !phone || !city) return alert(t("fillDetails"));
 
     const orderId = "URV-" + Date.now().toString().slice(-6);
     const date = new Date().toLocaleString();
@@ -312,7 +429,7 @@
 
     const btn = document.getElementById("orderBtn");
     btn.disabled = true;
-    btn.textContent = lang === "en" ? "Sending..." : "دهێتە هنارتن...";
+    btn.textContent = t("sending");
 
     const payload = { action: "create", orderId, date, name, phone, city, items: itemsText, total: formatIQD(total) };
 
@@ -339,12 +456,12 @@
 
     document.getElementById("orderMessage").innerHTML = `
       <div class="status-box">
-        <strong>${lang === "en" ? "Your order is pending, you have to wait!" : "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!"}</strong><br/>
-        <small>${lang === "en" ? "Order ID:" : "ژمارا داخوازێ:"} ${orderId}</small>
+        <strong>${t("pendingMsg")}</strong><br/>
+        <small>${t("orderIdLabel")} ${orderId}</small>
       </div>`;
 
     btn.disabled = false;
-    btn.textContent = lang === "en" ? "Place Order (Cash on Delivery)" : "داخوازێ بکە";
+    btn.textContent = t("placeOrder");
   }
 
   async function openHistory() {
@@ -375,10 +492,10 @@
 
   function renderHistory() {
     const list = document.getElementById("historyList");
-   const orders = getOrders().filter(o => o.status !== "Cancelled");
-saveOrders(orders);
+    const orders = getOrders().filter(o => o.status !== "Cancelled");
+    saveOrders(orders);
     if (orders.length === 0) {
-      list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${lang === "en" ? "No orders yet." : "چ داخواز نینن."}</p>`;
+      list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`;
       return;
     }
     list.innerHTML = orders.map(o => `
@@ -389,12 +506,10 @@ saveOrders(orders);
         </div>
         <div style="font-size:0.85rem;color:var(--muted);">${o.date}</div>
         <div style="font-size:0.9rem;margin-top:6px;">${o.items}</div>
-        <div style="font-size:0.9rem;font-weight:700;color:var(--accent);margin-top:4px;">${o.total}</div>
+        <div style="font-size:0.9rem;font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>
         ${o.status === "Pending"
-          ? `<button class="btn-cancel" onclick="cancelOrder('${o.orderId}', this)">${lang === "en" ? "Cancel Order" : "هەلوەشاندنا داخوازێ"}</button>`
-          : o.status === "Approved"
-            ? `<div class="locked-note">${lang === "en" ? "Approved — Cannot cancel" : "هاتە پەسەندکرن — ناهێتە هەلوەشاندن"}</div>`
-            : `<div style="margin-top:8px;font-size:0.8rem;color:var(--red);">${lang === "en" ? "Cancelled" : "هاتە هەلوەشاندن"}</div>`
+          ? `<button class="btn-cancel" onclick="cancelOrder('${o.orderId}', this)">${t("cancelOrder")}</button>`
+          : `<div class="locked-note">${t("approvedLock")}</div>`
         }
       </div>
     `).join("");
@@ -403,7 +518,7 @@ saveOrders(orders);
   async function cancelOrder(orderId, btn) {
     if (btn) {
       btn.disabled = true;
-      btn.textContent = lang === "en" ? "Cancelling..." : "دهێتە هەلوەشاندن...";
+      btn.textContent = t("cancelling");
     }
     const orders = getOrders();
     const target = orders.find(o => o.orderId === orderId);
@@ -422,7 +537,7 @@ saveOrders(orders);
       if (!data.ok && data.reason === "Approved") {
         if (target) target.status = "Approved";
         saveOrders(orders);
-        alert(lang === "en" ? "This order was already approved and cannot be cancelled!" : "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!");
+        alert(t("alreadyApproved"));
         renderHistory();
       }
     } catch (e) {}
