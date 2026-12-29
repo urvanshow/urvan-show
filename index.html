@@ -512,7 +512,7 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
   const modal = document.getElementById("cartModal");
   if (modal) modal.classList.add("open");
 }
-function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
+function closeCart() { const modal = document.getElementById("cartModal"); if (modal) modal.classList.remove("open"); }
   function renderCart() {
   const box = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
@@ -572,14 +572,17 @@ function closeCart() { document.getElementById("cartModal").classList.remove("op
     saveOrders(orders);
 
     cart = [];
-    document.getElementById("cartCount").textContent = "0";
-    document.getElementById("custName").value = "";
-    document.getElementById("custPhone").value = "";
-    document.getElementById("custCity").value = "";
-    document.getElementById("cartItems").innerHTML = "";
-    document.getElementById("cartTotal").textContent = "";
-    document.getElementById("checkoutForm").style.display = "none";
-
+const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
+setText("cartCount", "0");
+setVal("custName", "");
+setVal("custPhone", "");
+setVal("custCity", "");
+setHtml("cartItems", "");
+setText("cartTotal", "");
+const formEl = document.getElementById("checkoutForm");
+if (formEl) formEl.style.display = "none";
     document.getElementById("orderMessage").innerHTML = `
       <div class="status-box">
         <strong>${t("pendingMsg")}</strong><br/>
@@ -617,7 +620,7 @@ function closeCart() { document.getElementById("cartModal").classList.remove("op
   }
 
   function renderHistory() {
-    const list = document.getElementById("historyList");
+    const list = document.getElementById("historyList");if (!list) return;
     const orders = getOrders().filter(o => o.status !== "Cancelled");
     saveOrders(orders);
     if (orders.length === 0) {
