@@ -353,7 +353,7 @@ setText("cartSubtotal", fmt(subtotal));
 setText("cartDelivery", fmt(delivery));
 setText("cartDiscount", fmt(discount));
 setText("cartTotal", fmt(total));
-if (typeof renderCart === "function") {
+if (typeof renderCart === "function") renderCart();
   const subEl = document.querySelector("[data-subtotal], #subtotal");
   const delEl = document.querySelector("[data-delivery], #delivery");
   const totEl = document.querySelector("[data-total], #total");
@@ -361,19 +361,6 @@ if (typeof renderCart === "function") {
   if (delEl) delEl.textContent = fmt(delivery);
   if (totEl) totEl.textContent = fmt(total);
 }
-}
-  // Dismiss blue wave splash after 1.7s
-  window.addEventListener("load", () => {
-  setTimeout(() => {
-    const splash = document.getElementById("splash");
-    if (splash) splash.classList.add("wave-out");
-    const modal = document.getElementById("langModal");
-    if (modal && !localStorage.getItem("urvan_lang")) {
-      modal.style.display = "flex";
-    }
-  }, 1700);
-});
-
   let lang = "en";
   let currentCat = "All";
   let cart = [];
