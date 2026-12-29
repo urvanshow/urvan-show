@@ -19,8 +19,54 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
       background: radial-gradient(circle at top, #0f244d 0%, var(--bg) 52%);
-      color: var(--text); min-height: 100vh; padding-bottom: 60px;
+      color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
     }
+
+    /* Blue Wave Splash Intro */
+    #splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #040914;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    #splash::before {
+      content: "";
+      position: absolute; bottom: -40%; left: -50%;
+      width: 200%; height: 140%;
+      background: radial-gradient(ellipse at center, rgba(59,130,246,0.45) 0%, rgba(14,165,233,0.2) 40%, transparent 72%);
+      border-radius: 45%;
+      animation: waveMove 3.2s linear infinite;
+    }
+    #splash.wave-out {
+      transform: translateY(-105%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .splash-logo {
+      position: relative; z-index: 2;
+      font-size: clamp(2.6rem, 10vw, 5rem);
+      font-weight: 900; letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #60a5fa, #ffffff, #38bdf8, #3b82f6);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: logoPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards, shimmer 2s linear infinite;
+      filter: drop-shadow(0 0 28px rgba(59, 130, 246, 0.55));
+    }
+    @keyframes logoPop {
+      0% { opacity: 0; transform: scale(0.7) translateY(18px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes waveMove {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(5, 11, 24, 0.9); backdrop-filter: blur(12px);
@@ -47,7 +93,7 @@
     .hero {
       position: relative; overflow: hidden;
       text-align: center; padding: 64px 20px 44px;
-      max-width: 1050px; margin: 18px auto 10px;
+      max-width: 1050px; width: calc(100% - 32px); margin: 18px auto 10px;
       border-radius: 22px;
       border: 1px solid var(--border);
       background: linear-gradient(135deg, #0b1f47 0%, #061024 60%, #102a5c 100%);
@@ -83,7 +129,7 @@
 
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px; max-width: 1050px; margin: 0 auto; padding: 0 16px;
+      gap: 16px; max-width: 1050px; width: 100%; margin: 0 auto 40px; padding: 0 16px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -101,6 +147,33 @@
     }
     .btn-add:hover { background: #1d3566; }
     .btn-add.added { background: var(--green); color: #052e16; border-color: var(--green); }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      background: #060e1f;
+      border-top: 1px solid var(--border);
+      padding: 28px 18px;
+      text-align: center;
+    }
+    .footer-brand { font-size: 1rem; font-weight: 800; color: #60a5fa; margin-bottom: 10px; }
+    .footer-phone {
+      display: inline-block; color: var(--text); text-decoration: none;
+      font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; letter-spacing: 0.5px;
+    }
+    .footer-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      text-decoration: none; font-weight: 700; font-size: 0.88rem;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .social-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-wa { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .btn-tt { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .footer-note { margin-top: 14px; color: var(--muted); font-size: 0.8rem; }
 
     /* Modals */
     .modal-bg {
@@ -158,6 +231,11 @@
 </head>
 <body>
 
+<!-- Wave Intro Splash -->
+<div id="splash">
+  <div class="splash-logo">urvan.show</div>
+</div>
+
 <header>
   <div class="brand">urvan.show</div>
   <div class="header-actions">
@@ -177,6 +255,17 @@
 
 <div class="filters" id="filters"></div>
 <div class="grid" id="productGrid"></div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand" id="footerCredit">Made by urvan</div>
+  <a class="footer-phone" href="tel:07511402201">07511402201</a>
+  <div class="footer-links">
+    <a class="social-btn btn-wa" href="https://wa.me/9647511402201" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="social-btn btn-tt" href="https://www.tiktok.com/@urva.show" target="_blank" rel="noopener">TikTok @urva.show</a>
+  </div>
+  <div class="footer-note">© 2026 urvan.show</div>
+</footer>
 
 <!-- Cart Modal -->
 <div class="modal-bg" id="cartModal">
@@ -212,7 +301,15 @@
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFp05f8F-j31df5J0B3xVw2a_o42GlWIfQ730-iDhocF0pF702PzKeRv2I6s5VSqJ9/exec";
 
-  let lang = "en"; // cycles: "en" -> "ku" -> "ar"
+  // Dismiss blue wave splash after 1.7s
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("wave-out");
+    }, 1700);
+  });
+
+  let lang = "en";
   let currentCat = "All";
   let cart = [];
 
@@ -240,9 +337,9 @@
       cancelOrder: "Cancel Order",
       cancelling: "Cancelling...",
       approvedLock: "Approved — Cannot cancel",
-      cancelled: "Cancelled",
       alreadyApproved: "This order was already approved and cannot be cancelled!",
-      fillDetails: "Please fill in your details."
+      fillDetails: "Please fill in your details.",
+      footerCredit: "Made by urvan"
     },
     ku: {
       nextLabel: "عربي",
@@ -267,9 +364,9 @@
       cancelOrder: "هەلوەشاندنا داخوازێ",
       cancelling: "دهێتە هەلوەشاندن...",
       approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
-      cancelled: "هاتە هەلوەشاندن",
       alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
-      fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە."
+      fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.",
+      footerCredit: "دروستکری ژلایێ urvan"
     },
     ar: {
       nextLabel: "EN",
@@ -294,9 +391,9 @@
       cancelOrder: "إلغاء الطلب",
       cancelling: "جاري الإلغاء...",
       approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
-      cancelled: "تم الإلغاء",
       alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
-      fillDetails: "يرجى ملء جميع بياناتك."
+      fillDetails: "يرجى ملء جميع بياناتك.",
+      footerCredit: "صُنع بواسطة urvan"
     }
   };
 
@@ -334,6 +431,7 @@
     document.getElementById("custPhone").placeholder = t("phone");
     document.getElementById("custCity").placeholder = t("city");
     document.getElementById("orderBtn").textContent = t("placeOrder");
+    document.getElementById("footerCredit").textContent = t("footerCredit");
     renderFilters();
     renderProducts();
   }
