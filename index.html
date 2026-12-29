@@ -323,9 +323,9 @@
   if (typeof applyCartLang === "function") applyCartLang(next);
   if (typeof renderProducts === "function") renderProducts();
   if (typeof renderOrders === "function") renderOrders();
- if (typeof renderCart === "function") renderCart();
+if (typeof renderCart === "function") renderCart();
+}
 function getDeliveryFeeIQD() {
-  const cityEl = document.getElementById("custCity") || document.querySelector("select");
   const raw = cityEl ? String(cityEl.value || cityEl.selectedOptions?.[0]?.text || "") : "";
   const match = raw.match(/([\d,]+)\s*د\.ع/);
   if (match) return Number(match[1].replace(/,/g, "")) || 0;
