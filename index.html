@@ -556,61 +556,6 @@ function getDeliveryFee() {
   if (cityVal.includes("هەولێر") || cityVal.includes("سلێمانی")) return 5000;
   return 0;
 }
-
-function renderCart() {
-  const box = document.getElementById("cartItems");
-  const totalEl = document.getElementById("cartTotal");
-  if (!box) return;
-
-  const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
-  const unit = lang === "en" ? "IQD" : "د.ع";
-  const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
-
-  const setRow = (id, labelText, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-    const modal = document.querySelector('[role="dialog"], .cart-modal, #cartModal') || document.body;
-    modal.querySelectorAll("div, tr, p, li").forEach((row) => {
-      if (row.children.length !== 2) return;
-      if ((row.children[0].textContent || "").trim().includes(labelText)) {
-        row.children[1].textContent = text;
-      }
- if (!Array.isArray(cart) || cart.length === 0) {
-    box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-    setRow("subtotalVal", "کۆیی کاڵایان", fmt(0));
-    setRow("deliveryVal", "گەهاندن", fmt(0));
-    setRow("discountVal", "داشکاندن", fmt(0));
-    if (totalEl) totalEl.textContent = "Total: 0 IQD";
-    setRow("cartTotal", "سەرجەم", "Total: 0 IQD");
-    return;
-  }
-
-  box.innerHTML = cart
-    .map(
-      (item, idx) => `
-      <div class="cart-item">
-        <span>${item.name || item.nameEn || "Item"} × ${Number(item.qty) || 1}</span>
-        <span>${((Number(item.price) || 0) * (Number(item.qty) || 1)).toLocaleString("en-US")} د.ع</span>
-        <button onclick="removeFromCart(${idx})">×</button>
-      </div>`
-    )
-    .join("");
-
-  const subtotal = cart.reduce(
-    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
-    0
-  );
-  const delivery = getDeliveryFee();
-  const discount = Number(window.promoDiscountIQD || 0);
-  const grandTotal = Math.max(0, subtotal + delivery - discount);
-setRow("subtotalVal", "کۆیی کاڵاکان", `${subtotal.toLocaleString("en-US")} د.ع`);
-  setRow("deliveryVal", "گەیاندن", `${delivery.toLocaleString("en-US")} د.ع`);
-  setRow("discountVal", "داشکاندن", `${discount.toLocaleString("en-US")} د.ع`);
-  if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
-setRow("cartTotal", "سەرجام", `Total: ${grandTotal.toLocaleString("en-US")} IQD`);
-
-}
-
 function getDeliveryFee() {
   const cityEl = document.getElementById("custCity");
   if (!cityEl || !cityEl.value) return 0;
@@ -625,7 +570,6 @@ function renderCart() {
   const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
   const unit = lang === "en" ? "IQD" : "د.ع";
   const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
-
   const setText = (id, val) => {
     const el = document.getElementById(id);
     if (el) el.textContent = val;
@@ -645,29 +589,17 @@ function renderCart() {
   const discount = Number(window.promoDiscountIQD || 0);
   const grandTotal = Math.max(0, subtotal + delivery - discount);
 
-  box.innerHTML = cart
-    .map(
-      (i, idx) => `
-      <div class="cart-item">
-        <span>${pName(i)}</span>
-        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-      </div>`
-    )
-    .join("");
+  box.innerHTML = cart.map((i, idx) => `
+    <div class="cart-item">
+      <span>${pName(i)}</span>
+      <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
+    </div>`
+  ).join("");
 
   setText("subtotalVal", fmt(subtotal));
   setText("deliveryVal", fmt(delivery));
   setText("discountVal", fmt(discount));
   if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
-}
-  const total = cart.reduce((s, i) => s + i.price, 0);
-  box.innerHTML = cart.map((i, idx) => `
-    <div class="cart-item">
-      <span>${pName(i)}</span>
-      <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-    </div>
-  `).join("");
-  if (totalEl) totalEl.textContent = t("total") + formatIQD(total);
 }
 
   function removeItem(idx) {
