@@ -744,6 +744,25 @@ function initDelivery() {
 }
 initDelivery();
   renderProducts();
-</script>
+  function openCart() {
+  if (typeof renderCart === "function") renderCart();
+  const modal = document.getElementById("cartModal");
+  if (modal) modal.classList.add("open");
+}
+function closeCart() {
+  const modal = document.getElementById("cartModal");
+  if (modal) modal.classList.remove("open");
+}
+</script><div id="cartModal" class="modal-bg" onclick="if(event.target===this)closeCart()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cartModalTitle">Cart</h2>
+      <button class="close-btn" onclick="closeCart()">&times;</button>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartTotal"></div>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
 </body>
 </html>
