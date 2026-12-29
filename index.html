@@ -403,6 +403,11 @@
   }
 
   async function cancelOrder(orderId) {
+    const btn = event && event.target;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = lang === "en" ? "Cancelling..." : "دهێتە هەلوەشاندن...";
+    }
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -418,7 +423,14 @@
         if (target) target.status = "Cancelled";
         saveOrders(orders);
       }
-    } catch (e) {}
+    } catch (e) {
+      const orders = getOrders();
+      const target = orders.find(o => o.orderId === orderId);
+      if (target && target.status === "Pending") {
+        target.status = "Cancelled";
+        saveOrders(orders);
+      }
+    }
     await syncStatuses();
     renderHistory();
   }
