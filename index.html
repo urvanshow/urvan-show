@@ -555,7 +555,72 @@ function openCart() {
   if (modal) modal.classList.add("open");
 }
 
+function renderCart()function syncCheckoutSummary(discountIQD = 0) {
+  const items = Array.isArray(cart) ? cart : [];
+function getDeliveryFee() {
+  const citySelect = document.querySelector("#custCity, select");
+  const cityVal = citySelect ? String(citySelect.value || citySelect.selectedOptions?.[0]?.text || "") : "";
+  const feeMatch = cityVal.match(/([\d,]+)\s*د\.ع/);
+  if (feeMatch) return Number(feeMatch[1].replace(/,/g, "")) || 0;
+  if (cityVal.includes("دهۆک") || cityVal.includes("زاخۆ")) return 3000;
+  if (cityVal.includes("کەرکووک")) return 6000;
+  if (cityVal.includes("هەولێر") || cityVal.includes("سلێمانی")) return 5000;
+  return 0;
+}
+
 function renderCart() {
+  const box = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  if (!box) return;
+
+  const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
+  const unit = lang === "en" ? "IQD" : "د.ع";
+  const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
+
+  const setRow = (id, labelText, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+    const modal = document.querySelector('[role="dialog"], .cart-modal, #cartModal') || document.body;
+    modal.querySelectorAll("div, tr, p, li").forEach((row) => {
+      if (row.children.length !== 2) return;
+      if ((row.children[0].textContent || "").trim().includes(labelText)) {
+        row.children[1].textContent = text;
+      }
+ if (!Array.isArray(cart) || cart.length === 0) {
+    box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
+    setRow("subtotalVal", "کۆیی کاڵایان", fmt(0));
+    setRow("deliveryVal", "گەهاندن", fmt(0));
+    setRow("discountVal", "داشکاندن", fmt(0));
+    if (totalEl) totalEl.textContent = "Total: 0 IQD";
+    setRow("cartTotal", "سەرجەم", "Total: 0 IQD");
+    return;
+  }
+
+  box.innerHTML = cart
+    .map(
+      (item, idx) => `
+      <div class="cart-item">
+        <span>${item.name || item.nameEn || "Item"} × ${Number(item.qty) || 1}</span>
+        <span>${((Number(item.price) || 0) * (Number(item.qty) || 1)).toLocaleString("en-US")} د.ع</span>
+        <button onclick="removeFromCart(${idx})">×</button>
+      </div>`
+    )
+    .join("");
+
+  const subtotal = cart.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
+    0
+  );
+  const delivery = getDeliveryFee();
+  const discount = Number(window.promoDiscountIQD || 0);
+  const grandTotal = Math.max(0, subtotal + delivery - discount);
+
+  setRow("subtotalVal", "کۆیی کاڵایان", `${subtotal.toLocaleString("en-US")} د.ع`);
+  setRow("deliveryVal", "گەهاندن", `${delivery.toLocaleString("en-US")} د.ع`);
+  setRow("discountVal", "داشکاندن", `${discount.toLocaleString("en-US")} د.ع`);
+  if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
+  setRow("cartTotal", "سەرجەم", `Total: ${grandTotal.toLocaleString("en-US")} IQD`);
+}
   const box = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
   if (!box) return;
@@ -596,23 +661,57 @@ function renderCart() {
   setText("deliveryVal", fmt(delivery));
   setText("discountVal", fmt(discount));
   if (totalEl) totalEl.textContent = fmt(grandTotal);
-}{
-  const modal = document.getElementById("cartModal");
-  if (modal) modal.classList.remove("open");
-}function getDeliveryFee() {
+}
+
+function getDeliveryFee() {
   const cityEl = document.getElementById("custCity");
   if (!cityEl || !cityEl.value) return 0;
   return Number(cityEl.value.split("|")[1]) || 0;
 }
+
 function renderCart() {
   const box = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
   if (!box) return;
-  if (cart.length === 0) {
+
+  const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
+  const unit = lang === "en" ? "IQD" : "د.ع";
+  const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+
+  if (!Array.isArray(cart) || cart.length === 0) {
     box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-    if (totalEl) totalEl.textContent = "";
+    setText("subtotalVal", fmt(0));
+    setText("deliveryVal", fmt(0));
+    setText("discountVal", fmt(0));
+    if (totalEl) totalEl.textContent = fmt(0);
     return;
   }
+
+  const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+  const delivery = getDeliveryFee();
+  const discount = Number(window.promoDiscountIQD || 0);
+  const grandTotal = Math.max(0, subtotal + delivery - discount);
+
+  box.innerHTML = cart
+    .map(
+      (i, idx) => `
+      <div class="cart-item">
+        <span>${pName(i)}</span>
+        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
+      </div>`
+    )
+    .join("");
+
+  setText("subtotalVal", fmt(subtotal));
+  setText("deliveryVal", fmt(delivery));
+  setText("discountVal", fmt(discount));
+  if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
+}
   const total = cart.reduce((s, i) => s + i.price, 0);
   box.innerHTML = cart.map((i, idx) => `
     <div class="cart-item">
