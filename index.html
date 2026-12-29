@@ -375,7 +375,8 @@
 
   function renderHistory() {
     const list = document.getElementById("historyList");
-    const orders = getOrders();
+   const orders = getOrders().filter(o => o.status !== "Cancelled");
+saveOrders(orders);
     if (orders.length === 0) {
       list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${lang === "en" ? "No orders yet." : "چ داخواز نینن."}</p>`;
       return;
