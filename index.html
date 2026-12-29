@@ -760,6 +760,126 @@
     renderCart();
   }
 
+    const cartI18n = {
+    en: {
+      title: "Cart — urvan.show",
+      deliveryInfo: "Delivery Information",
+      nameLabel: "Full Name",
+      namePh: "Your full name",
+      phoneLabel: "Phone Number",
+      phonePh: "0751 140 2201",
+      cityLabel: "City",
+      addressLabel: "Address",
+      addressPh: "Neighborhood, street, landmark",
+      noteLabel: "Note (optional)",
+      notePh: "Any note...",
+      applyBtn: "Apply",
+      promoPh: "Enter promo code (if any)",
+      subtotal: "Subtotal",
+      delivery: "Delivery",
+      discount: "Discount",
+      total: "Total",
+      codNote: "Cash on Delivery (COD)",
+      submit: "Place Order",
+      close: "Close"
+    },
+    ku: {
+      title: "سەلە — urvan.show",
+      deliveryInfo: "زانیاریێن گەهاندنێ",
+      nameLabel: "ناڤێ تە",
+      namePh: "ناڤێ تە",
+      phoneLabel: "ژمارا مۆبایلێ",
+      phonePh: "0751 140 2201",
+      cityLabel: "باژێر",
+      addressLabel: "ناڤ و نیشان",
+      addressPh: "گەڕەک، کۆلان، نیشانەک",
+      noteLabel: "تێبینی (نە پێدڤییە)",
+      notePh: "تێبینی...",
+      applyBtn: "بکاربینە",
+      promoPh: "کۆدی بنڤیسە (ئەگەر هەبیت)",
+      subtotal: "کۆیی کاڵایان",
+      delivery: "گەهاندن",
+      discount: "داشکاندن",
+      total: "سەرجەم",
+      codNote: "پارەدان دەمی وەرگرتنێ (COD)",
+      submit: "داخوازی بنێرە",
+      close: "داخستن"
+    },
+    ar: {
+      title: "السلة — urvan.show",
+      deliveryInfo: "معلومات التوصيل",
+      nameLabel: "الاسم الكامل",
+      namePh: "الاسم الكامل",
+      phoneLabel: "رقم الهاتف",
+      phonePh: "0751 140 2201",
+      cityLabel: "المدينة",
+      addressLabel: "العنوان",
+      addressPh: "الحي، الشارع، أقرب نقطة دالة",
+      noteLabel: "ملاحظة (اختياري)",
+      notePh: "ملاحظة...",
+      applyBtn: "تطبيق",
+      promoPh: "أدخل كود الخصم (إن وجد)",
+      subtotal: "المجموع الفرعي",
+      delivery: "التوصيل",
+      discount: "الخصم",
+      total: "المجموع الكلي",
+      codNote: "الدفع عند الاستلام (COD)",
+      submit: "إرسال الطلب",
+      close: "إغلاق"
+    }
+  };
+
+  function applyCartLang(selectedLang) {
+    const l = ["ku", "ar", "en"].includes(selectedLang) ? selectedLang : "ku";
+    const c = cartI18n[l];
+    const isLtr = l === "en";
+
+    const cartBox = document.querySelector("#cartModal .urvan-cart");
+    if (cartBox) {
+      cartBox.dir = isLtr ? "ltr" : "rtl";
+      cartBox.style.direction = isLtr ? "ltr" : "rtl";
+      cartBox.style.textAlign = isLtr ? "left" : "right";
+    }
+
+    const setText = (sel, txt) => {
+      const el = document.querySelector(sel);
+      if (el) el.textContent = txt;
+    };
+    const setPh = (sel, txt) => {
+      const el = document.querySelector(sel);
+      if (el) el.placeholder = txt;
+    };
+
+    setText("#cartModalTitle", c.title);
+    setText("#cartModal .urvan-fields h3", c.deliveryInfo);
+    setText('label[for="custName"]', c.nameLabel);
+    setPh("#custName", c.namePh);
+    setText('label[for="custPhone"]', c.phoneLabel);
+    setPh("#custPhone", c.phonePh);
+    setText('label[for="custCity"]', c.cityLabel);
+    setText('label[for="custAddress"]', c.addressLabel);
+    setPh("#custAddress", c.addressPh);
+    setText('label[for="custNote"]', c.noteLabel);
+    setPh("#custNote", c.notePh);
+    setText("#cartModal .urvan-promo button", c.applyBtn);
+    setPh("#promoCode", c.promoPh);
+
+    const rows = document.querySelectorAll("#cartModal .urvan-summary .row");
+    if (rows[0]) rows[0].firstElementChild.textContent = c.subtotal;
+    if (rows[1]) rows[1].firstElementChild.textContent = c.delivery;
+    if (rows[2]) rows[2].firstElementChild.textContent = c.discount;
+    if (rows[3]) rows[3].firstElementChild.textContent = c.total;
+
+    setText("#cartModal .cod-note", c.codNote);
+    setText("#orderBtn", c.submit);
+    setText("#cartModal .urvan-close-secondary", c.close);
+
+    document.querySelectorAll("#custCity option").forEach(opt => {
+      const label = opt.getAttribute(`data-${l}`);
+      if (label) opt.textContent = label;
+    });
+  }
+
   function setCartLang(selectedLang) {
     const normalized = ["ku", "ar", "en"].includes(selectedLang) ? selectedLang : "ku";
     window.currentLang = normalized;
@@ -767,6 +887,7 @@
     localStorage.setItem("lang", normalized);
     const sel = document.getElementById("cartLangSelect");
     if (sel) sel.value = normalized;
+    applyCartLang(normalized);
     renderCart();
   }
 
