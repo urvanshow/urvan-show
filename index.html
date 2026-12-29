@@ -625,6 +625,7 @@
 
   let currentCat = "All";
   let cart = [];
+  const SCRIPT_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec";
   let pendingCancelOrderId = null;
 
   const i18n = {
@@ -1176,7 +1177,7 @@
 
     const payload = { action: "create", orderId, date, name, phone, city, items: itemsText, total: formatIQD(total) };
 
-    if (typeof SCRIPT_URL !== "undefined") {
+    if (typeof SCRIPT_URL !== "undefined" && !SCRIPT_URL.includes("YOUR_DEPLOY_ID")) {
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
@@ -1224,7 +1225,7 @@
 
   async function syncStatuses() {
     const orders = getOrders();
-    if (orders.length === 0 || typeof SCRIPT_URL === "undefined") return;
+    if (orders.length === 0 || typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -1338,7 +1339,7 @@
       saveOrders(orders);
     }
     renderHistory();
-    if (typeof SCRIPT_URL === "undefined") return;
+    if (typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
