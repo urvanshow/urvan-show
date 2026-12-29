@@ -512,8 +512,7 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
   const modal = document.getElementById("cartModal");
   if (modal) modal.classList.add("open");
 }
-  function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
-
+function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
   function renderCart() {
     const box = document.getElementById("cartItems");
     if (cart.length === 0) {
