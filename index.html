@@ -256,6 +256,13 @@
       font-size: 0.85rem;
     }
     .locked-note { margin-top: 8px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
+    .reason-select, .reason-input {
+      width: 100%; margin-top: 10px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #0c1730; color: var(--text); font-size: 0.9rem;
+    }
+    .reason-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
     .rtl { direction: rtl; }
   </style>
   <style id="urvanCheckoutStyle">
@@ -594,6 +601,23 @@
   </div>
 </div>
 
+<!-- Cancel Reason Modal (Pending orders only) -->
+<div id="cancelReasonModal" class="modal-bg" onclick="if(event.target===this)closeCancelReasonModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="cancelReasonTitle">Cancel Order</h2>
+      <button class="close-btn" onclick="closeCancelReasonModal()">&times;</button>
+    </div>
+    <p id="cancelReasonSub" style="color:var(--muted);font-size:0.9rem;"></p>
+    <select id="cancelReasonSelect" class="reason-select" onchange="toggleCustomReasonInput()"></select>
+    <input id="cancelReasonCustom" class="reason-input" type="text" style="display:none;" />
+    <div class="reason-actions">
+      <button class="btn-outline" id="cancelReasonBackBtn" onclick="closeCancelReasonModal()">Back</button>
+      <button class="btn-cancel" style="margin-top:0;" id="cancelReasonConfirmBtn" onclick="confirmCancelWithReason()">Confirm Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
   let lang = localStorage.getItem("urvan_lang") || localStorage.getItem("lang") || "ku";
   if (!["ku", "ar", "en"].includes(lang)) lang = "ku";
@@ -601,6 +625,7 @@
 
   let currentCat = "All";
   let cart = [];
+  let pendingCancelOrderId = null;
 
   const i18n = {
     en: {
@@ -627,7 +652,12 @@
       approvedLock: "Approved — Cannot cancel",
       alreadyApproved: "This order was already approved and cannot be cancelled!",
       fillDetails: "Please fill in your details.",
-      footerCredit: "Made by urvan"
+      footerCredit: "Made by urvan",
+      cancelTitle: "Why are you cancelling?",
+      cancelSub: "Select a reason before cancelling this pending order.",
+      customPlaceholder: "Write your reason...",
+      backBtn: "Keep Order",
+      confirmCancelBtn: "Confirm Cancel"
     },
     ku: {
       nextLabel: "بادینی",
@@ -653,7 +683,12 @@
       approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
       alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
       fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.",
-      footerCredit: "دروستکری ژلایێ urvan"
+      footerCredit: "دروستکری ژلایێ urvan",
+      cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟",
+      cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.",
+      customPlaceholder: "ئەگەری بنڤیسە...",
+      backBtn: "بەردەوام بە",
+      confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە"
     },
     ar: {
       nextLabel: "بادینی",
@@ -679,8 +714,40 @@
       approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
       alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
       fillDetails: "يرجى ملء جميع بياناتك.",
-      footerCredit: "صُنع بواسطة urvan"
+      footerCredit: "صُنع بواسطة urvan",
+      cancelTitle: "لماذا تريد إلغاء الطلب؟",
+      cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.",
+      customPlaceholder: "اكتب السبب...",
+      backBtn: "الاحتفاظ بالطلب",
+      confirmCancelBtn: "تأكيد الإلغاء"
     }
+  };
+
+  const cancelReasons = {
+    en: [
+      "Changed my mind",
+      "Ordered by mistake",
+      "Found a better price",
+      "Delivery taking too long",
+      "Wrong item or address",
+      "Other reason"
+    ],
+    ku: [
+      "هزرێ خۆ گوھۆڕی",
+      "ب خەلەتی هاتە داخوازی",
+      "بهایەکێ باشتر دیت",
+      "گەهاندن یا درەنگە",
+      "بەرهەم یان ناڤونیشانێ خەلەت",
+      "ئەگەرەکێ دی"
+    ],
+    ar: [
+      "غيرت رأيي",
+      "تم الطلب بالخطأ",
+      "وجدت سعراً أفضل",
+      "التوصيل يستغرق وقتاً طويلاً",
+      "منتج أو عنوان خاطئ",
+      "سبب آخر"
+    ]
   };
 
   const products = [
@@ -1193,14 +1260,72 @@
         <div style="font-size:0.9rem;margin-top:6px;">${o.items}</div>
         <div style="font-size:0.9rem;font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>
         ${o.status === "Pending"
-          ? `<button class="btn-cancel" onclick="cancelOrder('${o.orderId}', this)">${t("cancelOrder")}</button>`
+          ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>`
           : `<div class="locked-note">${t("approvedLock")}</div>`
         }
       </div>
     `).join("");
   }
 
-  async function cancelOrder(orderId, btn) {
+  function openCancelReasonModal(orderId, btn) {
+    const target = getOrders().find(o => o.orderId === orderId);
+    if (!target || target.status !== "Pending") return;
+
+    pendingCancelOrderId = orderId;
+    window._pendingCancelBtn = btn || null;
+
+    const reasons = cancelReasons[lang] || cancelReasons.en;
+    const select = document.getElementById("cancelReasonSelect");
+    const custom = document.getElementById("cancelReasonCustom");
+
+    document.getElementById("cancelReasonTitle").textContent = t("cancelTitle");
+    document.getElementById("cancelReasonSub").textContent = `${orderId} — ${t("cancelSub")}`;
+    document.getElementById("cancelReasonBackBtn").textContent = t("backBtn");
+    document.getElementById("cancelReasonConfirmBtn").textContent = t("confirmCancelBtn");
+
+    select.innerHTML = reasons.map((r, i) => `<option value="${i}">${r}</option>`).join("");
+    select.value = "0";
+    custom.value = "";
+    custom.placeholder = t("customPlaceholder");
+    custom.style.display = "none";
+
+    document.getElementById("cancelReasonModal").classList.add("open");
+  }
+
+  function toggleCustomReasonInput() {
+    const select = document.getElementById("cancelReasonSelect");
+    const custom = document.getElementById("cancelReasonCustom");
+    const reasons = cancelReasons[lang] || cancelReasons.en;
+    const isOther = Number(select.value) === reasons.length - 1;
+    custom.style.display = isOther ? "block" : "none";
+  }
+
+  function closeCancelReasonModal() {
+    pendingCancelOrderId = null;
+    window._pendingCancelBtn = null;
+    const modal = document.getElementById("cancelReasonModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  async function confirmCancelWithReason() {
+    const orderId = pendingCancelOrderId;
+    const btn = window._pendingCancelBtn;
+    if (!orderId) return;
+
+    const reasons = cancelReasons[lang] || cancelReasons.en;
+    const select = document.getElementById("cancelReasonSelect");
+    const custom = document.getElementById("cancelReasonCustom");
+    const idx = Number(select.value);
+    let reason = reasons[idx] || reasons[0];
+    if (idx === reasons.length - 1 && custom.value.trim()) {
+      reason = custom.value.trim();
+    }
+
+    closeCancelReasonModal();
+    await cancelOrder(orderId, btn, reason);
+  }
+
+  async function cancelOrder(orderId, btn, cancelReason = "") {
     if (btn) {
       btn.disabled = true;
       btn.textContent = t("cancelling");
@@ -1209,6 +1334,7 @@
     const target = orders.find(o => o.orderId === orderId);
     if (target && target.status === "Pending") {
       target.status = "Cancelled";
+      target.cancelReason = cancelReason;
       saveOrders(orders);
     }
     renderHistory();
@@ -1217,11 +1343,14 @@
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "cancel", orderId })
+        body: JSON.stringify({ action: "cancel", orderId, cancelReason })
       });
       const data = await res.json();
       if (!data.ok && data.reason === "Approved") {
-        if (target) target.status = "Approved";
+        if (target) {
+          target.status = "Approved";
+          delete target.cancelReason;
+        }
         saveOrders(orders);
         alert(t("alreadyApproved"));
         renderHistory();
