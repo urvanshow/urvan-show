@@ -323,9 +323,45 @@
   if (typeof applyCartLang === "function") applyCartLang(next);
   if (typeof renderProducts === "function") renderProducts();
   if (typeof renderOrders === "function") renderOrders();
-  if (typeof renderCart === "function") renderCart();
- }
+  if (typeof renderCart === "function") renderCart(function getDeliveryFeeIQD() {
+  const cityEl = document.getElementById("custCity") || document.querySelector("select");
+  const raw = cityEl ? String(cityEl.value || cityEl.selectedOptions?.[0]?.text || "") : "";
+  const match = raw.match(/([\d,]+)\s*د\.ع/);
+  if (match) return Number(match[1].replace(/,/g, "")) || 0;
+  if (raw.includes("هەولێر") || raw.includes("سلێمانی")) return 5000;
+  if (raw.includes("کەرکووک")) return 6000;
+  if (raw.includes("دهۆک") || raw.includes("زاخۆ")) return 3000;
+  return 0;
+}
 
+function updateCartTotals(discountIQD = 0) {
+  const subtotal = (Array.isArray(cart) ? cart : []).reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 1),
+    0
+  );
+  const delivery = subtotal > 0 ? getDeliveryFeeIQD() : 0;
+  const discount = Number(discountIQD) || 0;
+  const total = Math.max(0, subtotal + delivery - discount);
+
+  const fmt = (n) => `${n.toLocaleString("en-US")} IQD`;
+const setText = (id, val) => {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+};
+
+setText("cartSubtotal", fmt(subtotal));
+setText("cartDelivery", fmt(delivery));
+setText("cartDiscount", fmt(discount));
+setText("cartTotal", fmt(total));
+if (typeof renderCart === "function") {
+  const subEl = document.querySelector("[data-subtotal], #subtotal");
+  const delEl = document.querySelector("[data-delivery], #delivery");
+  const totEl = document.querySelector("[data-total], #total");
+  if (subEl) subEl.textContent = fmt(subtotal);
+  if (delEl) delEl.textContent = fmt(delivery);
+  if (totEl) totEl.textContent = fmt(total);
+}
+}
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
   setTimeout(() => {
