@@ -134,7 +134,7 @@
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.18s, border-color 0.2s;
+      transition: transform 0.18s, border-color 0.2s; cursor: pointer;
     }
     .card:hover { transform: translateY(-3px); border-color: #3b82f6; }
     .card img { width: 100%; height: 190px; object-fit: cover; background: #0f1d38; }
@@ -192,18 +192,6 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem;
     }
-    .input {
-      width: 100%; padding: 11px 12px; margin-top: 8px;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: #071022; color: var(--text); font-size: 0.92rem;
-    }
-    .input:focus { outline: none; border-color: var(--accent); }
-    .btn-submit {
-      width: 100%; padding: 12px; margin-top: 14px;
-      background: var(--accent); color: #fff; font-size: 0.95rem;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
     .status-box {
       padding: 14px; border-radius: 12px; background: rgba(34,197,94,0.12);
       border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0;
@@ -364,60 +352,61 @@
       background: transparent !important;
       color: #cbd5e1 !important;
       cursor: pointer !important;
-   /* Product Detail Modal */
-#productModal .pd-modal {
-  max-width: 680px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-}
-.pd-top {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
-  align-items: start;
-}
-.pd-top img {
-  width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 14px;
-  background: #0f1d38;
-}
-.pd-info { display: flex; flex-direction: column; gap: 10px; }
-.pd-title { font-size: 1.4rem; font-weight: 800; }
-.pd-price { font-size: 1.2rem; font-weight: 800; color: #60a5fa; }
-.pd-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
-.pd-more-title {
-  margin: 26px 0 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font-size: 1.05rem;
-  font-weight: 800;
-}
-.pd-more-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-}
-.pd-mini-card {
-  background: #071022;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.15s, border-color 0.2s;
-}
-.pd-mini-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
-.pd-mini-card img { width: 100%; height: 110px; object-fit: cover; background: #0f1d38; }
-.pd-mini-body { padding: 8px; }
-.pd-mini-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
-.pd-mini-price { font-size: 0.8rem; color: #60a5fa; font-weight: 700; }
-.card { cursor: pointer; }
+    }
+
+    /* Product Detail Modal */
+    #productModal .pd-modal {
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .pd-top {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .pd-top img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #0f1d38;
+    }
+    .pd-info { display: flex; flex-direction: column; gap: 10px; }
+    .pd-title { font-size: 1.4rem; font-weight: 800; }
+    .pd-price { font-size: 1.2rem; font-weight: 800; color: #60a5fa; }
+    .pd-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+    .pd-more-title {
+      margin: 26px 0 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .pd-more-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .pd-mini-card {
+      background: #071022;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .pd-mini-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
+    .pd-mini-card img { width: 100%; height: 110px; object-fit: cover; background: #0f1d38; }
+    .pd-mini-body { padding: 8px; }
+    .pd-mini-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .pd-mini-price { font-size: 0.8rem; color: #60a5fa; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -542,6 +531,7 @@
     <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
   </div>
 </div>
+
 <!-- Product Detail Modal -->
 <div id="productModal" class="modal-bg" onclick="if(event.target===this)closeProduct()">
   <div class="pd-modal" id="productModalBox">
@@ -552,6 +542,7 @@
     <div id="productDetailContent"></div>
   </div>
 </div>
+
 <!-- Order History Modal -->
 <div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
   <div class="modal">
@@ -670,7 +661,7 @@
   function t(key) { return i18n[lang][key]; }
   function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
   function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-  function formatIQD(num) { return num.toLocaleString("en-US") + " IQD"; }
+  function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
 
   function pickLang(selected) {
     const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
@@ -738,161 +729,136 @@
     renderProducts();
   }
 
- function renderProducts() {
-  const grid = document.getElementById("productGrid");
-  if (!grid) return;
-  const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
-  grid.innerHTML = list.map(p => `
-    <div class="card" onclick="openProduct(${p.id})">
-      <img src="${p.img}" alt="${p.nameEn}" />
-      <div class="card-body">
-        <div class="card-title">${pName(p)}</div>
-        <div class="card-price">${formatIQD(p.price)}</div>
-        <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-const productDescriptions = {
-  6: {
-    en: "Clean matte black watch built for everyday wear with a comfortable strap and crisp dial.",
-    ku: "دەمژمێرا ڕەش یا جوان بۆ بکارئینانا ڕۆژانە، ب قایشەکێ ئارام و دیزاینەکێ مۆدێرن.",
-    ar: "ساعة سوداء أنيقة مناسبة للاستخدام اليومي مع سوار مريح وتصميم عصري."
-  },
-  2: {
-    en: "Bold gold-tone watch paired with a deep green dial for a sharp, standout look.",
-    ku: "دەمژمێرا زێڕی ب ڕووێ کەسک بۆ ستایلەکێ جودا و دیار.",
-    ar: "ساعة بلون ذهبي فاخر مع ميناء أخضر جذاب لإطلالة مميزة."
-  },
-  3: {
-    en: "Sleek stealth black watch with a durable finish and classic minimalist face.",
-    ku: "دەمژمێرا ڕەش یا تایبەت ب کوالیتییەکێ بلند و شێوازەکێ کلاسیک.",
-    ar: "ساعة سوداء فاخرة بجودة عالية وتصميم كلاسيكي أنيق."
-  },
-  4: {
-    en: "Polished stainless steel link bracelet that pairs effortlessly with any watch.",
-    ku: "بازنگا ستێل یا بریقەدار کو گەلەک جوان دگەل هەر دەمژمێرەکێ دگونجیت.",
-    ar: "سوار ستانلس ستيل مصقول يتناسق بسهولة مع جميع الساعات."
-  },
-  5: {
-    en: "Rich, long-lasting evening cologne with warm oud and subtle woody notes.",
-    ku: "عەترێ شەڤێ ب بێهنەکا خۆش و دەم-درێژ یا عود و دارێن گەرم.",
-    ar: "عطر مسائي فاخر بثبات عالٍ ونفحات العود والخشب الدافئة."
-  }
-};
-
-function pDesc(p) {
-  const d = productDescriptions[p.id];
-  if (!d) return "";
-  return lang === "en" ? d.en : (lang === "ku" ? d.ku : d.ar);
-}
-
-function moreLabel() {
-  return lang === "en" ? "More Products" : (lang === "ku" ? "بەرهەمێن دی" : "منتجات أخرى");
-}
-
-function openProduct(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  const others = products.filter(x => x.id !== id);
-  const content = document.getElementById("productDetailContent");
-  const modalBox = document.getElementById("productModalBox");
-  const modal = document.getElefunction renderProducts() {
-  const grid = document.getElementById("productGrid");
-  if (!grid) return;
-  const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
-  grid.innerHTML = list.map(p => `
-    <div class="card" onclick="openProduct(${p.id})">
-      <img src="${p.img}" alt="${p.nameEn}" />
-      <div class="card-body">
-        <div class="card-title">${pName(p)}</div>
-        <div class="card-price">${formatIQD(p.price)}</div>
-        <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-const productDescriptions = {
-  6: {
-    en: "Clean matte black watch built for everyday wear with a comfortable strap and crisp dial.",
-    ku: "دەمژمێرا ڕەش یا جوان بۆ بکارئینانا ڕۆژانە، ب قایشەکێ ئارام و دیزاینەکێ مۆدێرن.",
-    ar: "ساعة سوداء أنيقة مناسبة للاستخدام اليومي مع سوار مريح وتصميم عصري."
-  },
-  2: {
-    en: "Bold gold-tone watch paired with a deep green dial for a sharp, standout look.",
-    ku: "دەمژمێرا زێڕی ب ڕووێ کەسک بۆ ستایلەکێ جودا و دیار.",
-    ar: "ساعة بلون ذهبي فاخر مع ميناء أخضر جذاب لإطلالة مميزة."
-  },
-  3: {
-    en: "Sleek stealth black watch with a durable finish and classic minimalist face.",
-    ku: "دەمژمێرا ڕەش یا تایبەت ب کوالیتییەکێ بلند و شێوازەکێ کلاسیک.",
-    ar: "ساعة سوداء فاخرة بجودة عالية وتصميم كلاسيكي أنيق."
-  },
-  4: {
-    en: "Polished stainless steel link bracelet that pairs effortlessly with any watch.",
-    ku: "بازنگا ستێل یا بریقەدار کو گەلەک جوان دگەل هەر دەمژمێرەکێ دگونجیت.",
-    ar: "سوار ستانلس ستيل مصقول يتناسق بسهولة مع جميع الساعات."
-  },
-  5: {
-    en: "Rich, long-lasting evening cologne with warm oud and subtle woody notes.",
-    ku: "عەترێ شەڤێ ب بێهنەکا خۆش و دەم-درێژ یا عود و دارێن گەرم.",
-    ar: "عطر مسائي فاخر بثبات عالٍ ونفحات العود والخشب الدافئة."
-  }
-};
-
-function pDesc(p) {
-  const d = productDescriptions[p.id];
-  if (!d) return "";
-  return lang === "en" ? d.en : (lang === "ku" ? d.ku : d.ar);
-}
-
-function moreLabel() {
-  return lang === "en" ? "More Products" : (lang === "ku" ? "بەرهەمێن دی" : "منتجات أخرى");
-}
-
-function openProduct(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  const others = products.filter(x => x.id !== id);
-  const content = document.getElementById("productDetailContent");
-  const modalBox = document.getElementById("productModalBox");
-  const modal = document.getElementById("productModal");
-  if (!content || !modal) return;
-
-  content.innerHTML = `
-    <div class="pd-top">
-      <img src="${p.img}" alt="${p.nameEn}" />
-      <div class="pd-info">
-        <div class="pd-title">${pName(p)}</div>
-        <div class="pd-price">${formatIQD(p.price)}</div>
-        <p class="pd-desc">${pDesc(p)}</p>
-        <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
-      </div>
-    </div>
-    <div class="pd-more-title">${moreLabel()}</div>
-    <div class="pd-more-grid">
-      ${others.map(o => `
-        <div class="pd-mini-card" onclick="openProduct(${o.id})">
-          <img src="${o.img}" alt="${o.nameEn}" />
-          <div class="pd-mini-body">
-            <div class="pd-mini-name">${pName(o)}</div>
-            <div class="pd-mini-price">${formatIQD(o.price)}</div>
-          </div>
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    if (!grid) return;
+    const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
+    grid.innerHTML = list.map(p => `
+      <div class="card" onclick="openProduct(${p.id})">
+        <img src="${p.img}" alt="${p.nameEn}" />
+        <div class="card-body">
+          <div class="card-title">${pName(p)}</div>
+          <div class="card-price">${formatIQD(p.price)}</div>
+          <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
         </div>
-      `).join("")}
-    </div>
-  `;
+      </div>
+    `).join("");
+  }
 
-  if (modalBox) modalBox.scrollTop = 0;
-  modal.classList.add("open");
-}
+  const productDescriptions = {
+    6: {
+      en: "Clean matte black watch built for everyday wear with a comfortable strap and crisp dial.",
+      ku: "دەمژمێرا ڕەش یا جوان بۆ بکارئینانا ڕۆژانە، ب قایشەکێ ئارام و دیزاینەکێ مۆدێرن.",
+      ar: "ساعة سوداء أنيقة مناسبة للاستخدام اليومي مع سوار مريح وتصميم عصري."
+    },
+    2: {
+      en: "Bold gold-tone watch paired with a deep green dial for a sharp, standout look.",
+      ku: "دەمژمێرا زێڕی ب ڕووێ کەسک بۆ ستایلەکێ جودا و دیار.",
+      ar: "ساعة بلون ذهبي فاخر مع ميناء أخضر جذاب لإطلالة مميزة."
+    },
+    3: {
+      en: "Sleek stealth black watch with a durable finish and classic minimalist face.",
+      ku: "دەمژمێرا ڕەش یا تایبەت ب کوالیتییەکێ بلند و شێوازەکێ کلاسیک.",
+      ar: "ساعة سوداء فاخرة بجودة عالية وتصميم كلاسيكي أنيق."
+    },
+    4: {
+      en: "Polished stainless steel link bracelet that pairs effortlessly with any watch.",
+      ku: "بازنگا ستێل یا بریقەدار کو گەلەک جوان دگەل هەر دەمژمێرەکێ دگونجیت.",
+      ar: "سوار ستانلس ستيل مصقول يتناسق بسهولة مع جميع الساعات."
+    },
+    5: {
+      en: "Rich, long-lasting evening cologne with warm oud and subtle woody notes.",
+      ku: "عەترێ شەڤێ ب بێهنەکا خۆش و دەم-درێژ یا عود و دارێن گەرم.",
+      ar: "عطر مسائي فاخر بثبات عالٍ ونفحات العود والخشب الدافئة."
+    }
+  };
 
-function closeProduct() {
-  const modal = document.getElementById("productModal");
-  if (modal) modal.classList.remove("open");
-}
+  function pDesc(p) {
+    const d = productDescriptions[p.id];
+    if (!d) return "";
+    return lang === "en" ? d.en : (lang === "ku" ? d.ku : d.ar);
+  }
+
+  function moreLabel() {
+    return lang === "en" ? "More Products" : (lang === "ku" ? "بەرهەمێن دی" : "منتجات أخرى");
+  }
+
+  function openProduct(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const others = products.filter(x => x.id !== id);
+    const content = document.getElementById("productDetailContent");
+    const modalBox = document.getElementById("productModalBox");
+    const modal = document.getElementById("productModal");
+    if (!content || !modal) return;
+
+    content.innerHTML = `
+      <div class="pd-top">
+        <img src="${p.img}" alt="${p.nameEn}" />
+        <div class="pd-info">
+          <div class="pd-title">${pName(p)}</div>
+          <div class="pd-price">${formatIQD(p.price)}</div>
+          <p class="pd-desc">${pDesc(p)}</p>
+          <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
+        </div>
+      </div>
+      <div class="pd-more-title">${moreLabel()}</div>
+      <div class="pd-more-grid">
+        ${others.map(o => `
+          <div class="pd-mini-card" onclick="openProduct(${o.id})">
+            <img src="${o.img}" alt="${o.nameEn}" />
+            <div class="pd-mini-body">
+              <div class="pd-mini-name">${pName(o)}</div>
+              <div class="pd-mini-price">${formatIQD(o.price)}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    if (modalBox) modalBox.scrollTop = 0;
+    modal.classList.add("open");
+  }
+
+  function closeProduct() {
+    const modal = document.getElementById("productModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  function addToCart(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    cart.push({ ...p, qty: 1 });
+    document.getElementById("cartCount").textContent = cart.length;
+    const btn = document.getElementById("add-" + id);
+    if (btn) {
+      btn.textContent = t("added");
+      btn.classList.add("added");
+      setTimeout(() => {
+        btn.textContent = t("addToCart");
+        btn.classList.remove("added");
+      }, 900);
+    }
+    const pdBtn = document.getElementById("pd-add-" + id);
+    if (pdBtn) {
+      pdBtn.textContent = t("added");
+      setTimeout(() => { pdBtn.textContent = t("addToCart"); }, 900);
+    }
+    renderCart();
+  }
+
+  function getDeliveryFee() {
+    const cityEl = document.getElementById("custCity");
+    if (!cityEl || !cityEl.value) return 0;
+    const parts = cityEl.value.split("|");
+    return Number(parts[1] || 0);
+  }
+
+  function renderCart() {
+    const box = document.getElementById("cartItems");
+    const totalEl = document.getElementById("cartTotal");
+    if (!box) return;
+
     const currentLang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : lang;
     const unit = currentLang === "en" ? "IQD" : "د.ع";
     const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
@@ -934,7 +900,7 @@ function closeProduct() {
     renderCart();
   }
 
-    const cartI18n = {
+  const cartI18n = {
     en: {
       title: "Cart — urvan.show",
       deliveryInfo: "Delivery Information",
@@ -1097,7 +1063,8 @@ function closeProduct() {
     const orderId = "URV-" + Date.now().toString().slice(-6);
     const date = new Date().toLocaleString();
     const itemsText = cart.map(i => i.nameEn).join(", ");
-    const total = cart.reduce((s, i) => s + i.price, 0);
+    const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
+    const total = Math.max(0, subtotal + getDeliveryFee() - Number(window.promoDiscountIQD || 0));
 
     const btn = document.getElementById("orderBtn");
     btn.disabled = true;
@@ -1225,15 +1192,16 @@ function closeProduct() {
     } catch (e) {}
   }
 
+  function hideSplash() {
+    const splash = document.getElementById("splash");
+    if (splash) splash.classList.add("wave-out");
+  }
+
   renderFilters();
   renderProducts();
 
-  window.addEventListener("load", () => {
-    setTimeout(() => {
-      const splash = document.getElementById("splash");
-      if (splash) splash.classList.add("wave-out");
-    }, 1700);
-  });
+  window.addEventListener("load", () => setTimeout(hideSplash, 1700));
+  setTimeout(hideSplash, 3000);
 </script>
 </body>
 </html>
