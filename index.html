@@ -324,24 +324,21 @@
   if (typeof renderProducts === "function") renderProducts();
   if (typeof renderOrders === "function") renderOrders();
   if (typeof renderCart === "function") renderCart();
-}
-  if (modal) modal.style.display = 'none';
-
-  if (typeof setLang === 'function') { setLang(selected); return; }
-  if (typeof applyLang === 'function') { applyLang(selected); return; }
-  if (typeof changeLang === 'function') { changeLang(selected); return; }
-
-  const btns = Array.from(document.querySelectorAll('button'));
-  const toggleBtn = btns.find(b =>
-    b.innerText.includes('بادینی') ||
-    b.innerText.includes('کوردی') ||
-    b.innerText.includes('English') ||
-    b.innerText.includes('العربية')
+ }
+  
   );
   if (toggleBtn && selected !== 'en') {
     toggleBtn.click();
   }
-}
+}if (typeof setLang === "function") { setLang(next); }
+    else if (typeof applyLang === "function") { applyLang(next); }
+    else if (typeof changeLang === "function") { changeLang(next); }
+
+    if (typeof applyCartLang === "function") applyCartLang(next);
+    if (typeof renderProducts === "function") renderProducts();
+    if (typeof renderOrders === "function") renderOrders();
+    if (typeof renderCart === "function") renderCart();
+  }
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
   setTimeout(() => {
