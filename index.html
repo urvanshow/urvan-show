@@ -325,17 +325,24 @@
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFp05f8F-j31df5J0B3xVw2a_o42GlWIfQ730-iDhocF0pF702PzKeRv2I6s5VSqJ9/exec";
 function pickLang(selected) {
   localStorage.setItem('urvan_lang', selected);
-  document.getElementById('langModal').style.display = 'none';
-  if (typeof setLang === 'function') {
-    setLang(selected);
+  const modal = document.getElementById('langModal');
+  if (modal) modal.style.display = 'none';
+
+  if (typeof setLang === 'function') { setLang(selected); return; }
+  if (typeof applyLang === 'function') { applyLang(selected); return; }
+  if (typeof changeLang === 'function') { changeLang(selected); return; }
+
+  const btns = Array.from(document.querySelectorAll('button'));
+  const toggleBtn = btns.find(b =>
+    b.innerText.includes('بادینی') ||
+    b.innerText.includes('کوردی') ||
+    b.innerText.includes('English') ||
+    b.innerText.includes('العربية')
+  );
+  if (toggleBtn && selected !== 'en') {
+    toggleBtn.click();
   }
 }
-window.addEventListener("DOMContentLoaded", () => {
-  if (localStorage.getItem('urvan_lang')) {
-    const modal = document.getElementById('langModal');
-    if (modal) modal.style.display = 'none';
-  }
-});
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
     setTimeout(() => {
