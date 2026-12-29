@@ -272,47 +272,10 @@
 
   
   
-    <div>
-      <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:6px;">پارێزگەهـ / المحافظة / City</label>
-  <select id="citySelect" onchange="updateAreas()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e3a5f;background:#102544;color:#fff;font-size:15px;">
-        <option value="">-- باژێڕی هەلبژێرە --</option>
-        <option value="duhok">دهۆک (Duhok) - 3,000 IQD</option>
-        <option value="zakho">زاخۆ (Zakho) - 3,000 IQD</option>
-        <option value="amedi">ئامێدیێ (Amedi) - 5,000 IQD</option>
-        <option value="erbil">هەولێر (Erbil) - 5,000 IQD</option>
-        <option value="slemani">سلێمانی (Slemani) - 5,000 IQD</option>
-        <option value="halabja">هەڵەبجە (Halabja) - 5,000 IQD</option>
-        <option value="kirkuk">کەرکوک (Kirkuk) - 5,000 IQD</option>
-        <option value="mosul">موسڵ (Mosul) - 5,000 IQD</option>
-        <option value="baghdad">بەغدا (Baghdad) - 5,000 IQD</option>
-        <option value="basra">بەسرە (Basra) - 5,000 IQD</option>
-        <option value="najaf">نەجەف (Najaf) - 5,000 IQD</option>
-        <option value="karbala">کەربەلا (Karbala) - 5,000 IQD</option>
-        <option value="babil">بابل (Babil) - 5,000 IQD</option>
-        <option value="diyala">دیالە (Diyala) - 5,000 IQD</option>
-        <option value="salahaddin">سەڵاحەدین (Salah al-Din) - 5,000 IQD</option>
-        <option value="anbar">ئەنبار (Anbar) - 5,000 IQD</option>
-        <option value="wasit">واست (Wasit) - 5,000 IQD</option>
-        <option value="dhiqar">زیقار (Dhi Qar) - 5,000 IQD</option>
-        <option value="maysan">میسان (Maysan) - 5,000 IQD</option>
-        <option value="diwaniyah">قادسیە (Diwaniyah) - 5,000 IQD</option>
-        <option value="muthanna">موسەنا (Muthanna) - 5,000 IQD</option>
-      </select>
-    </div>
-    <div>
-      <label style="display:block;font-size:13px;color:#94a3b8;margin-bottom:6px;">گەرەک / المنطقة / Area</label>
-      <select id="areaSelect" onchange="showDeliveryFee()" style="width:100%;padding:12px;border-radius:10px;border:1px solid #1e3a5f;background:#102544;color:#fff;font-size:15px;">
-        <option value="">-- بەری هەمی گەرەکێ باژێڕی هەلبژێرە --</option>
-      </select>
-    </div>
-    <div id="deliveryResult" style="padding:12px 16px;border-radius:10px;background:#071224;border:1px solid #1e3a5f;font-size:15px;font-weight:700;color:#60a5fa;">
-      نرخێ گەهاندنێ: هەلبژێرە...
-    </div>
-  </div>
-</section>
+   
 
 <!-- Language Picker Modal -->
-<div id="langModal" style="position:fixed;inset:0;background:rgba(5,12,28,0.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+<div id="langModal" style="position:fixed;inset:0;background:rgba(5,12,28,0.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px;">
   <div style="background:#0b1930;border:1px solid #1e3a5f;border-radius:20px;padding:32px 24px;width:100%;max-width:380px;text-align:center;color:#ffffff;font-family:sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
     <div style="font-size:32px;font-weight:800;letter-spacing:1px;color:#3b82f6;margin-bottom:14px;">
       urvan.show
@@ -359,11 +322,15 @@ function pickLang(selected) {
 }
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
-    setTimeout(() => {
-      const splash = document.getElementById("splash");
-      if (splash) splash.classList.add("wave-out");
-    }, 1700);
-  });
+  setTimeout(() => {
+    const splash = document.getElementById("splash");
+    if (splash) splash.classList.add("wave-out");
+    const modal = document.getElementById("langModal");
+    if (modal && !localStorage.getItem("urvan_lang")) {
+      modal.style.display = "flex";
+    }
+  }, 1700);
+});
 
   let lang = "en";
   let currentCat = "All";
@@ -485,7 +452,8 @@ function pickLang(selected) {
     document.getElementById("historyTitle").textContent = t("orderHistory");
     document.getElementById("custName").placeholder = t("name");
     document.getElementById("custPhone").placeholder = t("phone");
-    document.getElementById("custCity").placeholder = t("city");
+    const cityEl = document.getElementById("custCity");
+if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
     document.getElementById("orderBtn").textContent = t("placeOrder");
     document.getElementById("footerCredit").textContent = t("footerCredit");
     renderFilters();
