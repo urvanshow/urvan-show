@@ -748,8 +748,18 @@ function initDelivery() {
 }
 initDelivery();
   renderProducts();
-  function openCart() {
+ function setCartLang(lang) {
+  const normalized = ["ku", "ar", "en"].includes(lang) ? lang : "ku";
+  window.currentLang = normalized;
+  localStorage.setItem("lang", normalized);
+  const sel = document.getElementById("cartLangSelect");
+  if (sel) sel.value = normalized;
+  if (typeof applyCartLang === "function") applyCartLang(normalized);
   if (typeof renderCart === "function") renderCart();
+}
+function openCart() {
+  const saved = (window.currentLang || localStorage.getItem("lang") || "ku").toLowerCase();
+  setCartLang(saved.startsWith("ar") ? "ar" : saved.startsWith("en") ? "en" : "ku");
   const modal = document.getElementById("cartModal");
   if (modal) modal.classList.add("open");
 }
@@ -761,10 +771,16 @@ function closeCart() {
 <div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
   <div class="modal urvan-cart">
     <div class="modal-head">
-      <h2 id="cartModalTitle">سەلە — urvan.show</h2>
-      <button class="close-btn" onclick="closeCart()">&times;</button>
-    </div>
-
+        <h2 id="cartModalTitle">سەلە — urvan.show</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select id="cartLangSelect" onchange="setCartLang(this.value)" aria-label="Cart language">
+            <option value="ku">کوردی</option>
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+          <button class="close-btn" onclick="closeCart()">&times;</button>
+        </div>
+      </div>
     <div id="cartItems"></div>
 
     <div class="urvan-fields">
@@ -778,11 +794,11 @@ function closeCart() {
 
       <label for="custCity">باژێر</label>
      <select id="custCity" onchange="renderCart()">
-        <option value="Duhok|0">دهۆک — 0 د.ع</option>
-        <option value="Erbil|5000">هەولێر — 5,000 د.ع</option>
-        <option value="Sulaymaniyah|5000">سلێمانی — 5,000 د.ع</option>
-        <option value="Zakho|3000">زاخۆ — 3,000 د.ع</option>
-        <option value="Kirkuk|6000">کەرکووک — 6,000 د.ع</option>
+        <option value="Duhok|3000" data-ku="دهۆک — 3,000 د.ع" data-ar="دهوك — 3,000 د.ع" data-en="Duhok — 3,000 IQD">دهۆک — 3,000 د.ع</option>
+     <option value="Erbil|5000" data-ku="هەولێر — 5,000 د.ع" data-ar="أربيل — 5,000 د.ع" data-en="Erbil — 5,000 IQD">هەولێر — 5,000 د.ع</option>
+<option value="Sulaymaniyah|5000" data-ku="سلێمانی — 5,000 د.ع" data-ar="السليمانية — 5,000 د.ع" data-en="Sulaymaniyah — 5,000 IQD">سلێمانی — 5,000 د.ع</option>
+<option value="Zakho|3000" data-ku="زاخۆ — 3,000 د.ع" data-ar="زاخو — 3,000 د.ع" data-en="Zakho — 3,000 IQD">زاخۆ — 3,000 د.ع</option>
+<option value="Kirkuk|6000" data-ku="کەرکووک — 6,000 د.ع" data-ar="كركوك — 6,000 د.ع" data-en="Kirkuk — 6,000 IQD">کەرکووک — 6,000 د.ع</option>
       </select>
 
       <label for="custAddress">ناڤ و نیشان</label>
