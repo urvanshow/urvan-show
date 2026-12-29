@@ -169,7 +169,6 @@
 </div>
 
 <script>
-  // Your Google Apps Script Web App URL
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFp05f8F-j31df5J0B3xVw2a_o42GlWIfQ730-iDhocF0pF702PzKeRv2I6s5VSqJ9/exec";
 
   let lang = "en";
@@ -323,9 +322,7 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-    } catch (e) {
-      console.log("Sheet request sent");
-    }
+    } catch (e) {}
 
     const orders = getOrders();
     orders.unshift({ ...payload, status: "Pending" });
@@ -393,7 +390,7 @@
         <div style="font-size:0.9rem;margin-top:6px;">${o.items}</div>
         <div style="font-size:0.9rem;font-weight:700;color:var(--accent);margin-top:4px;">${o.total}</div>
         ${o.status === "Pending"
-          ? `<button class="btn-cancel" onclick="cancelOrder('${o.orderId}')">${lang === "en" ? "Cancel Order" : "هەلوەشاندنا داخوازێ"}</button>`
+          ? `<button class="btn-cancel" onclick="cancelOrder('${o.orderId}', this)">${lang === "en" ? "Cancel Order" : "هەلوەشاندنا داخوازێ"}</button>`
           : o.status === "Approved"
             ? `<div class="locked-note">${lang === "en" ? "Approved — Cannot cancel" : "هاتە پەسەندکرن — ناهێتە هەلوەشاندن"}</div>`
             : `<div style="margin-top:8px;font-size:0.8rem;color:var(--red);">${lang === "en" ? "Cancelled" : "هاتە هەلوەشاندن"}</div>`
@@ -402,12 +399,18 @@
     `).join("");
   }
 
-  async function cancelOrder(orderId) {
-    const btn = event && event.target;
+  async function cancelOrder(orderId, btn) {
     if (btn) {
       btn.disabled = true;
       btn.textContent = lang === "en" ? "Cancelling..." : "دهێتە هەلوەشاندن...";
     }
+    const orders = getOrders();
+    const target = orders.find(o => o.orderId === orderId);
+    if (target && target.status === "Pending") {
+      target.status = "Cancelled";
+      saveOrders(orders);
+    }
+    renderHistory();
     try {
       const res = await fetch(SCRIPT_URL, {
         method: "POST",
@@ -416,23 +419,12 @@
       });
       const data = await res.json();
       if (!data.ok && data.reason === "Approved") {
+        if (target) target.status = "Approved";
+        saveOrders(orders);
         alert(lang === "en" ? "This order was already approved and cannot be cancelled!" : "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!");
-      } else {
-        const orders = getOrders();
-        const target = orders.find(o => o.orderId === orderId);
-        if (target) target.status = "Cancelled";
-        saveOrders(orders);
+        renderHistory();
       }
-    } catch (e) {
-      const orders = getOrders();
-      const target = orders.find(o => o.orderId === orderId);
-      if (target && target.status === "Pending") {
-        target.status = "Cancelled";
-        saveOrders(orders);
-      }
-    }
-    await syncStatuses();
-    renderHistory();
+    } catch (e) {}
   }
 
   renderFilters();
