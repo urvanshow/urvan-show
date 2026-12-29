@@ -503,7 +503,7 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
     }
   }
 
- function openCart() {
+function openCart() {
   const orderMsg = document.getElementById("orderMessage");
   if (orderMsg) orderMsg.innerHTML = "";
   const checkoutForm = document.getElementById("checkoutForm");
@@ -512,8 +512,12 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
   const modal = document.getElementById("cartModal");
   if (modal) modal.classList.add("open");
 }
-function closeCart() { const modal = document.getElementById("cartModal"); if (modal) modal.classList.remove("open"); }
-  function renderCart() {
+
+function closeCart() {
+  const modal = document.getElementById("cartModal");
+  if (modal) modal.classList.remove("open");
+}
+function renderCart() {
   const box = document.getElementById("cartItems");
   const totalEl = document.getElementById("cartTotal");
   if (!box) return;
