@@ -603,53 +603,12 @@ function renderCart() {
   const delivery = getDeliveryFee();
   const discount = Number(window.promoDiscountIQD || 0);
   const grandTotal = Math.max(0, subtotal + delivery - discount);
-
-  setRow("subtotalVal", "کۆیی کاڵایان", `${subtotal.toLocaleString("en-US")} د.ع`);
-  setRow("deliveryVal", "گەهاندن", `${delivery.toLocaleString("en-US")} د.ع`);
+setRow("subtotalVal", "کۆیی کاڵاکان", `${subtotal.toLocaleString("en-US")} د.ع`);
+  setRow("deliveryVal", "گەیاندن", `${delivery.toLocaleString("en-US")} د.ع`);
   setRow("discountVal", "داشکاندن", `${discount.toLocaleString("en-US")} د.ع`);
   if (totalEl) totalEl.textContent = `Total: ${grandTotal.toLocaleString("en-US")} IQD`;
-  setRow("cartTotal", "سەرجەم", `Total: ${grandTotal.toLocaleString("en-US")} IQD`);
-}
-  const box = document.getElementById("cartItems");
-  const totalEl = document.getElementById("cartTotal");
-  if (!box) return;
+setRow("cartTotal", "سەرجام", `Total: ${grandTotal.toLocaleString("en-US")} IQD`);
 
-  const lang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : "ku";
-  const unit = lang === "en" ? "IQD" : "د.ع";
-  const fmt = (n) => `${Number(n || 0).toLocaleString()} ${unit}`;
-
-  if (!cart || cart.length === 0) {
-    box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-    ["subtotalVal", "deliveryVal", "discountVal", "cartTotal"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = fmt(0);
-    });
-    return;
-  }
-
-  const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0), 0);
-  const delivery = getDeliveryFee();
-  const discount = Number(window.promoDiscountIQD || 0);
-  const grandTotal = Math.max(0, subtotal + delivery - discount);
-
-  box.innerHTML = cart
-    .map(
-      (i, idx) => `
-      <div class="cart-item">
-        <span>${pName(i)}</span>
-        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-      </div>`
-    )
-    .join("");
-
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val;
-  };
-  setText("subtotalVal", fmt(subtotal));
-  setText("deliveryVal", fmt(delivery));
-  setText("discountVal", fmt(discount));
-  if (totalEl) totalEl.textContent = fmt(grandTotal);
 }
 
 function getDeliveryFee() {
