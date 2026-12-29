@@ -514,21 +514,23 @@ if (cityEl && cityEl.tagName === "INPUT") cityEl.placeholder = t("city");
 }
 function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
   function renderCart() {
-    const box = document.getElementById("cartItems");
-    if (cart.length === 0) {
-      box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-      document.getElementById("cartTotal").textContent = "";
-      return;
-    }
-    const total = cart.reduce((s, i) => s + i.price, 0);
-    box.innerHTML = cart.map((i, idx) => `
-      <div class="cart-item">
-        <span>${pName(i)}</span>
-        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-      </div>
-    `).join("");
-    document.getElementById("cartTotal").textContent = t("total") + formatIQD(total);
+  const box = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  if (!box) return;
+  if (cart.length === 0) {
+    box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
+    if (totalEl) totalEl.textContent = "";
+    return;
   }
+  const total = cart.reduce((s, i) => s + i.price, 0);
+  box.innerHTML = cart.map((i, idx) => `
+    <div class="cart-item">
+      <span>${pName(i)}</span>
+      <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
+    </div>
+  `).join("");
+  if (totalEl) totalEl.textContent = t("total") + formatIQD(total);
+}
 
   function removeItem(idx) {
     cart.splice(idx, 1);
