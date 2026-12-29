@@ -812,3 +812,141 @@ function closeCart() {
 </div>
 </body>
 </html>
+<style id="urvanCheckoutStyle">
+  #cartModal,
+  #cartModal * {
+    box-sizing: border-box !important;
+  }
+  #cartModal .modal,
+  #cartModal .urvan-cart {
+    direction: rtl !important;
+    text-align: right !important;
+    background: #141517 !important;
+    color: #f3f4f6 !important;
+    border: 1px solid #26292e !important;
+    border-radius: 18px !important;
+    padding: 20px !important;
+    max-width: 560px !important;
+    width: 100% !important;
+    max-height: 88vh !important;
+    overflow-y: auto !important;
+    font-family: inherit !important;
+  }
+  #cartModal .urvan-fields {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    margin-top: 16px !important;
+  }
+  #cartModal .urvan-fields > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  #cartModal .urvan-fields label {
+    display: block !important;
+    width: 100% !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #e5e7eb !important;
+    margin: 0 !important;
+  }
+  #cartModal .urvan-fields input,
+  #cartModal .urvan-fields select,
+  #cartModal .urvan-fields textarea {
+    display: block !important;
+    width: 100% !important;
+    background: #1c1e22 !important;
+    color: #f9fafb !important;
+    border: 1px solid #32363e !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+  }
+  #cartModal .urvan-fields textarea {
+    min-height: 92px !important;
+    resize: vertical !important;
+  }
+  #cartModal .urvan-fields input:focus,
+  #cartModal .urvan-fields select:focus,
+  #cartModal .urvan-fields textarea:focus {
+    outline: none !important;
+    border-color: #d92646 !important;
+  }
+  #cartModal .urvan-promo {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  #cartModal .urvan-promo button {
+    flex: 0 0 auto !important;
+    height: 46px !important;
+    padding: 0 20px !important;
+    border-radius: 12px !important;
+    border: 1px solid #2b3a34 !important;
+    background: #1b2823 !important;
+    color: #e5e7eb !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+  }
+  #cartModal .urvan-promo input {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: 46px !important;
+  }
+  #cartModal .urvan-summary {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid #26292e !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #cartModal .urvan-summary .row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    font-size: 14px !important;
+  }
+  #cartModal .urvan-summary .total {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: #22c55e !important;
+    padding-top: 6px !important;
+  }
+  #cartModal .cod-note {
+    font-size: 12px !important;
+    color: #9ca3af !important;
+    text-align: left !important;
+  }
+  #cartModal .urvan-submit {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 14px !important;
+    padding: 14px 18px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #d62849 !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  #cartModal .urvan-close-secondary {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+    padding: 11px !important;
+    border-radius: 12px !important;
+    border: 1px solid #2f333c !important;
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    cursor: pointer !important;
+  }
+</style>
