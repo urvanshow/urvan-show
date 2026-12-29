@@ -757,24 +757,57 @@ function closeCart() {
   const modal = document.getElementById("cartModal");
   if (modal) modal.classList.remove("open");
 }
-</script><div id="cartModal" class="modal-bg" onclick="if(event.target===this)closeCart()">
-  <div class="modal">
+</script>
+<div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
+  <div class="modal urvan-cart">
     <div class="modal-head">
-      <h2 id="cartModalTitle">Cart</h2>
+      <h2 id="cartModalTitle">سەلە — urvan.show</h2>
       <button class="close-btn" onclick="closeCart()">&times;</button>
     </div>
+
     <div id="cartItems"></div>
-    <div id="cartTotal"></div>
-  <input id="custName" type="text" placeholder="Full Name">
-    <input id="custPhone" type="tel" placeholder="Phone Number">
-    <select id="custCity" onchange="renderCart()">
-      <option value="">Select City</option>
-      <option value="duhok|5000">Duhok (5,000 IQD)</option>
-      <option value="erbil|5000">Erbil (5,000 IQD)</option>
-      <option value="sulaymaniyah|5000">Sulaymaniyah (5,000 IQD)</option>
-    </select>
-    <button onclick="sendOrder()">Place Order</button>
-    <div id="orderMessage"></div>  <button onclick="closeCart()">Close</button>
+
+    <div class="urvan-fields">
+      <h3>زانیاریێن گەهاندنێ</h3>
+
+      <label for="custName">ناڤێ تە</label>
+      <input id="custName" type="text" placeholder="ناڤێ تە">
+
+      <label for="custPhone">ژمارا مۆبایلێ</label>
+      <input id="custPhone" type="tel" placeholder="0751 140 2201">
+
+      <label for="custCity">باژێر</label>
+      <select id="custCity" onchange="renderCart()">
+        <option value="Duhok|0">دهۆک — 0 د.ع</option>
+        <option value="Erbil|5000">هەولێر — 5,000 د.ع</option>
+        <option value="Sulaymaniyah|5000">سلێمانی — 5,000 د.ع</option>
+        <option value="Zakho|3000">زاخۆ — 3,000 د.ع</option>
+        <option value="Kirkuk|6000">کەرکووک — 6,000 د.ع</option>
+      </select>
+
+      <label for="custAddress">ناڤ و نیشان</label>
+      <input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
+
+      <label for="custNote">تێبینی (نە پێدڤییە)</label>
+      <textarea id="custNote" rows="3" placeholder="تێبینی..."></textarea>
+
+      <div class="urvan-promo">
+        <button type="button" onclick="applyPromo()">بکاربینە</button>
+        <input id="promoCode" type="text" placeholder="کۆدی بنڤیسە (ئەگەر هەبیت)">
+      </div>
+    </div>
+
+    <div class="urvan-summary">
+      <div class="row"><span>کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
+      <div class="row"><span>گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
+      <div class="row" id="discountRow" style="display:none;"><span>داشکاندن</span><span id="discountVal">0 د.ع</span></div>
+      <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
+      <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
+    </div>
+
+    <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
+    <div id="orderMessage"></div>
+    <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
   </div>
 </div>
 </body>
