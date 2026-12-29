@@ -593,12 +593,18 @@ if (formEl) formEl.style.display = "none";
     btn.textContent = t("placeOrder");
   }
 
-  async function openHistory() {
-    document.getElementById("historyModal").classList.add("open");
-    await syncStatuses();
-    renderHistory();
-  }
-  function closeHistory() { document.getElementById("historyModal").classList.remove("open"); }
+ async function openHistory() {
+  const modal = document.getElementById("historyModal");
+  if (!modal) return;
+  modal.classList.add("open");
+  renderHistory();
+  await syncStatuses();
+  renderHistory();
+}
+function closeHistory() {
+  const modal = document.getElementById("historyModal");
+  if (modal) modal.classList.remove("open");
+}
 
   async function syncStatuses() {
     const orders = getOrders();
