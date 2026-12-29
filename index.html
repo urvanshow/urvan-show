@@ -297,10 +297,45 @@
     <div id="historyList"></div>
   </div>
 </div>
-
+<!-- Language Picker Modal -->
+<div id="langModal" style="position:fixed;inset:0;background:rgba(5,12,28,0.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;">
+  <div style="background:#0b1930;border:1px solid #1e3a5f;border-radius:20px;padding:32px 24px;width:100%;max-width:380px;text-align:center;color:#ffffff;font-family:sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+    <div style="font-size:32px;font-weight:800;letter-spacing:1px;color:#3b82f6;margin-bottom:14px;">
+      urvan.show
+    </div>
+    <h2 style="font-size:22px;font-weight:700;margin:0 0 8px;">زمانێ خۆ هەلبژێرە</h2>
+    <p style="font-size:13px;color:#94a3b8;margin:0 0 24px;">دشێی هەر دەمەکی ژ سەرێ پەڕی بگوھۆڕی.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <button onclick="pickLang('ku')" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 20px;background:#102544;border:1px solid #1e3a5f;border-radius:14px;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer;">
+        <span style="color:#94a3b8;font-size:14px;font-weight:400;">بادینی</span>
+        <span>کوردی</span>
+      </button>
+      <button onclick="pickLang('ar')" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 20px;background:#102544;border:1px solid #1e3a5f;border-radius:14px;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer;">
+        <span style="color:#94a3b8;font-size:14px;font-weight:400;">عربي</span>
+        <span>العربية</span>
+      </button>
+      <button onclick="pickLang('en')" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 20px;background:#102544;border:1px solid #1e3a5f;border-radius:14px;color:#ffffff;font-size:16px;font-weight:600;cursor:pointer;">
+        <span>English</span>
+        <span style="color:#94a3b8;font-size:14px;font-weight:400;">English</span>
+      </button>
+    </div>
+  </div>
+</div>
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFp05f8F-j31df5J0B3xVw2a_o42GlWIfQ730-iDhocF0pF702PzKeRv2I6s5VSqJ9/exec";
-
+function pickLang(selected) {
+  localStorage.setItem('urvan_lang', selected);
+  document.getElementById('langModal').style.display = 'none';
+  if (typeof setLang === 'function') {
+    setLang(selected);
+  }
+}
+window.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem('urvan_lang')) {
+    const modal = document.getElementById('langModal');
+    if (modal) modal.style.display = 'none';
+  }
+});
   // Dismiss blue wave splash after 1.7s
   window.addEventListener("load", () => {
     setTimeout(() => {
