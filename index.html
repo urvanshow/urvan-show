@@ -131,6 +131,7 @@
       transition: transform 0.12s, background 0.2s, opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-outline { background: rgba(59, 130, 246, 0.08); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-size: 0.85rem; }
     .btn-cart { background: var(--accent); color: #fff; padding: 8px 14px; font-size: 0.85rem; box-shadow: 0 4px 14px var(--accent-glow); }
     .hero {
@@ -350,13 +351,13 @@
 
     let currentCat = "All";
     let cart = [];
-   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
     let pendingCancelOrderId = null;
 
     const i18n = {
-      en: { nextLabel: "بادینی", heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.", codBadge: "Cash on Delivery Available", cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History", name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)", addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.", sending: "Sending...", pendingMsg: "Your order is pending, you have to wait!", orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order", cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel", alreadyApproved: "This order was already approved and cannot be cancelled!", fillDetails: "Please fill in your details.", footerCredit: "Made by urvan", cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.", customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel" },
-      ku: { nextLabel: "بادینی", heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.", codBadge: "پارەدان ل دەمێ وەرگرتنێ", cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان", name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە", addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.", sending: "دهێتە هنارتن...", pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!", orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ", cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن", alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!", fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan", cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.", customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە" },
-      ar: { nextLabel: "بادینی", heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.", codBadge: "الدفع عند الاستلام متوفر", cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات", name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)", addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.", sending: "جاري الإرسال...", pendingMsg: "طلبك قيد الانتظار، يرجى الانتظار للموافقة!", orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب", cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء", alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!", fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan", cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.", customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء" }
+      en: { nextLabel: "بادینی", heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.", codBadge: "Cash on Delivery Available", cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History", name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)", addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.", sending: "Sending...", pendingMsg: "Your order is pending, you have to wait!", orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order", cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel", alreadyApproved: "This order was already approved and cannot be cancelled!", fillDetails: "Please fill in your details.", footerCredit: "Made by urvan", cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.", customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel", soldOut: "Sold out" },
+      ku: { nextLabel: "بادینی", heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.", codBadge: "پارەدان ل دەمێ وەرگرتنێ", cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان", name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە", addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.", sending: "دهێتە هنارتن...", pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!", orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ", cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن", alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!", fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan", cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.", customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە", soldOut: "خلاس بوو" },
+      ar: { nextLabel: "بادینی", heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.", codBadge: "الدفع عند الاستلام متوفر", cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات", name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)", addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.", sending: "جاري الإرسال...", pendingMsg: "طلبك قيد الانتظار، يرجى الانتظار للموافقة!", orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب", cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء", alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!", fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan", cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.", customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء", soldOut: "نفد المخزون" }
     };
 
     const cancelReasons = {
@@ -383,117 +384,178 @@
     function t(key) { return i18n[lang][key]; }
     function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-   function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
+    function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
 
-function getPendingCounts(orders) {
-  const counts = {};
-  (orders || []).forEach(o => {
-    const status = String(o.status || "").toLowerCase();
-    if (status !== "pending") return;
-    const items = Array.isArray(o.items) ? o.items : [];
-    items.forEach(it => {
-      const key = String(it.sku || it.id || "").toUpperCase().trim();
-      if (!key) return;
-      counts[key] = (counts[key] || 0) + Number(it.qty || it.quantity || 1);
-    });
-  });
-  return counts;
-}
-
-function stockLabel(p) {
-  const pendingBySku = getPendingCounts(window.pendingOrders || []);
-  const skuKey = String(p.sku || p.id || "").toUpperCase().trim();
-  const reserved = pendingBySku[skuKey] || 0;
-  const n = Math.max(0, Number(p.stock ?? 99) - reserved);
-
-  if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلص يوو");
-  return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
-}
-
-function openLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.add("open"); }
-function closeLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.remove("open"); }
-
-async function syncPendingOrders() {
-  if (typeof SCRIPT_URL === "undefined" || !SCRIPT_URL) return;
-  try {
-    const res = await fetch(`${SCRIPT_URL}?action=orders`, { cache: "no-store" });
-    const data = await res.json();
-    const orders = Array.isArray(data) ? data : (data.orders || []);
-    window.pendingOrders = orders;
-
-    const statusById = {};
-    orders.forEach(o => {
-      const id = String(o.orderId || o.orderid || o.id || "").trim();
-      if (id) statusById[id] = String(o.status || "").trim();
-    });
-
-    const localOrders = JSON.parse(localStorage.getItem("urvan_orders") || "[]");
-    if (Array.isArray(localOrders) && localOrders.length) {
-      const updated = localOrders.map(o => {
-        const id = String(o.orderId || o.orderid || o.id || "").trim();
-        return statusById[id] ? { ...o, status: statusById[id] } : o;
-      });
-      localStorage.setItem("urvan_orders", JSON.stringify(updated));
+    function normalizeStatus(raw) {
+      const s = String(raw || "Pending").trim().toLowerCase();
+      if (s === "approved" || s === "approve" || s === "confirmed") return "Approved";
+      if (s === "cancelled" || s === "canceled" || s === "rejected") return "Cancelled";
+      return "Pending";
     }
-  } catch (err) {
-    window.pendingOrders = window.pendingOrders || [];
-  }
-function pickLang(selected) {
-  lang = selected;
-  localStorage.setItem("urvan_lang", lang);
-  localStorage.setItem("lang", lang);
-  window.currentLang = lang;
-  closeLangModal();
-  if (typeof applyLang === "function") applyLang();
-  if (typeof renderProducts === "function") renderProducts();
-  syncPendingOrders();
 
-  document.getElementById("heroSub").textContent = t("heroSub");
-  document.getElementById("codBadge").textContent = t("codBadge");
-  document.getElementById("cartLabel").textContent = t("cart");
-  document.getElementById("historyBtn").textContent = t("orders");
-  document.getElementById("cartModalTitle").textContent = t("yourCart");
-  const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
-  document.getElementById("custName").placeholder = t("name");
-  document.getElementById("custPhone").placeholder = t("phone");
-  document.getElementById("orderBtn").textContent = t("placeOrder");
-  document.getElementById("footerCredit").textContent = t("footerCredit");
-}
+    function parseOrderItems(order) {
+      const result = [];
+      if (Array.isArray(order.items)) {
+        order.items.forEach(it => {
+          const sku = String(it.sku || it.id || "").toUpperCase().trim();
+          const qty = Number(it.qty || it.quantity || 1) || 0;
+          if (sku && qty > 0) result.push({ sku, qty });
+        });
+        if (result.length) return result;
+      }
+      const raw = String(order.items || order.item || "");
+      raw.split(",").forEach(part => {
+        const match = part.trim().match(/^([A-Z0-9_-]+)\s*x\s*(\d+)/i);
+        if (!match) return;
+        result.push({ sku: match[1].toUpperCase().trim(), qty: Number(match[2]) || 0 });
+      });
+      return result;
+    }
+
+    function getCommittedCounts(orders) {
+      const counts = {};
+      (orders || []).forEach(o => {
+        const status = normalizeStatus(o.status).toLowerCase();
+        if (status === "cancelled") return;
+        parseOrderItems(o).forEach(({ sku, qty }) => {
+          counts[sku] = (counts[sku] || 0) + qty;
+        });
+      });
+      return counts;
+    }
+
+    function getEffectiveStock(p) {
+      const base = Math.max(0, Number(p.stock ?? 99));
+      if (window.liveStockFromSheet) return base;
+      const committedBySku = getCommittedCounts(window.pendingOrders || []);
+      const skuKey = String(p.sku || p.id || "").toUpperCase().trim();
+      const reserved = committedBySku[skuKey] || 0;
+      return Math.max(0, base - reserved);
+    }
+
+    function stockLabel(p) {
+      const n = getEffectiveStock(p);
+      if (n <= 0) return t("soldOut");
+      return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
+    }
+
+    function openLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.add("open"); }
+    function closeLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.remove("open"); }
+
+    function applyLiveStock(stockMap) {
+      products.forEach(p => {
+        const key = String(p.sku || p.id).toUpperCase().trim();
+        if (Object.prototype.hasOwnProperty.call(stockMap, key)) {
+          const val = Number(stockMap[key]);
+          if (!Number.isNaN(val)) p.stock = Math.max(0, val);
+        }
+      });
+      renderProducts();
+    }
+
+    async function syncPendingOrders() {
+      if (typeof SCRIPT_URL === "undefined" || !SCRIPT_URL) return;
+      try {
+        const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${SCRIPT_URL}${sep}action=orders&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        const orders = Array.isArray(data) ? data : (Array.isArray(data.orders) ? data.orders : []);
+        window.pendingOrders = orders;
+
+        const statusById = {};
+        orders.forEach(o => {
+          const id = String(o.orderId || o.orderid || o.id || "").trim();
+          if (id) statusById[id] = normalizeStatus(o.status);
+        });
+
+        const localOrders = getOrders();
+        if (localOrders.length) {
+          const updated = localOrders.map(o => {
+            const id = String(o.orderId || o.orderid || o.id || "").trim();
+            return statusById[id] ? { ...o, status: statusById[id] } : { ...o, status: normalizeStatus(o.status) };
+          });
+          saveOrders(updated);
+        }
+
+        if (data && data.stock && typeof data.stock === "object") {
+          window.liveStockFromSheet = true;
+          applyLiveStock(data.stock);
+        }
+      } catch (err) {
+        window.pendingOrders = window.pendingOrders || [];
+      }
+      renderProducts();
+      if (document.getElementById("historyModal")?.classList.contains("open")) {
+        renderHistory();
+      }
+    }
+
+    function pickLang(selected) {
+      lang = selected;
+      localStorage.setItem("urvan_lang", lang);
+      localStorage.setItem("lang", lang);
+      window.currentLang = lang;
+      closeLangModal();
+      if (typeof applyLang === "function") applyLang();
+      renderFilters();
+      renderProducts();
+      syncPendingOrders();
+
+      document.getElementById("heroSub").textContent = t("heroSub");
+      document.getElementById("codBadge").textContent = t("codBadge");
+      document.getElementById("cartLabel").textContent = t("cart");
+      document.getElementById("historyBtn").textContent = t("orders");
+      document.getElementById("cartModalTitle").textContent = t("yourCart");
+      const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
+      document.getElementById("custName").placeholder = t("name");
+      document.getElementById("custPhone").placeholder = t("phone");
+      document.getElementById("orderBtn").textContent = t("placeOrder");
+      document.getElementById("footerCredit").textContent = t("footerCredit");
+    }
+
     function renderFilters() {
       const el = document.getElementById("filters");
       if (!el) return;
       el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
     function setCat(cat) { currentCat = cat; renderFilters(); renderProducts(); }
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       if (!grid) return;
       const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
-      grid.innerHTML = list.map(p => `
-        <div class="card" onclick="openProduct(${p.id})">
-          <img src="${p.img}" alt="${p.nameEn}" />
-          <div class="card-body">
-            <div class="card-title">${pName(p)}</div>
-            <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
-            <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
+      grid.innerHTML = list.map(p => {
+        const left = getEffectiveStock(p);
+        const soldOut = left <= 0;
+        return `
+          <div class="card" onclick="openProduct(${p.id})">
+            <img src="${p.img}" alt="${p.nameEn}" />
+            <div class="card-body">
+              <div class="card-title">${pName(p)}</div>
+              <div class="stock-tag ${soldOut ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
+              <button class="btn-add" id="add-${p.id}" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id})">${soldOut ? t("soldOut") : t("addToCart")}</button>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
+
     function openProduct(id) {
       const p = products.find(x => x.id === id); if (!p) return;
       const others = products.filter(x => x.id !== id);
       const content = document.getElementById("productDetailContent");
       const modal = document.getElementById("productModal");
       if (!content || !modal) return;
+      const left = getEffectiveStock(p);
+      const soldOut = left <= 0;
       content.innerHTML = `
         <div class="pd-top">
           <img src="${p.img}" alt="${p.nameEn}" />
           <div>
             <div class="pd-title">${pName(p)}</div>
             <div class="pd-price">${formatIQD(p.price)}</div>
-            <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : "clicked"}">${stockLabel(p)}</div>
-            <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
+            <div class="stock-tag ${soldOut ? "sold-out" : "clicked"}">${stockLabel(p)}</div>
+            <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" ${soldOut ? "disabled" : ""} onclick="addToCart(${p.id})">${soldOut ? t("soldOut") : t("addToCart")}</button>
           </div>
         </div>
         <div class="pd-more-title">${lang === "en" ? "More Products" : (lang === "ar" ? "منتجات أخرى" : "بەرهەمێن دی")}</div>
@@ -503,15 +565,17 @@ function pickLang(selected) {
       modal.classList.add("open");
     }
     function closeProduct() { const m = document.getElementById("productModal"); if (m) m.classList.remove("open"); }
+
     function addToCart(id) {
       const p = products.find(x => x.id === id); if (!p) return;
-      const maxStock = Math.max(0, Number(p.stock ?? 99));
+      const maxStock = getEffectiveStock(p);
       const currentQty = cart.filter(x => x.id === id).reduce((s, x) => s + Number(x.qty || 1), 0);
-      if (maxStock <= 0 || currentQty >= maxStock) return alert(lang === "en" ? `Only ${maxStock} left` : `${maxStock} دانە ماینە`);
+      if (maxStock <= 0 || currentQty >= maxStock) return alert(lang === "en" ? (maxStock <= 0 ? "Sold out" : `Only ${maxStock} left`) : `${maxStock} دانە ماینە`);
       cart.push({ ...p, qty: 1 });
       document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
       renderCart();
     }
+
     function getDeliveryFee() { const el = document.getElementById("custCity"); return el && el.value ? Number(el.value.split("|")[1] || 0) : 0; }
     function renderCart() {
       const box = document.getElementById("cartItems"), totalEl = document.getElementById("cartTotal");
@@ -546,9 +610,22 @@ function pickLang(selected) {
       const phone = document.getElementById("custPhone").value.trim();
       const city = document.getElementById("custCity").value.trim();
       if (!name || !phone || !city) return alert(t("fillDetails"));
+
+      const qtyMap = {};
+      for (const item of cart) {
+        const p = products.find(x => x.id === item.id) || item;
+        const sku = String(p.sku || p.id).toUpperCase().trim();
+        qtyMap[sku] = (qtyMap[sku] || 0) + Number(item.qty || 1);
+      }
+      for (const [sku, need] of Object.entries(qtyMap)) {
+        const p = products.find(x => String(x.sku || x.id).toUpperCase().trim() === sku);
+        const left = p ? getEffectiveStock(p) : 0;
+        if (need > left) return alert(lang === "en" ? `Only ${left} left for ${sku}` : `${left} دانە ماینە بۆ ${sku}`);
+      }
+
       const orderId = "URV-" + Date.now().toString().slice(-6);
       const date = new Date().toLocaleString();
-      const itemsText = cart.map(i => `${i.sku || i.id} x ${i.qty || 1}`).join(", ");
+      const itemsText = Object.entries(qtyMap).map(([sku, q]) => `${sku} x ${q}`).join(", ");
       const total = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0) + getDeliveryFee();
       const btn = document.getElementById("orderBtn");
       btn.disabled = true; btn.textContent = t("sending");
@@ -556,53 +633,46 @@ function pickLang(selected) {
       try {
         await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
       } catch (e) {}
-      const orders = getOrders(); orders.unshift({ ...payload, status: "Pending" }); saveOrders(orders);
+
+      const newOrder = { ...payload, status: "Pending" };
+      const orders = getOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      window.pendingOrders = Array.isArray(window.pendingOrders) ? window.pendingOrders : [];
+      window.pendingOrders.unshift(newOrder);
+
       cart = []; document.getElementById("cartCount").textContent = "0"; renderCart();
+      renderProducts();
       document.getElementById("orderMessage").innerHTML = `<div class="status-box"><strong>${t("pendingMsg")}</strong><br/><small>${t("orderIdLabel")} ${orderId}</small></div>`;
       btn.disabled = false; btn.textContent = t("placeOrder");
     }
 
     async function openHistory() {
       document.getElementById("historyModal").classList.add("open");
-      renderHistory(); await syncStatuses(); renderHistory();
+      renderHistory();
+      await syncPendingOrders();
+      renderHistory();
     }
     function closeHistory() { document.getElementById("historyModal").classList.remove("open"); }
 
-    async function syncStatuses() {
-      const orders = getOrders();
-      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
-      try {
-        const sep = SCRIPT_URL.includes("?") ? "&" : "?";
-        const res = await fetch(`${SCRIPT_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
-        const data = await res.json();
-        if (data && data.ok) {
-          if (Array.isArray(data.orders) && orders.length > 0) {
-            const map = new Map(data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()]));
-            orders.forEach(o => { const latest = map.get(String(o.orderId || "").trim()); if (latest) o.status = latest; });
-            saveOrders(orders);
-          }
-          if (data.stock && typeof data.stock === "object") applyLiveStock(data.stock);
-        }
-      } catch (e) {}
-    }
-
-    function applyLiveStock(stockMap) {
-      products.forEach(p => {
-        const key = p.sku || String(p.id);
-        if (Object.prototype.hasOwnProperty.call(stockMap, key)) {
-          const val = Number(stockMap[key]);
-          if (!Number.isNaN(val)) p.stock = val;
-        }
-      });
-      renderProducts();
-    }
-
     function renderHistory() {
       const list = document.getElementById("historyList");
-      const orders = getOrders().filter(o => o.status !== "Cancelled");
-      saveOrders(orders);
+      const allOrders = getOrders().map(o => ({ ...o, status: normalizeStatus(o.status) }));
+      const orders = allOrders.filter(o => o.status !== "Cancelled");
+      saveOrders(allOrders);
       if (!orders.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`; return; }
-      list.innerHTML = orders.map(o => `<div class="order-card"><div class="order-top"><strong>${o.orderId}</strong><span class="pill ${o.status}">${o.status}</span></div><div style="font-size:0.85rem;color:var(--muted);">${o.date}</div><div style="margin-top:6px;">${o.items || o.item || ""}</div><div style="font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>${o.status === "Pending" ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>` : `<div class="locked-note">${t("approvedLock")}</div>`}</div>`).join("");
+      list.innerHTML = orders.map(o => `
+        <div class="order-card">
+          <div class="order-top"><strong>${o.orderId}</strong><span class="pill ${o.status}">${o.status}</span></div>
+          <div style="font-size:0.85rem;color:var(--muted);">${o.date}</div>
+          <div style="margin-top:6px;">${o.items || o.item || ""}</div>
+          <div style="font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>
+          ${o.status === "Pending"
+            ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>`
+            : `<div class="locked-note">${t("approvedLock")}</div>`}
+        </div>
+      `).join("");
     }
 
     function openCancelReasonModal(orderId, btn) {
@@ -634,47 +704,39 @@ function pickLang(selected) {
       if (btn) { btn.disabled = true; btn.textContent = t("cancelling"); }
       const orders = getOrders();
       const target = orders.find(o => o.orderId === orderId);
-      if (target && target.status === "Pending") { target.status = "Cancelled"; target.cancelReason = reason; saveOrders(orders); }
+      if (target && normalizeStatus(target.status) === "Pending") {
+        target.status = "Cancelled";
+        target.cancelReason = reason;
+        saveOrders(orders);
+      }
+      if (Array.isArray(window.pendingOrders)) {
+        const remote = window.pendingOrders.find(o => String(o.orderId || o.id || "").trim() === orderId);
+        if (remote) remote.status = "Cancelled";
+      }
       renderHistory();
-      try { await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cancel", orderId, cancelReason: reason }) }); } catch (e) {}
+      renderProducts();
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "cancel", orderId, cancelReason: reason })
+        });
+      } catch (e) {}
+      await syncPendingOrders();
     }
 
-    function getPendingCounts(orders) {
-  const pending = {};
-  for (const row of orders || []) {
-    if ((row.status || "").trim().toLowerCase() !== "pending") continue;
-    const parts = String(row.item || row.items || "").split(",");
-    for (const part of parts) {
-      const match = part.trim().match(/^(SKU-\w+)\s*x\s*(\d+)/i);
-      if (!match) continue;
-      const sku = match[1].toUpperCase();
-      const qty = Number(match[2]) || 0;
-      pending[sku] = (pending[sku] || 0) + qty;
+    let splashDone = false;
+    function finishSplashAndShowPicker() {
+      if (splashDone) return;
+      splashDone = true;
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("wave-out");
+      setTimeout(() => {
+        if (splash) splash.style.display = "none";
+        openLangModal();
+        syncPendingOrders();
+      }, 550);
     }
-  }
-  return pending;
-}
-
-function renderStockBadge(product, orders) {
-  const pendingBySku = getPendingCounts(orders);
-  const sku = String(product.sku || "").toUpperCase();
-  const reserved = pendingBySku[sku] || 0;
-  const remaining = Math.max(0, Number(product.stock || 0) - reserved);
-  return { remaining, label: remaining <= 0 ? "Out of stock" : `${remaining} are left`, disabled: remaining <= 0 };
-}
-
-let splashDone = false;
-
-function finishSplashAndShowPicker() {
-  if (splashDone) return;
-  splashDone = true;
-  const splash = document.getElementById("splash");
-  if (splash) splash.classList.add("wave-out");
-  setTimeout(() => {
-    if (splash) splash.style.display = "none";
-    openLangModal();
-  }, 550);
-}
     window.addEventListener("load", () => setTimeout(finishSplashAndShowPicker, 1500));
     setTimeout(finishSplashAndShowPicker, 2800);
   </script>
