@@ -617,7 +617,7 @@ function renderStockBadge(product, orders) {
   const reserved = pendingBySku[sku] || 0;
   const remaining = Math.max(0, Number(product.stock || 0) - reserved);
   return { remaining, label: remaining <= 0 ? "Out of stock" : `${remaining} are left`, disabled: remaining <= 0 };
-}
+}let splashDone = false;
     function finishSplashAndShowPicker() {
       if (splashDone) return;
       splashDone = true;
