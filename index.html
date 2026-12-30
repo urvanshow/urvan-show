@@ -410,7 +410,6 @@ async function syncPendingOrders() {
   }
   if (typeof renderProducts === "function") renderProducts();
 }
-
 function pickLang(selected) {
   lang = selected;
   localStorage.setItem("urvan_lang", lang);
@@ -420,31 +419,18 @@ function pickLang(selected) {
   if (typeof applyLang === "function") applyLang();
   if (typeof renderProducts === "function") renderProducts();
   syncPendingOrders();
+
+  document.getElementById("heroSub").textContent = t("heroSub");
+  document.getElementById("codBadge").textContent = t("codBadge");
+  document.getElementById("cartLabel").textContent = t("cart");
+  document.getElementById("historyBtn").textContent = t("orders");
+  document.getElementById("cartModalTitle").textContent = t("yourCart");
+  const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
+  document.getElementById("custName").placeholder = t("name");
+  document.getElementById("custPhone").placeholder = t("phone");
+  document.getElementById("orderBtn").textContent = t("placeOrder");
+  document.getElementById("footerCredit").textContent = t("footerCredit");
 }
-syncPendingOrders();
-      const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
-      window.currentLang = next; lang = next;
-      localStorage.setItem("urvan_lang", next); localStorage.setItem("lang", next);
-      const isLtr = next === "en";
-      document.documentElement.lang = next; document.documentElement.dir = isLtr ? "ltr" : "rtl";
-      document.body.dir = isLtr ? "ltr" : "rtl"; document.body.classList.toggle("rtl", !isLtr);
-      closeLangModal();
-      const cartSel = document.getElementById("cartLangSelect"); if (cartSel) cartSel.value = next;
-      applyUIText(); renderFilters(); renderProducts(); renderCart();
-    }
-    function applyUIText() {
-      document.getElementById("langBtn").textContent = t("nextLabel");
-      document.getElementById("heroSub").textContent = t("heroSub");
-      document.getElementById("codBadge").textContent = t("codBadge");
-      document.getElementById("cartLabel").textContent = t("cart");
-      document.getElementById("historyBtn").textContent = t("orders");
-      document.getElementById("cartModalTitle").textContent = t("yourCart");
-      const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
-      document.getElementById("custName").placeholder = t("name");
-      document.getElementById("custPhone").placeholder = t("phone");
-      document.getElementById("orderBtn").textContent = t("placeOrder");
-      document.getElementById("footerCredit").textContent = t("footerCredit");
-    }
     function renderFilters() {
       const el = document.getElementById("filters");
       if (!el) return;
