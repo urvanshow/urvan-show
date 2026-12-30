@@ -208,7 +208,89 @@
       .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
       .card img { height: 150px !important; width: 100% !important; object-fit: cover !important; border-radius: 12px !important; }
     }
-  </style>
+.fly-to-cart-img {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.65s ease;
+}
+@keyframes cartBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.cart-bump {
+  animation: cartBump 0.35s ease;
+}
+.cart-plus-one {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  color: #38bdf8;
+  font-weight: 800;
+  font-size: 16px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  animation: floatPlusOne 0.75s ease-out forwards;
+}
+@keyframes floatPlusOne {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  100% { opacity: 0; transform: translate(-50%, -28px) scale(1.2); }
+} </style><script>
+function animateAddToCart(sourceEl) {
+  const card = sourceEl ? (sourceEl.closest('.card, .product-card, article') || sourceEl.parentElement) : null;
+  const img = card ? card.querySelector('img') : null;
+  const cartBtn =
+    document.querySelector('#cartBtn, .cart-btn, [data-cart]') ||
+    Array.from(document.querySelectorAll('button, a')).find(el => el.textContent.includes('سەلکە'));
+  if (!cartBtn) return;
+
+  const cartRect = cartBtn.getBoundingClientRect();
+  const finishEffect = () => {
+    cartBtn.classList.remove('cart-bump');
+    void cartBtn.offsetWidth;
+    cartBtn.classList.add('cart-bump');
+    const plus = document.createElement('span');
+    plus.className = 'cart-plus-one';
+    plus.textContent = '+1';
+    plus.style.left = `${cartRect.left + cartRect.width / 2}px`;
+    plus.style.top = `${cartRect.top - 4}px`;
+    document.body.appendChild(plus);
+    setTimeout(() => plus.remove(), 750);
+  };
+
+  if (!img) { finishEffect(); return; }
+
+  const imgRect = img.getBoundingClientRect();
+  const clone = img.cloneNode(true);
+  clone.className = 'fly-to-cart-img';
+  clone.style.left = `${imgRect.left}px`;
+  clone.style.top = `${imgRect.top}px`;
+  clone.style.width = `${imgRect.width}px`;
+  clone.style.height = `${imgRect.height}px`;
+  clone.style.opacity = '1';
+  document.body.appendChild(clone);
+
+  requestAnimationFrame(() => {
+    const dx = (cartRect.left + cartRect.width / 2) - (imgRect.left + imgRect.width / 2);
+    const dy = (cartRect.top + cartRect.height / 2) - (imgRect.top + imgRect.height / 2);
+    clone.style.transform = `translate(${dx}px, ${dy}px) scale(0.15)`;
+    clone.style.opacity = '0.2';
+  });
+
+  setTimeout(() => { clone.remove(); finishEffect(); }, 650);
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn-add');
+  if (btn) animateAddToCart(btn);
+});
+</script>
   <style id="urvanCheckoutStyle">
     #cartModal .modal, #cartModal .urvan-cart {
       direction: rtl !important; text-align: right !important; background: #141517 !important; color: #f3f4f6 !important;
