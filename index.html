@@ -383,12 +383,26 @@
     function t(key) { return i18n[lang][key]; }
     function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-    function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-  function stockLabel(p) {
-  const pendingBySku = typeof getPendingCounts === "function"
-    ? getPendingCounts(window.pendingOrders || [])
-    : {};
-  const skuKey = String(p.sku || p.id || "").toUpperCase();
+   function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
+
+function getPendingCounts(orders) {
+  const counts = {};
+  (orders || []).forEach(o => {
+    const status = String(o.status || "").toLowerCase();
+    if (status !== "pending") return;
+    const items = Array.isArray(o.items) ? o.items : [];
+    items.forEach(it => {
+      const key = String(it.sku || it.id || "").toUpperCase().trim();
+      if (!key) return;
+      counts[key] = (counts[key] || 0) + Number(it.qty || it.quantity || 1);
+    });
+  });
+  return counts;
+}
+
+function stockLabel(p) {
+  const pendingBySku = getPendingCounts(window.pendingOrders || []);
+  const skuKey = String(p.sku || p.id || "").toUpperCase().trim();
   const reserved = pendingBySku[skuKey] || 0;
   const n = Math.max(0, Number(p.stock ?? 99) - reserved);
 
