@@ -386,7 +386,26 @@
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
     function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
 
-    function normalizeStatus(raw) {
+    function getCancelledIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("urvan_cancelled_ids") || "[]");
+        return new Set(Array.isArray(arr) ? arr.map(x => String(x).trim()) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function markOrderCancelledLocal(orderId) {
+      const id = String(orderId || "").trim();
+      if (!id) return;
+      const set = getCancelledIds();
+      set.add(id);
+      localStorage.setItem("urvan_cancelled_ids", JSON.stringify([...set]));
+    }
+
+    function normalizeStatus(raw, orderId) {
+      const id = String(orderId || "").trim();
+      if (id && getCancelledIds().has(id)) return "Cancelled";
       const s = String(raw || "Pending").trim().toLowerCase();
       if (s === "approved" || s === "approve" || s === "confirmed") return "Approved";
       if (s === "cancelled" || s === "canceled" || s === "rejected") return "Cancelled";
@@ -415,7 +434,8 @@
     function getCommittedCounts(orders) {
       const counts = {};
       (orders || []).forEach(o => {
-        const status = normalizeStatus(o.status).toLowerCase();
+        const id = String(o.orderId || o.orderid || o.id || "").trim();
+        const status = normalizeStatus(o.status, id).toLowerCase();
         if (status === "cancelled") return;
         parseOrderItems(o).forEach(({ sku, qty }) => {
           counts[sku] = (counts[sku] || 0) + qty;
@@ -462,17 +482,28 @@
         const orders = Array.isArray(data) ? data : (Array.isArray(data.orders) ? data.orders : []);
         window.pendingOrders = orders;
 
+        const cancelledSet = getCancelledIds();
         const statusById = {};
         orders.forEach(o => {
           const id = String(o.orderId || o.orderid || o.id || "").trim();
-          if (id) statusById[id] = normalizeStatus(o.status);
+          if (!id) return;
+          const serverStatus = normalizeStatus(o.status, "");
+          if (serverStatus === "Cancelled") {
+            cancelledSet.delete(id);
+            statusById[id] = "Cancelled";
+          } else if (cancelledSet.has(id)) {
+            statusById[id] = "Cancelled";
+          } else {
+            statusById[id] = serverStatus;
+          }
         });
+        localStorage.setItem("urvan_cancelled_ids", JSON.stringify([...cancelledSet]));
 
         const localOrders = getOrders();
         if (localOrders.length) {
           const updated = localOrders.map(o => {
             const id = String(o.orderId || o.orderid || o.id || "").trim();
-            return statusById[id] ? { ...o, status: statusById[id] } : { ...o, status: normalizeStatus(o.status) };
+            return statusById[id] ? { ...o, status: statusById[id] } : { ...o, status: normalizeStatus(o.status, id) };
           });
           saveOrders(updated);
         }
@@ -596,7 +627,11 @@
       document.getElementById("deliveryVal").textContent = fmt(delivery);
       if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
     }
-    function removeItem(idx) { cart.splice(idx, 1); document.getElementById("cartCount").textContent = cart.length; renderCart(); }
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
+      renderCart();
+    }
     function setCartLang(selected) { pickLang(selected); }
     function openCart() { document.getElementById("orderMessage").innerHTML = ""; renderCart(); document.getElementById("cartModal").classList.add("open"); }
     function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
@@ -658,11 +693,11 @@
 
     function renderHistory() {
       const list = document.getElementById("historyList");
-      const allOrders = getOrders().map(o => ({ ...o, status: normalizeStatus(o.status) }));
-      const orders = allOrders.filter(o => o.status !== "Cancelled");
+      const allOrders = getOrders().map(o => ({ ...o, status: normalizeStatus(o.status, o.orderId || o.orderid || o.id) }));
+      const visibleOrders = allOrders.filter(o => o.status !== "Cancelled");
       saveOrders(allOrders);
-      if (!orders.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`; return; }
-      list.innerHTML = orders.map(o => `
+      if (!visibleOrders.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`; return; }
+      list.innerHTML = visibleOrders.map(o => `
         <div class="order-card">
           <div class="order-top"><strong>${o.orderId}</strong><span class="pill ${o.status}">${o.status}</span></div>
           <div style="font-size:0.85rem;color:var(--muted);">${o.date}</div>
@@ -694,7 +729,7 @@
     }
     function closeCancelReasonModal() { pendingCancelOrderId = null; document.getElementById("cancelReasonModal").classList.remove("open"); }
     async function confirmCancelWithReason() {
-      const orderId = pendingCancelOrderId, btn = window._pendingCancelBtn;
+      const orderId = String(pendingCancelOrderId || "").trim(), btn = window._pendingCancelBtn;
       if (!orderId) return;
       const reasons = cancelReasons[lang] || cancelReasons.en;
       const idx = Number(document.getElementById("cancelReasonSelect").value);
@@ -702,16 +737,19 @@
       const reason = (idx === reasons.length - 1 && custom) ? custom : reasons[idx];
       closeCancelReasonModal();
       if (btn) { btn.disabled = true; btn.textContent = t("cancelling"); }
-      const orders = getOrders();
-      const target = orders.find(o => o.orderId === orderId);
-      if (target && normalizeStatus(target.status) === "Pending") {
-        target.status = "Cancelled";
-        target.cancelReason = reason;
-        saveOrders(orders);
-      }
+
+      markOrderCancelledLocal(orderId);
+      const orders = getOrders().map(o => {
+        const id = String(o.orderId || o.orderid || o.id || "").trim();
+        return id === orderId ? { ...o, status: "Cancelled", cancelReason: reason } : o;
+      });
+      saveOrders(orders);
+
       if (Array.isArray(window.pendingOrders)) {
-        const remote = window.pendingOrders.find(o => String(o.orderId || o.id || "").trim() === orderId);
-        if (remote) remote.status = "Cancelled";
+        window.pendingOrders = window.pendingOrders.map(o => {
+          const id = String(o.orderId || o.orderid || o.id || "").trim();
+          return id === orderId ? { ...o, status: "Cancelled" } : o;
+        });
       }
       renderHistory();
       renderProducts();
