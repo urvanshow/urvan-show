@@ -208,20 +208,127 @@
       .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
       .card img { height: 150px !important; width: 100% !important; object-fit: cover !important; border-radius: 12px !important; }
     }
-  function findCardImage(btn) {
-    const container =
-      btn.closest('.card, .product-card, .product, article, [class*="card"]') ||
-      btn.parentElement?.parentElement ||
-      document.body;
-    return container.querySelector('img');
-  }
-    #cartModal .urvan-promo { display: flex !important; gap: 10px !important; }
-    #cartModal .urvan-promo button { height: 46px !important; padding: 0 20px !important; border-radius: 12px !important; background: #1b2823 !important; color: #e5e7eb !important; }
-    #cartModal .urvan-summary { margin-top: 18px !important; padding-top: 14px !important; border-top: 1px solid #26292e !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
-    #cartModal .urvan-summary .row { display: flex !important; justify-content: space-between !important; font-size: 14px !important; }
-    #cartModal .urvan-summary .total { font-size: 20px !important; font-weight: 700 !important; color: #22c55e !important; }
-    #cartModal .urvan-submit { width: 100% !important; margin-top: 14px !important; padding: 14px 18px !important; border-radius: 999px !important; background: #d62849 !important; color: #fff !important; font-size: 15px !important; font-weight: 700 !important; }
-    #cartModal .urvan-close-secondary { width: 100% !important; margin-top: 10px !important; padding: 11px !important; border-radius: 12px !important; border: 1px solid #2f333c !important; background: transparent !important; color: #cbd5e1 !important; }
+    /* Checkout modal stacked dark RTL styling */
+    #cartModal .urvan-cart,
+    #cartModal .urvan-cart * { box-sizing: border-box; }
+    #cartModal .urvan-cart {
+      direction: rtl;
+      text-align: right;
+      background: #171717;
+      color: #f5f5f5;
+      border: 1px solid #2b2b2b;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    #cartModal .urvan-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    #cartModal .urvan-fields h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f5f5f5;
+      margin-bottom: 6px;
+    }
+    #cartModal .urvan-fields label {
+      display: block;
+      margin-top: 8px;
+      margin-bottom: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e5e5;
+      text-align: right;
+    }
+    #cartModal .urvan-fields input,
+    #cartModal .urvan-fields select,
+    #cartModal .urvan-fields textarea,
+    #cartModal .modal-head select {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #343434;
+      background: #222222;
+      color: #f5f5f5;
+      font-size: 14px;
+      text-align: right;
+    }
+    #cartModal .modal-head select { width: auto !important; padding: 6px 10px; font-size: 13px; }
+    #cartModal .urvan-fields input::placeholder,
+    #cartModal .urvan-fields textarea::placeholder { color: #9ca3af; }
+    #cartModal .urvan-fields textarea { min-height: 92px; resize: vertical; }
+    #cartModal .urvan-promo {
+      display: flex !important;
+      flex-direction: row-reverse !important;
+      gap: 10px !important;
+      align-items: stretch !important;
+      margin-top: 14px !important;
+    }
+    #cartModal .urvan-promo input {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      width: auto !important;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #343434;
+      background: #222222;
+      color: #f5f5f5;
+      text-align: right;
+    }
+    #cartModal .urvan-promo button {
+      flex: 0 0 auto !important;
+      height: 46px !important;
+      padding: 0 20px !important;
+      border-radius: 10px !important;
+      border: 1px solid #2f4f3e !important;
+      background: #1f3329 !important;
+      color: #e5e5e5 !important;
+      white-space: nowrap !important;
+    }
+    #cartModal .urvan-summary {
+      margin-top: 18px !important;
+      padding-top: 14px !important;
+      border-top: 1px solid #2c2c2c !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+    #cartModal .urvan-summary .row {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      font-size: 14px !important;
+      color: #d4d4d4;
+    }
+    #cartModal .urvan-summary .total {
+      padding-top: 8px;
+      border-top: 1px solid #2c2c2c;
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      color: #22c55e !important;
+    }
+    #cartModal .cod-note { font-size: 12px; color: #9ca3af; text-align: right; }
+    #cartModal .urvan-submit {
+      width: 100% !important;
+      margin-top: 14px !important;
+      padding: 14px 18px !important;
+      border-radius: 12px !important;
+      background: #d92646 !important;
+      color: #fff !important;
+      font-size: 15px !important;
+      font-weight: 700 !important;
+    }
+    #cartModal .urvan-close-secondary {
+      width: 100% !important;
+      margin-top: 10px !important;
+      padding: 11px !important;
+      border-radius: 12px !important;
+      border: 1px solid #2f333c !important;
+      background: transparent !important;
+      color: #cbd5e1 !important;
+    }
     #productModal .pd-modal { max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; }
     .pd-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
     .pd-top img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
@@ -617,7 +724,7 @@
       }
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const delivery = getDeliveryFee();
-box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(p => p.id === i.id) || {}).img || ""}" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
+      box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(p => p.id === i.id) || {}).img || ""}" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
       document.getElementById("subtotalVal").textContent = fmt(subtotal);
       document.getElementById("deliveryVal").textContent = fmt(delivery);
       if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
@@ -648,7 +755,7 @@ box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex
         qtyMap[sku] = (qtyMap[sku] || 0) + Number(item.qty || 1);
       }
       for (const [sku, need] of Object.entries(qtyMap)) {
-        const p = products.find(x => String(x.sku || x.id).toUpperCase().trim() === sku);
+        const p = products.find(x => String(p.sku || p.id).toUpperCase().trim() === sku);
         const left = p ? getEffectiveStock(p) : 0;
         if (need > left) return alert(lang === "en" ? `Only ${left} left for ${sku}` : `${left} دانە ماینە بۆ ${sku}`);
       }
