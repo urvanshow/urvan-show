@@ -388,7 +388,7 @@
         <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
         <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
       </div>
-    <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
+      <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
       <div id="orderMessage"></div>
       <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
     </div>
@@ -802,13 +802,13 @@
 
       const qtyMap = {};
       for (const item of cart) {
-        const p = products.find(x => x.id === item.id) || item;
-        const sku = String(p.sku || p.id).toUpperCase().trim();
+        const prod = products.find(x => x.id === item.id) || item;
+        const sku = String(prod.sku || prod.id).toUpperCase().trim();
         qtyMap[sku] = (qtyMap[sku] || 0) + Number(item.qty || 1);
       }
       for (const [sku, need] of Object.entries(qtyMap)) {
-        const p = products.find(x => String(p.sku || p.id).toUpperCase().trim() === sku);
-        const left = p ? getEffectiveStock(p) : 0;
+        const prod = products.find(x => String(x.sku || x.id).toUpperCase().trim() === sku);
+        const left = prod ? getEffectiveStock(prod) : 0;
         if (need > left) return alert(lang === "en" ? `Only ${left} left for ${sku}` : `${left} دانە ماینە بۆ ${sku}`);
       }
 
