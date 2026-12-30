@@ -385,10 +385,16 @@
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
     function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
     function stockLabel(p) {
-      const n = Number(p.stock ?? 99);
-      if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو");
-      return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
-    }
+  const pendingBySku = typeof getPendingCounts === "function"
+    ? getPendingCounts(window.pendingOrders || [])
+    : {};
+  const skuKey = String(p.sku || p.id || "").toUpperCase();
+  const reserved = pendingBySku[skuKey] || 0;
+  const n = Math.max(0, Number(p.stock ?? 99) - reserved);
+
+  if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلص يوو");
+  return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
+}
     function openLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.add("open"); }
     function closeLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.remove("open"); }
     function pickLang(selected) {
