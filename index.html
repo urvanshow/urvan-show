@@ -438,11 +438,6 @@ async function syncPendingOrders() {
   } catch (err) {
     window.pendingOrders = window.pendingOrders || [];
   }
-  if (typeof renderProducts === "function") renderProducts();
-  if (typeof renderOrders === "function") renderOrders();
-}
-  if (typeof renderProducts === "function") renderProducts();
-}
 function pickLang(selected) {
   lang = selected;
   localStorage.setItem("urvan_lang", lang);
