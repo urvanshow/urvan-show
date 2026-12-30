@@ -704,7 +704,7 @@ document.addEventListener('click', (e) => {
       }
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const delivery = getDeliveryFee();
-      box.innerHTML = cart.map((i, idx) => `<div class="cart-item"><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
+box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(p => p.id === i.id) || {}).img || ""}" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
       document.getElementById("subtotalVal").textContent = fmt(subtotal);
       document.getElementById("deliveryVal").textContent = fmt(delivery);
       if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
