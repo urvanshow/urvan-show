@@ -4,7 +4,46 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>urvan.show | Watches & Accessories</title>
-  <style>
+ .stock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+}
+
+.stock-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+.stock-tag.clicked,
+.stock-tag.noticed {
+  background: rgba(34, 197, 94, 0.32);
+  color: #86efac;
+  border-color: #4ade80;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
+}
+
+.stock-tag.sold-out {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.55);
+  box-shadow: none;
+}
+
+.stock-tag.sold-out::before {
+  background: #f87171;
+} <style>
     :root {
       --bg: #050b18;
       --card: #0c1730;
@@ -699,17 +738,16 @@
       nextLabel: "بادینی",
       heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
       codBadge: "پارەدان ل دەمێ وەرگرتنێ",
-      cart: "سەلە",
+      cart: "سەلکە",
       orders: "داخواز",
-      yourCart: "سەلا تە",
+      yourCart: "سەلکا تە",
       orderHistory: "مێژووا داخوازان",
       name: "ناڤێ تەمام",
       phone: "ژمارا مۆبایلێ",
       city: "باژێڕ / ناڤونیشان",
       placeOrder: "داخوازێ بکە",
-      addToCart: "زێدە بکە د سەلێ دا",
-      added: "هاتە زێدەکرن! ✓",
-      emptyCart: "سەلا تە یا ڤالایە.",
+addToCart: "زێدە بکە د سەلکێ دا",      added: "هاتە زێدەکرن! ✓",
+      emptyCart: "سەلکا تە یا ڤالایە.",
       sending: "دهێتە هنارتن...",
       pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!",
       orderIdLabel: "ژمارا داخوازێ:",
@@ -878,7 +916,7 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
         <img src="${p.img}" alt="${p.nameEn}" />
         <div class="card-body">
           <div class="card-title">${pName(p)}</div>
-   <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : ""}">${stockLabel(p)}</div>
+  <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
           <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
         </div>
       </div>
