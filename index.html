@@ -971,12 +971,13 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
     const modal = document.getElementById("productModal");
     if (!content || !modal) return;
 
-    content.innerHTML = `
+  content.innerHTML = `
       <div class="pd-top">
         <img src="${p.img}" alt="${p.nameEn}" />
         <div class="pd-info">
           <div class="pd-title">${pName(p)}</div>
           <div class="pd-price">${formatIQD(p.price)}</div>
+          <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : "clicked"}" data-id="${p.id}">${stockLabel(p)}</div>
           <p class="pd-desc">${pDesc(p)}</p>
           <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
         </div>
@@ -989,12 +990,12 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
             <div class="pd-mini-body">
               <div class="pd-mini-name">${pName(o)}</div>
               <div class="pd-mini-price">${formatIQD(o.price)}</div>
+              <div class="stock-tag ${Number(o.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${o.id}">${stockLabel(o)}</div>
             </div>
           </div>
         `).join("")}
       </div>
     `;
-
     if (modalBox) modalBox.scrollTop = 0;
     modal.classList.add("open");
   }
