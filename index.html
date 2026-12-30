@@ -4,47 +4,43 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>urvan.show | Watches & Accessories</title>
-<style>
-.stock-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 4px 0 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 700;
-  background: rgba(34, 197, 94, 0.18);
-  color: #4ade80;
-  border: 1px solid rgba(74, 222, 128, 0.55);
-}
-
-.stock-tag::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #4ade80;
-}
-
-.stock-tag.clicked,
-.stock-tag.noticed {
-  background: rgba(34, 197, 94, 0.32);
-  color: #86efac;
-  border-color: #4ade80;
-  box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
-}
-
-.stock-tag.sold-out {
-  background: rgba(239, 68, 68, 0.18);
-  color: #f87171;
-  border-color: rgba(248, 113, 113, 0.55);
-  box-shadow: none;
-}
-
-.stock-tag.sold-out::before {
-  background: #f87171;
-}
+  <style>
+    .stock-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.55);
+    }
+    .stock-tag::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    .stock-tag.clicked,
+    .stock-tag.noticed {
+      background: rgba(34, 197, 94, 0.32);
+      color: #86efac;
+      border-color: #4ade80;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
+    }
+    .stock-tag.sold-out {
+      background: rgba(239, 68, 68, 0.18);
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.55);
+      box-shadow: none;
+    }
+    .stock-tag.sold-out::before {
+      background: #f87171;
+    }
     :root {
       --bg: #050b18;
       --card: #0c1730;
@@ -61,8 +57,6 @@
       background: radial-gradient(circle at top, #0f244d 0%, var(--bg) 52%);
       color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
     }
-
-    /* Blue Wave Splash Intro */
     #splash {
       position: fixed; inset: 0; z-index: 9999;
       background: #040914;
@@ -78,11 +72,7 @@
       border-radius: 45%;
       animation: waveMove 3.2s linear infinite;
     }
-    #splash.wave-out {
-      transform: translateY(-105%);
-      opacity: 0;
-      pointer-events: none;
-    }
+    #splash.wave-out { transform: translateY(-105%); opacity: 0; pointer-events: none; }
     .splash-logo {
       position: relative; z-index: 2;
       font-size: clamp(2.6rem, 10vw, 5rem);
@@ -98,62 +88,41 @@
       70% { opacity: 1; transform: scale(1.06) translateY(-4px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-    @keyframes waveMove {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    /* Post-Splash Blue Language Picker */
+    @keyframes shimmer { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+    @keyframes waveMove { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     #langModal {
       position: fixed; inset: 0; z-index: 9998;
-      background: rgba(4, 9, 20, 0.92);
-      backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center;
-      padding: 18px;
+      background: rgba(4, 9, 20, 0.92); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
     }
     #langModal.open { display: flex; }
     .lang-card {
       width: 100%; max-width: 400px;
       background: linear-gradient(165deg, #0c1f42 0%, #071226 100%);
-      border: 1px solid #25467a;
-      border-radius: 24px;
-      padding: 30px 22px;
-      text-align: center;
-      color: #f0f6ff;
+      border: 1px solid #25467a; border-radius: 24px; padding: 30px 22px;
+      text-align: center; color: #f0f6ff;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(59, 130, 246, 0.18);
     }
     .lang-logo {
       font-size: 32px; font-weight: 900; letter-spacing: 0.06em;
       background: linear-gradient(90deg, #93c5fd, #38bdf8, #3b82f6);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px;
     }
     .lang-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .lang-sub { font-size: 13px; color: #93b0d8; margin-bottom: 22px; }
     .lang-list { display: flex; flex-direction: column; gap: 11px; }
     .lang-option {
       display: flex; justify-content: space-between; align-items: center;
-      width: 100%; padding: 15px 18px;
-      background: rgba(15, 37, 74, 0.85);
-      border: 1px solid #25467a; border-radius: 15px;
-      color: #f8fafc; font-size: 16px; font-weight: 700;
+      width: 100%; padding: 15px 18px; background: rgba(15, 37, 74, 0.85);
+      border: 1px solid #25467a; border-radius: 15px; color: #f8fafc; font-size: 16px; font-weight: 700;
     }
-    .lang-option:hover {
-      border-color: #60a5fa;
-      background: rgba(37, 99, 235, 0.28);
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.22);
-    }
+    .lang-option:hover { border-color: #60a5fa; background: rgba(37, 99, 235, 0.28); }
     .lang-hint { color: #93c5fd; font-size: 13px; font-weight: 600; }
-
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(5, 11, 24, 0.9); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--border); padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.6px; color: #60a5fa; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -162,53 +131,36 @@
       transition: transform 0.12s, background 0.2s, opacity 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     button:active { transform: scale(0.97); }
-    .btn-outline {
-      background: rgba(59, 130, 246, 0.08); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; font-size: 0.85rem;
-    }
-    .btn-cart {
-      background: var(--accent); color: #fff; padding: 8px 14px; font-size: 0.85rem;
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    /* Hero Banner */
+    .btn-outline { background: rgba(59, 130, 246, 0.08); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-size: 0.85rem; }
+    .btn-cart { background: var(--accent); color: #fff; padding: 8px 14px; font-size: 0.85rem; box-shadow: 0 4px 14px var(--accent-glow); }
     .hero {
-      position: relative; overflow: hidden;
-      text-align: center; padding: 64px 20px 44px;
+      position: relative; overflow: hidden; text-align: center; padding: 64px 20px 44px;
       max-width: 1050px; width: calc(100% - 32px); margin: 18px auto 10px;
-      border-radius: 22px;
-      border: 1px solid var(--border);
+      border-radius: 22px; border: 1px solid var(--border);
       background: linear-gradient(135deg, #0b1f47 0%, #061024 60%, #102a5c 100%);
       box-shadow: 0 12px 40px rgba(0,0,0,0.45);
     }
     .hero::before {
-      content: "URVAN.SHOW";
-      position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: clamp(3.4rem, 11vw, 7.5rem);
-      font-weight: 900; letter-spacing: 0.1em;
-      color: rgba(59, 130, 246, 0.11);
+      content: "URVAN.SHOW"; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); font-size: clamp(3.4rem, 11vw, 7.5rem);
+      font-weight: 900; letter-spacing: 0.1em; color: rgba(59, 130, 246, 0.11);
       white-space: nowrap; pointer-events: none; user-select: none;
     }
     .hero-content { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; }
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      font-weight: 900; letter-spacing: 0.5px; margin-bottom: 10px;
+      font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 900; margin-bottom: 10px;
       background: linear-gradient(90deg, #e0f2fe, #60a5fa, #3b82f6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
     .badge {
-      display: inline-block; margin-top: 16px; padding: 7px 14px;
-      border-radius: 999px; background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(96, 165, 250, 0.45);
+      display: inline-block; margin-top: 16px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(96, 165, 250, 0.45);
       font-size: 0.82rem; color: #93c5fd; font-weight: 600;
     }
-
     .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 18px 16px 24px; }
     .filter-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 16px; font-size: 0.88rem; }
     .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px var(--accent-glow); }
-
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px; max-width: 1050px; width: 100%; margin: 0 auto 40px; padding: 0 16px;
@@ -222,1361 +174,439 @@
     .card img { width: 100%; height: 190px; object-fit: cover; background: #0f1d38; }
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-weight: 700; font-size: 1rem; }
-    .card-price { color: #60a5fa; font-weight: 700; font-size: 0.96rem; }
-    .btn-add {
-      margin-top: auto; width: 100%; padding: 10px;
-      background: #14264a; color: var(--text); border: 1px solid var(--border);
-    }
-    .btn-add:hover { background: #1d3566; }
+    .btn-add { margin-top: auto; width: 100%; padding: 10px; background: #14264a; color: var(--text); border: 1px solid var(--border); }
     .btn-add.added { background: var(--green); color: #052e16; border-color: var(--green); }
-
-    /* Footer */
-    footer {
-      margin-top: auto;
-      background: #060e1f;
-      border-top: 1px solid var(--border);
-      padding: 28px 18px;
-      text-align: center;
-    }
+    footer { margin-top: auto; background: #060e1f; border-top: 1px solid var(--border); padding: 28px 18px; text-align: center; }
     .footer-brand { font-size: 1rem; font-weight: 800; color: #60a5fa; margin-bottom: 10px; }
-    .footer-phone {
-      display: inline-block; color: var(--text); text-decoration: none;
-      font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; letter-spacing: 0.5px;
-    }
-    .footer-links {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px;
-    }
-    .social-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px;
-      text-decoration: none; font-weight: 700; font-size: 0.88rem;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-    .social-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .footer-phone { display: inline-block; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .social-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.88rem; }
     .btn-wa { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); }
     .btn-tt { background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.45); }
     .footer-note { margin-top: 14px; color: var(--muted); font-size: 0.8rem; }
-
-    /* Modals */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(2, 6, 17, 0.78);
-      z-index: 10000; align-items: center; justify-content: center; padding: 16px;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2, 6, 17, 0.78); z-index: 10000; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-    }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; padding: 20px; }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .close-btn { background: transparent; color: var(--muted); font-size: 1.4rem; padding: 2px 6px; }
-    .cart-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem;
-    }
-    .status-box {
-      padding: 14px; border-radius: 12px; background: rgba(34,197,94,0.12);
-      border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0;
-      text-align: center; margin-top: 10px; line-height: 1.5;
-    }
-    .order-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      margin-bottom: 10px; background: #071022;
-    }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .status-box { padding: 14px; border-radius: 12px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0; text-align: center; margin-top: 10px; line-height: 1.5; }
+    .order-card { border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #071022; }
     .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .pill {
-      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    }
+    .pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     .pill.Pending { background: rgba(59,130,246,0.22); color: #93c5fd; }
     .pill.Approved { background: rgba(34,197,94,0.2); color: var(--green); }
     .pill.Cancelled { background: rgba(239,68,68,0.2); color: var(--red); }
-    .btn-cancel {
-      margin-top: 10px; width: 100%; padding: 8px;
-      background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35);
-      font-size: 0.85rem;
-    }
+    .btn-cancel { margin-top: 10px; width: 100%; padding: 8px; background: rgba(239,68,68,0.15); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); font-size: 0.85rem; }
     .locked-note { margin-top: 8px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
-    .reason-select, .reason-input {
-      width: 100%; margin-top: 10px; padding: 10px 12px;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: #0c1730; color: var(--text); font-size: 0.9rem;
-    }
+    .reason-select, .reason-input { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0c1730; color: var(--text); font-size: 0.9rem; }
     .reason-actions { display: flex; gap: 8px; margin-top: 12px; }
     .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
-    .rtl { direction: rtl; }.rtl { direction: rtl; }
-  @media (max-width: 600px) {
-  .products, .grid, .cards {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-  .card img, .product-card img, .piece-img-wrap {
-    height: 150px !important;
-    width: 100% !important;
-    object-fit: cover !important;
-    border-radius: 12px !important;
-    padding: 0 !important;
-  }
-  .wa-float, .whatsapp-float, a[href*="wa.me"] {
-    width: 44px !important;
-    height: 44px !important;
-    font-size: 20px !important;
-    bottom: 72px !important;
-    left: 12px !important;
-  }
-  .bottom-nav svg, .bottom-nav i, nav.mobile-nav svg {
-    width: 20px !important;
-    height: 20px !important;
-  }
-} {
-    .card img,
-    .product-card img,
-    .piece-img-wrap {
-      height: 135px;
-      object-fit: contain;
-      background: #071124;
-      padding: 6px;
+    .rtl { direction: rtl; }
+    @media (max-width: 600px) {
+      .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .card img { height: 150px !important; width: 100% !important; object-fit: cover !important; border-radius: 12px !important; }
     }
-  }
-</style>
   </style>
   <style id="urvanCheckoutStyle">
-    #cartModal,
-    #cartModal * {
-      box-sizing: border-box !important;
+    #cartModal .modal, #cartModal .urvan-cart {
+      direction: rtl !important; text-align: right !important; background: #141517 !important; color: #f3f4f6 !important;
+      border: 1px solid #26292e !important; border-radius: 18px !important; padding: 20px !important; max-width: 560px !important; width: 100% !important;
     }
-    #cartModal .modal,
-    #cartModal .urvan-cart {
-      direction: rtl !important;
-      text-align: right !important;
-      background: #141517 !important;
-      color: #f3f4f6 !important;
-      border: 1px solid #26292e !important;
-      border-radius: 18px !important;
-      padding: 20px !important;
-      max-width: 560px !important;
-      width: 100% !important;
-      max-height: 88vh !important;
-      overflow-y: auto !important;
-      font-family: inherit !important;
+    #cartModal .urvan-fields { display: flex !important; flex-direction: column !important; gap: 14px !important; margin-top: 16px !important; }
+    #cartModal .urvan-fields label { font-size: 13px !important; font-weight: 600 !important; color: #e5e7eb !important; }
+    #cartModal .urvan-fields input, #cartModal .urvan-fields select, #cartModal .urvan-fields textarea {
+      width: 100% !important; background: #1c1e22 !important; color: #f9fafb !important; border: 1px solid #32363e !important;
+      border-radius: 12px !important; padding: 12px 14px !important; font-size: 14px !important;
     }
-    #cartModal .urvan-fields {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-      margin-top: 16px !important;
-    }
-    #cartModal .urvan-fields > div {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 6px !important;
-      width: 100% !important;
-    }
-    #cartModal .urvan-fields label {
-      display: block !important;
-      width: 100% !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-      color: #e5e7eb !important;
-      margin: 0 !important;
-    }
-    #cartModal .urvan-fields input,
-    #cartModal .urvan-fields select,
-    #cartModal .urvan-fields textarea {
-      display: block !important;
-      width: 100% !important;
-      background: #1c1e22 !important;
-      color: #f9fafb !important;
-      border: 1px solid #32363e !important;
-      border-radius: 12px !important;
-      padding: 12px 14px !important;
-      font-size: 14px !important;
-      font-family: inherit !important;
-    }
-    #cartModal .urvan-fields textarea {
-      min-height: 92px !important;
-      resize: vertical !important;
-    }
-    #cartModal .urvan-fields input:focus,
-    #cartModal .urvan-fields select:focus,
-    #cartModal .urvan-fields textarea:focus {
-      outline: none !important;
-      border-color: #d92646 !important;
-    }
-    #cartModal .urvan-promo {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 10px !important;
-      width: 100% !important;
-    }
-    #cartModal .urvan-promo button {
-      flex: 0 0 auto !important;
-      height: 46px !important;
-      padding: 0 20px !important;
-      border-radius: 12px !important;
-      border: 1px solid #2b3a34 !important;
-      background: #1b2823 !important;
-      color: #e5e7eb !important;
-      font-weight: 600 !important;
-      cursor: pointer !important;
-      white-space: nowrap !important;
-    }
-    #cartModal .urvan-promo input {
-      flex: 1 1 auto !important;
-      min-width: 0 !important;
-      height: 46px !important;
-    }
-    #cartModal .urvan-summary {
-      margin-top: 18px !important;
-      padding-top: 14px !important;
-      border-top: 1px solid #26292e !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 10px !important;
-    }
-    #cartModal .urvan-summary .row {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      width: 100% !important;
-      font-size: 14px !important;
-    }
-    #cartModal .urvan-summary .total {
-      font-size: 20px !important;
-      font-weight: 700 !important;
-      color: #22c55e !important;
-      padding-top: 6px !important;
-    }
-    #cartModal .cod-note {
-      font-size: 12px !important;
-      color: #9ca3af !important;
-      text-align: left !important;
-    }
-    #cartModal .urvan-submit {
-      display: block !important;
-      width: 100% !important;
-      margin-top: 14px !important;
-      padding: 14px 18px !important;
-      border: 0 !important;
-      border-radius: 999px !important;
-      background: #d62849 !important;
-      color: #ffffff !important;
-      font-size: 15px !important;
-      font-weight: 700 !important;
-      cursor: pointer !important;
-    }
-    #cartModal .urvan-close-secondary {
-      display: block !important;
-      width: 100% !important;
-      margin-top: 10px !important;
-      padding: 11px !important;
-      border-radius: 12px !important;
-      border: 1px solid #2f333c !important;
-      background: transparent !important;
-      color: #cbd5e1 !important;
-      cursor: pointer !important;
-    }
-
-    /* Product Detail Modal */
-    #productModal .pd-modal {
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-    }
-    .pd-top {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-    .pd-top img {
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 14px;
-      background: #0f1d38;
-    }
-    .pd-info { display: flex; flex-direction: column; gap: 10px; }
+    #cartModal .urvan-promo { display: flex !important; gap: 10px !important; }
+    #cartModal .urvan-promo button { height: 46px !important; padding: 0 20px !important; border-radius: 12px !important; background: #1b2823 !important; color: #e5e7eb !important; }
+    #cartModal .urvan-summary { margin-top: 18px !important; padding-top: 14px !important; border-top: 1px solid #26292e !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
+    #cartModal .urvan-summary .row { display: flex !important; justify-content: space-between !important; font-size: 14px !important; }
+    #cartModal .urvan-summary .total { font-size: 20px !important; font-weight: 700 !important; color: #22c55e !important; }
+    #cartModal .urvan-submit { width: 100% !important; margin-top: 14px !important; padding: 14px 18px !important; border-radius: 999px !important; background: #d62849 !important; color: #fff !important; font-size: 15px !important; font-weight: 700 !important; }
+    #cartModal .urvan-close-secondary { width: 100% !important; margin-top: 10px !important; padding: 11px !important; border-radius: 12px !important; border: 1px solid #2f333c !important; background: transparent !important; color: #cbd5e1 !important; }
+    #productModal .pd-modal { max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; }
+    .pd-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .pd-top img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; }
     .pd-title { font-size: 1.4rem; font-weight: 800; }
     .pd-price { font-size: 1.2rem; font-weight: 800; color: #60a5fa; }
     .pd-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
-    .pd-more-title {
-      margin: 26px 0 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-    .pd-more-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 12px;
-    }
-    .pd-mini-card {
-      background: #071022;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.2s;
-    }
-    .pd-mini-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
-    .pd-mini-card img { width: 100%; height: 110px; object-fit: cover; background: #0f1d38; }
+    .pd-more-title { margin: 26px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 1.05rem; font-weight: 800; }
+    .pd-more-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .pd-mini-card { background: #071022; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .pd-mini-card img { width: 100%; height: 110px; object-fit: cover; }
     .pd-mini-body { padding: 8px; }
-    .pd-mini-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .pd-mini-name { font-size: 0.82rem; font-weight: 700; }
     .pd-mini-price { font-size: 0.8rem; color: #60a5fa; font-weight: 700; }
   </style>
 </head>
 <body>
-
-<!-- 1) Wave Intro Splash (Logo only) -->
-<div id="splash">
-  <div class="splash-logo">urvan.show</div>
-</div>
-
-<!-- 2) Post-Splash Blue Language Picker (Badini) -->
-<div id="langModal" dir="rtl" onclick="if(event.target===this)pickLang(localStorage.getItem('urvan_lang')||'ku')">
-  <div class="lang-card">
-    <div class="lang-logo">urvan.show</div>
-    <h2 class="lang-title">زمانێ خۆ هەلبژێرە</h2>
-    <p class="lang-sub">دشێی هەر دەمەکی ژ سەرێ پەڕی بگوھۆڕی.</p>
-    <div class="lang-list">
-      <button class="lang-option" onclick="pickLang('ku')">
-        <span>کوردی</span>
-        <span class="lang-hint">بادینی</span>
-      </button>
-      <button class="lang-option" onclick="pickLang('ar')">
-        <span>العربية</span>
-        <span class="lang-hint">عربي</span>
-      </button>
-      <button class="lang-option" onclick="pickLang('en')">
-        <span>English</span>
-        <span class="lang-hint">English</span>
-      </button>
+  <div id="splash"><div class="splash-logo">urvan.show</div></div>
+  <div id="langModal" dir="rtl" onclick="if(event.target===this)pickLang(localStorage.getItem('urvan_lang')||'ku')">
+    <div class="lang-card">
+      <div class="lang-logo">urvan.show</div>
+      <h2 class="lang-title">زمانێ خۆ هەلبژێرە</h2>
+      <p class="lang-sub">دشێی هەر دەمەکی ژ سەرێ پەڕی بگوھۆڕی.</p>
+      <div class="lang-list">
+        <button class="lang-option" onclick="pickLang('ku')"><span>کوردی</span><span class="lang-hint">بادینی</span></button>
+        <button class="lang-option" onclick="pickLang('ar')"><span>العربية</span><span class="lang-hint">عربي</span></button>
+        <button class="lang-option" onclick="pickLang('en')"><span>English</span><span class="lang-hint">English</span></button>
+      </div>
     </div>
   </div>
-</div>
-
-<header>
-  <div class="brand">urvan.show</div>
-  <div class="header-actions">
-    <button class="btn-outline" id="langBtn" onclick="openLangModal()">بادینی</button>
-    <button class="btn-outline" id="historyBtn" onclick="openHistory()">Orders</button>
-    <button class="btn-cart" onclick="openCart()"><span id="cartLabel">Cart</span> (<span id="cartCount">0</span>)</button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-content">
-    <h1>urvan.show</h1>
-    <p id="heroSub">Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.</p>
-    <span class="badge" id="codBadge">Cash on Delivery Available</span>
-  </div>
-</section>
-
-<div class="filters" id="filters"></div>
-<div class="grid" id="productGrid"></div>
-
-<!-- Footer -->
-<footer>
-  <div class="footer-brand" id="footerCredit">Made by urvan</div>
-  <a class="footer-phone" href="tel:07511402201">07511402201</a>
-  <div class="footer-links">
-    <a class="social-btn btn-wa" href="https://wa.me/9647511402201" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="social-btn btn-tt" href="https://www.tiktok.com/@urva.show" target="_blank" rel="noopener">TikTok @urva.show</a>
-  </div>
-  <div class="footer-note">© 2026 urvan.show</div>
-</footer>
-
-<!-- Cart Modal -->
-<div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
-  <div class="modal urvan-cart">
-    <div class="modal-head">
-   <h2 id="cartModalTitle">سەلکە — urvan.show</h2>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <select id="cartLangSelect" onchange="setCartLang(this.value)" aria-label="Cart language">
-          <option value="ku">کوردی</option>
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
+  <header>
+    <div class="brand">urvan.show</div>
+    <div class="header-actions">
+      <button class="btn-outline" id="langBtn" onclick="openLangModal()">بادینی</button>
+      <button class="btn-outline" id="historyBtn" onclick="openHistory()">Orders</button>
+      <button class="btn-cart" onclick="openCart()"><span id="cartLabel">Cart</span> (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+  <section class="hero">
+    <div class="hero-content">
+      <h1>urvan.show</h1>
+      <p id="heroSub">Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.</p>
+      <span class="badge" id="codBadge">Cash on Delivery Available</span>
+    </div>
+  </section>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="productGrid"></div>
+  <footer>
+    <div class="footer-brand" id="footerCredit">Made by urvan</div>
+    <a class="footer-phone" href="tel:07511402201">07511402201</a>
+    <div class="footer-links">
+      <a class="social-btn btn-wa" href="https://wa.me/9647511402201" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="social-btn btn-tt" href="https://www.tiktok.com/@urva.show" target="_blank" rel="noopener">TikTok @urva.show</a>
+    </div>
+    <div class="footer-note">© 2026 urvan.show</div>
+  </footer>
+  <div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
+    <div class="modal urvan-cart">
+      <div class="modal-head">
+        <h2 id="cartModalTitle">سەلکە — urvan.show</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select id="cartLangSelect" onchange="setCartLang(this.value)">
+            <option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option>
+          </select>
+          <button class="close-btn" onclick="closeCart()">&times;</button>
+        </div>
+      </div>
+      <div id="cartItems"></div>
+      <div class="urvan-fields">
+        <h3>زانیاریێن گەهاندنێ</h3>
+        <label for="custName">ناڤێ تە</label><input id="custName" type="text" placeholder="ناڤێ تە">
+        <label for="custPhone">ژمارا مۆبایلێ</label><input id="custPhone" type="tel" placeholder="0751 140 2201">
+        <label for="custCity">باژێر</label>
+        <select id="custCity" onchange="renderCart()">
+          <option value="Duhok|3000" data-ku="دهۆک — 3,000 د.ع" data-ar="دهوك — 3,000 د.ع" data-en="Duhok — 3,000 IQD">دهۆک — 3,000 د.ع</option>
+          <option value="Erbil|5000" data-ku="هەولێر — 5,000 د.ع" data-ar="أربيل — 5,000 د.ع" data-en="Erbil — 5,000 IQD">هەولێر — 5,000 د.ع</option>
+          <option value="Sulaymaniyah|5000" data-ku="سلێمانی — 5,000 د.ع" data-ar="السليمانية — 5,000 د.ع" data-en="Sulaymaniyah — 5,000 IQD">سلێمانی — 5,000 د.ع</option>
+          <option value="Zakho|3000" data-ku="زاخۆ — 3,000 د.ع" data-ar="زاخو — 3,000 د.ع" data-en="Zakho — 3,000 IQD">زاخۆ — 3,000 د.ع</option>
+          <option value="Kirkuk|6000" data-ku="کەرکووک — 6,000 د.ع" data-ar="كركوك — 6,000 د.ع" data-en="Kirkuk — 6,000 IQD">کەرکووک — 6,000 د.ع</option>
         </select>
-        <button class="close-btn" onclick="closeCart()">&times;</button>
+        <label for="custAddress">ناڤ و نیشان</label><input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
+        <label for="custNote">تێبینی (نە پێدڤییە)</label><textarea id="custNote" rows="3" placeholder="تێبینی..."></textarea>
+        <div class="urvan-promo"><button type="button" onclick="applyPromo()">بکاربینە</button><input id="promoCode" type="text" placeholder="کۆدی بنڤیسە (ئەگەر هەبیت)"></div>
+      </div>
+      <div class="urvan-summary">
+        <div class="row"><span>کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
+        <div class="row"><span>گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
+        <div class="row" id="discountRow" style="display:none;"><span>داشکاندن</span><span id="discountVal">0 د.ع</span></div>
+        <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
+        <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
+      </div>
+      <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
+      <div id="orderMessage"></div>
+      <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
+    </div>
+  </div>
+  <div id="productModal" class="modal-bg" onclick="if(event.target===this)closeProduct()">
+    <div class="pd-modal" id="productModalBox">
+      <div class="modal-head"><span style="color:#60a5fa;font-weight:800;">urvan.show</span><button class="close-btn" onclick="closeProduct()">&times;</button></div>
+      <div id="productDetailContent"></div>
+    </div>
+  </div>
+  <div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
+    <div class="modal"><div class="modal-head"><h2 id="historyTitle">Order History</h2><button class="close-btn" onclick="closeHistory()">&times;</button></div><div id="historyList"></div></div>
+  </div>
+  <div id="cancelReasonModal" class="modal-bg" onclick="if(event.target===this)closeCancelReasonModal()">
+    <div class="modal">
+      <div class="modal-head"><h2 id="cancelReasonTitle">Cancel Order</h2><button class="close-btn" onclick="closeCancelReasonModal()">&times;</button></div>
+      <p id="cancelReasonSub" style="color:var(--muted);font-size:0.9rem;"></p>
+      <select id="cancelReasonSelect" class="reason-select" onchange="toggleCustomReasonInput()"></select>
+      <input id="cancelReasonCustom" class="reason-input" type="text" style="display:none;" />
+      <div class="reason-actions">
+        <button class="btn-outline" id="cancelReasonBackBtn" onclick="closeCancelReasonModal()">Back</button>
+        <button class="btn-cancel" style="margin-top:0;" id="cancelReasonConfirmBtn" onclick="confirmCancelWithReason()">Confirm Cancel</button>
       </div>
     </div>
-    <div id="cartItems"></div>
-
-    <div class="urvan-fields">
-      <h3>زانیاریێن گەهاندنێ</h3>
-
-      <label for="custName">ناڤێ تە</label>
-      <input id="custName" type="text" placeholder="ناڤێ تە">
-
-      <label for="custPhone">ژمارا مۆبایلێ</label>
-      <input id="custPhone" type="tel" placeholder="0751 140 2201">
-
-      <label for="custCity">باژێر</label>
-      <select id="custCity" onchange="renderCart()">
-        <option value="Duhok|3000" data-ku="دهۆک — 3,000 د.ع" data-ar="دهوك — 3,000 د.ع" data-en="Duhok — 3,000 IQD">دهۆک — 3,000 د.ع</option>
-        <option value="Erbil|5000" data-ku="هەولێر — 5,000 د.ع" data-ar="أربيل — 5,000 د.ع" data-en="Erbil — 5,000 IQD">هەولێر — 5,000 د.ع</option>
-        <option value="Sulaymaniyah|5000" data-ku="سلێمانی — 5,000 د.ع" data-ar="السليمانية — 5,000 د.ع" data-en="Sulaymaniyah — 5,000 IQD">سلێمانی — 5,000 د.ع</option>
-        <option value="Zakho|3000" data-ku="زاخۆ — 3,000 د.ع" data-ar="زاخو — 3,000 د.ع" data-en="Zakho — 3,000 IQD">زاخۆ — 3,000 د.ع</option>
-        <option value="Kirkuk|6000" data-ku="کەرکووک — 6,000 د.ع" data-ar="كركوك — 6,000 د.ع" data-en="Kirkuk — 6,000 IQD">کەرکووک — 6,000 د.ع</option>
-      </select>
-
-      <label for="custAddress">ناڤ و نیشان</label>
-      <input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
-
-      <label for="custNote">تێبینی (نە پێدڤییە)</label>
-      <textarea id="custNote" rows="3" placeholder="تێبینی..."></textarea>
-
-      <div class="urvan-promo">
-        <button type="button" onclick="applyPromo()">بکاربینە</button>
-        <input id="promoCode" type="text" placeholder="کۆدی بنڤیسە (ئەگەر هەبیت)">
-      </div>
-    </div>
-
-    <div class="urvan-summary">
-      <div class="row"><span>کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
-      <div class="row"><span>گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
-      <div class="row" id="discountRow" style="display:none;"><span>داشکاندن</span><span id="discountVal">0 د.ع</span></div>
-      <div class="row total"><span>سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
-      <div class="cod-note">پارەدان دەمی وەرگرتنێ (COD)</div>
-    </div>
-
-    <button class="urvan-submit" id="orderBtn" onclick="sendOrder()">داخوازی بنێرە</button>
-    <div id="orderMessage"></div>
-    <button class="urvan-close-secondary" onclick="closeCart()">داخستن</button>
   </div>
-</div>
 
-<!-- Product Detail Modal -->
-<div id="productModal" class="modal-bg" onclick="if(event.target===this)closeProduct()">
-  <div class="pd-modal" id="productModalBox">
-    <div class="modal-head">
-      <span id="pdBrand" style="color:#60a5fa;font-weight:800;">urvan.show</span>
-      <button class="close-btn" onclick="closeProduct()">&times;</button>
-    </div>
-    <div id="productDetailContent"></div>
-  </div>
-</div>
+  <script>
+    let lang = localStorage.getItem("urvan_lang") || localStorage.getItem("lang") || "ku";
+    if (!["ku", "ar", "en"].includes(lang)) lang = "ku";
+    window.currentLang = lang;
 
-<!-- Order History Modal -->
-<div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="historyTitle">Order History</h2>
-      <button class="close-btn" onclick="closeHistory()">&times;</button>
-    </div>
-    <div id="historyList"></div>
-  </div>
-</div>
+    let currentCat = "All";
+    let cart = [];
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
+    let pendingCancelOrderId = null;
 
-<!-- Cancel Reason Modal (Pending orders only) -->
-<div id="cancelReasonModal" class="modal-bg" onclick="if(event.target===this)closeCancelReasonModal()">
-  <div class="modal">
-    <div class="modal-head">
-      <h2 id="cancelReasonTitle">Cancel Order</h2>
-      <button class="close-btn" onclick="closeCancelReasonModal()">&times;</button>
-    </div>
-    <p id="cancelReasonSub" style="color:var(--muted);font-size:0.9rem;"></p>
-    <select id="cancelReasonSelect" class="reason-select" onchange="toggleCustomReasonInput()"></select>
-    <input id="cancelReasonCustom" class="reason-input" type="text" style="display:none;" />
-    <div class="reason-actions">
-      <button class="btn-outline" id="cancelReasonBackBtn" onclick="closeCancelReasonModal()">Back</button>
-      <button class="btn-cancel" style="margin-top:0;" id="cancelReasonConfirmBtn" onclick="confirmCancelWithReason()">Confirm Cancel</button>
-    </div>
-  </div>
-</div>
+    const i18n = {
+      en: { nextLabel: "بادینی", heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.", codBadge: "Cash on Delivery Available", cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History", name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)", addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.", sending: "Sending...", pendingMsg: "Your order is pending, you have to wait!", orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order", cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel", alreadyApproved: "This order was already approved and cannot be cancelled!", fillDetails: "Please fill in your details.", footerCredit: "Made by urvan", cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.", customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel" },
+      ku: { nextLabel: "بادینی", heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.", codBadge: "پارەدان ل دەمێ وەرگرتنێ", cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان", name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە", addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.", sending: "دهێتە هنارتن...", pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!", orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ", cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن", alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!", fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan", cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.", customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە" },
+      ar: { nextLabel: "بادینی", heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.", codBadge: "الدفع عند الاستلام متوفر", cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات", name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)", addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.", sending: "جاري الإرسال...", pendingMsg: "طلبك قيد الانتظار، يرجى الانتظار للموافقة!", orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب", cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء", alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!", fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan", cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.", customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء" }
+    };
 
-<script>
-  let lang = localStorage.getItem("urvan_lang") || localStorage.getItem("lang") || "ku";
-  if (!["ku", "ar", "en"].includes(lang)) lang = "ku";
-  window.currentLang = lang;
+    const cancelReasons = {
+      en: ["Changed my mind", "Ordered by mistake", "Found a better price", "Delivery taking too long", "Wrong item or address", "Other reason"],
+      ku: ["هزرێ خۆ گوھۆڕی", "ب خەلەتی هاتە داخوازی", "بهایەکێ باشتر دیت", "گەهاندن یا درەنگە", "بەرهەم یان ناڤونیشانێ خەلەت", "ئەگەرەکێ دی"],
+      ar: ["غيرت رأيي", "تم الطلب بالخطأ", "وجدت سعراً أفضل", "التوصيل يستغرق وقتاً طويلاً", "منتج أو عنوان خاطئ", "سبب آخر"]
+    };
 
-  let currentCat = "All";
-  let cart = [];
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
-  let pendingCancelOrderId = null;
+    const products = [
+      { id: 6, sku: "SKU-006", cat: "Watches", stock: 99, nameEn: "Black Watch", nameKu: "دەمژمێرا ڕەش", nameAr: "ساعة سوداء", price: 8000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" },
+      { id: 2, sku: "SKU-005", cat: "Watches", stock: 2, nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 9000, img: "https://github.com/urvanshow/urvan-show/blob/main/Screenshot%202026-12-29%20162514.png?raw=true" },
+      { id: 3, sku: "SKU-003", cat: "Watches", stock: 99, nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
+      { id: 4, sku: "SKU-004", cat: "Bracelets", stock: 99, nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
+      { id: 5, sku: "SKU-007", cat: "Cologne", stock: 99, nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", nameAr: "عطر عود الليل", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" }
+    ];
 
-  const i18n = {
-    en: {
-      nextLabel: "بادینی",
-      heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.",
-      codBadge: "Cash on Delivery Available",
-      cart: "Cart",
-      orders: "Orders",
-      yourCart: "Your Cart",
-      orderHistory: "Order History",
-      name: "Full Name",
-      phone: "Phone Number",
-      city: "City / Address",
-      placeOrder: "Place Order (Cash on Delivery)",
-      addToCart: "Add to Cart",
-      added: "Added! ✓",
-      emptyCart: "Your cart is empty.",
-      sending: "Sending...",
-      pendingMsg: "Your order is pending, you have to wait!",
-      orderIdLabel: "Order ID:",
-      noOrders: "No orders yet.",
-      cancelOrder: "Cancel Order",
-      cancelling: "Cancelling...",
-      approvedLock: "Approved — Cannot cancel",
-      alreadyApproved: "This order was already approved and cannot be cancelled!",
-      fillDetails: "Please fill in your details.",
-      footerCredit: "Made by urvan",
-      cancelTitle: "Why are you cancelling?",
-      cancelSub: "Select a reason before cancelling this pending order.",
-      customPlaceholder: "Write your reason...",
-      backBtn: "Keep Order",
-      confirmCancelBtn: "Confirm Cancel"
-    },
-    ku: {
-      nextLabel: "بادینی",
-      heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
-      codBadge: "پارەدان ل دەمێ وەرگرتنێ",
-      cart: "سەلکە",
-      orders: "داخواز",
-      yourCart: "سەلکا تە",
-      orderHistory: "مێژووا داخوازان",
-      name: "ناڤێ تەمام",
-      phone: "ژمارا مۆبایلێ",
-      city: "باژێڕ / ناڤونیشان",
-      placeOrder: "داخوازێ بکە",
-addToCart: "زێدە بکە د سەلکێ دا",      added: "هاتە زێدەکرن! ✓",
-      emptyCart: "سەلکا تە یا ڤالایە.",
-      sending: "دهێتە هنارتن...",
-      pendingMsg: "داخوازا تە ل هیڤییا پشتڕاستکرنێیە، هیڤییە چاڤەڕێ بە!",
-      orderIdLabel: "ژمارا داخوازێ:",
-      noOrders: "چ داخواز نینن.",
-      cancelOrder: "هەلوەشاندنا داخوازێ",
-      cancelling: "دهێتە هەلوەشاندن...",
-      approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
-      alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
-      fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.",
-      footerCredit: "دروستکری ژلایێ urvan",
-      cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟",
-      cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.",
-      customPlaceholder: "ئەگەری بنڤیسە...",
-      backBtn: "بەردەوام بە",
-      confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە"
-    },
-    ar: {
-      nextLabel: "بادینی",
-      heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.",
-      codBadge: "الدفع عند الاستلام متوفر",
-      cart: "السلة",
-      orders: "الطلبات",
-      yourCart: "سلتك",
-      orderHistory: "سجل الطلبات",
-      name: "الاسم الكامل",
-      phone: "رقم الهاتف",
-      city: "المدينة / العنوان",
-      placeOrder: "تأكيد الطلب (الدفع عند الاستلام)",
-      addToCart: "أضف إلى السلة",
-      added: "تمت الإضافة! ✓",
-      emptyCart: "سلتك فارغة.",
-      sending: "جاري الإرسال...",
-      pendingMsg: "طلبك قيد الانتظار، يرجى الانتظار للموافقة!",
-      orderIdLabel: "رقم الطلب:",
-      noOrders: "لا توجد طلبات بعد.",
-      cancelOrder: "إلغاء الطلب",
-      cancelling: "جاري الإلغاء...",
-      approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
-      alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
-      fillDetails: "يرجى ملء جميع بياناتك.",
-      footerCredit: "صُنع بواسطة urvan",
-      cancelTitle: "لماذا تريد إلغاء الطلب؟",
-      cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.",
-      customPlaceholder: "اكتب السبب...",
-      backBtn: "الاحتفاظ بالطلب",
-      confirmCancelBtn: "تأكيد الإلغاء"
+    const categories = [
+      { key: "All", en: "All", ku: "هەمی", ar: "الكل" },
+      { key: "Watches", en: "Watches", ku: "دەمژمێر", ar: "ساعات" },
+      { key: "Bracelets", en: "Bracelets", ku: "بازنگ", ar: "أساور" },
+      { key: "Cologne", en: "Cologne", ku: "عەتر", ar: "عطور" }
+    ];
+
+    function t(key) { return i18n[lang][key]; }
+    function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
+    function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
+    function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
+    function stockLabel(p) {
+      const n = Number(p.stock ?? 99);
+      if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو");
+      return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
     }
-  };
-
-  const cancelReasons = {
-    en: [
-      "Changed my mind",
-      "Ordered by mistake",
-      "Found a better price",
-      "Delivery taking too long",
-      "Wrong item or address",
-      "Other reason"
-    ],
-    ku: [
-      "هزرێ خۆ گوھۆڕی",
-      "ب خەلەتی هاتە داخوازی",
-      "بهایەکێ باشتر دیت",
-      "گەهاندن یا درەنگە",
-      "بەرهەم یان ناڤونیشانێ خەلەت",
-      "ئەگەرەکێ دی"
-    ],
-    ar: [
-      "غيرت رأيي",
-      "تم الطلب بالخطأ",
-      "وجدت سعراً أفضل",
-      "التوصيل يستغرق وقتاً طويلاً",
-      "منتج أو عنوان خاطئ",
-      "سبب آخر"
-    ]
-  };
-
-  const products = [
-{ id: 6, cat: "Watches", stock: 99, nameEn: "Black Watch", nameKu: "دەمژمێرا ڕەش", nameAr: "ساعة سوداء", price: 8000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" },
-{ id: 2, cat: "Watches", stock: 2, nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 9000, img: "https://github.com/urvanshow/urvan-show/blob/main/Screenshot%202026-12-29%20162514.png?raw=true" },
-{ id: 3, cat: "Watches", stock: 99, nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
-{ id: 4, cat: "Bracelets", stock: 99, nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
-{ id: 5, cat: "Cologne", stock: 99, nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", nameAr: "عطر عود الليل", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" },
-  ];
-
-  const categories = [
-    { key: "All", en: "All", ku: "هەمی", ar: "الكل" },
-    { key: "Watches", en: "Watches", ku: "دەمژمێر", ar: "ساعات" },
-    { key: "Bracelets", en: "Bracelets", ku: "بازنگ", ar: "أساور" },
-    { key: "Cologne", en: "Cologne", ku: "عەتر", ar: "عطور" }
-  ];
-
-  function t(key) { return i18n[lang][key]; }
-  function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
-  function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو"); return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`); }
-  function openLangModal() {
-    const modal = document.getElementById("langModal");
-    if (modal) modal.classList.add("open");
-  }
-
-  function closeLangModal() {
-    const modal = document.getElementById("langModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  function pickLang(selected) {
-    const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
-    window.currentLang = next;
-    lang = next;
-    localStorage.setItem("urvan_lang", next);
-    localStorage.setItem("lang", next);
-
-    const isLtr = next === "en";
-    document.documentElement.lang = next;
-    document.documentElement.dir = isLtr ? "ltr" : "rtl";
-    document.body.dir = isLtr ? "ltr" : "rtl";
-    document.body.classList.toggle("rtl", !isLtr);
-
-    closeLangModal();
-
-    const cartSel = document.getElementById("cartLangSelect");
-    if (cartSel) cartSel.value = next;
-
-    applyUIText();
-    renderFilters();
-    renderProducts();
-    renderCart();
-  }
-
-  function applyUIText() {
-    document.getElementById("langBtn").textContent = t("nextLabel");
-    document.getElementById("heroSub").textContent = t("heroSub");
-    document.getElementById("codBadge").textContent = t("codBadge");
-    document.getElementById("cartLabel").textContent = t("cart");
-    document.getElementById("historyBtn").textContent = t("orders");
-    document.getElementById("cartModalTitle").textContent = t("yourCart");
-    const hTitle = document.getElementById("historyTitle");
-    if (hTitle) hTitle.textContent = t("orderHistory");
-    document.getElementById("custName").placeholder = t("name");
-    document.getElementById("custPhone").placeholder = t("phone");
-    document.getElementById("orderBtn").textContent = t("placeOrder");
-    document.getElementById("footerCredit").textContent = t("footerCredit");
-  }
-
-  function renderFilters() {
-    const el = document.getElementById("filters");
-    if (!el) return;
-    el.innerHTML = categories.map(c =>
-      `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`
-    ).join("");
-  }
-
-  function setCat(cat) {
-    currentCat = cat;
-    renderFilters();
-    renderProducts();
-  }
-
-  function renderProducts() {
-    const grid = document.getElementById("productGrid");
-    if (!grid) return;
-    const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
-    grid.innerHTML = list.map(p => `
-      <div class="card" onclick="openProduct(${p.id})">
-        <img src="${p.img}" alt="${p.nameEn}" />
-        <div class="card-body">
-          <div class="card-title">${pName(p)}</div>
-  <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
-          <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  const productDescriptions = {
-    6: {
-      en: "Clean matte black watch built for everyday wear with a comfortable strap and crisp dial.",
-      ku: "دەمژمێرا ڕەش یا جوان بۆ بکارئینانا ڕۆژانە، ب قایشەکێ ئارام و دیزاینەکێ مۆدێرن.",
-      ar: "ساعة سوداء أنيقة مناسبة للاستخدام اليومي مع سوار مريح وتصميم عصري."
-    },
-    2: {
-      en: "Bold gold-tone watch paired with a deep green dial for a sharp, standout look.",
-      ku: "دەمژمێرا زێڕی ب ڕووێ کەسک بۆ ستایلەکێ جودا و دیار.",
-      ar: "ساعة بلون ذهبي فاخر مع ميناء أخضر جذاب لإطلالة مميزة."
-    },
-    3: {
-      en: "Sleek stealth black watch with a durable finish and classic minimalist face.",
-      ku: "دەمژمێرا ڕەش یا تایبەت ب کوالیتییەکێ بلند و شێوازەکێ کلاسیک.",
-      ar: "ساعة سوداء فاخرة بجودة عالية وتصميم كلاسيكي أنيق."
-    },
-    4: {
-      en: "Polished stainless steel link bracelet that pairs effortlessly with any watch.",
-      ku: "بازنگا ستێل یا بریقەدار کو گەلەک جوان دگەل هەر دەمژمێرەکێ دگونجیت.",
-      ar: "سوار ستانلس ستيل مصقول يتناسق بسهولة مع جميع الساعات."
-    },
-    5: {
-      en: "Rich, long-lasting evening cologne with warm oud and subtle woody notes.",
-      ku: "عەترێ شەڤێ ب بێهنەکا خۆش و دەم-درێژ یا عود و دارێن گەرم.",
-      ar: "عطر مسائي فاخر بثبات عالٍ ونفحات العود والخشب الدافئة."
+    function openLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.add("open"); }
+    function closeLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.remove("open"); }
+    function pickLang(selected) {
+      const next = ["ku", "ar", "en"].includes(selected) ? selected : "ku";
+      window.currentLang = next; lang = next;
+      localStorage.setItem("urvan_lang", next); localStorage.setItem("lang", next);
+      const isLtr = next === "en";
+      document.documentElement.lang = next; document.documentElement.dir = isLtr ? "ltr" : "rtl";
+      document.body.dir = isLtr ? "ltr" : "rtl"; document.body.classList.toggle("rtl", !isLtr);
+      closeLangModal();
+      const cartSel = document.getElementById("cartLangSelect"); if (cartSel) cartSel.value = next;
+      applyUIText(); renderFilters(); renderProducts(); renderCart();
     }
-  };
-
-  function pDesc(p) {
-    const d = productDescriptions[p.id];
-    if (!d) return "";
-    return lang === "en" ? d.en : (lang === "ku" ? d.ku : d.ar);
-  }
-
-  function moreLabel() {
-    return lang === "en" ? "More Products" : (lang === "ku" ? "بەرهەمێن دی" : "منتجات أخرى");
-  }
-
-  function openProduct(id) {
-    const p = products.find(x => x.id === id);
-    if (!p) return;
-    const others = products.filter(x => x.id !== id);
-    const content = document.getElementById("productDetailContent");
-    const modalBox = document.getElementById("productModalBox");
-    const modal = document.getElementById("productModal");
-    if (!content || !modal) return;
-
-  content.innerHTML = `
-      <div class="pd-top">
-        <img src="${p.img}" alt="${p.nameEn}" />
-        <div class="pd-info">
-          <div class="pd-title">${pName(p)}</div>
-          <div class="pd-price">${formatIQD(p.price)}</div>
-          <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : "clicked"}" data-id="${p.id}">${stockLabel(p)}</div>
-          <p class="pd-desc">${pDesc(p)}</p>
-          <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
-        </div>
-      </div>
-      <div class="pd-more-title">${moreLabel()}</div>
-      <div class="pd-more-grid">
-        ${others.map(o => `
-          <div class="pd-mini-card" onclick="openProduct(${o.id})">
-            <img src="${o.img}" alt="${o.nameEn}" />
-            <div class="pd-mini-body">
-              <div class="pd-mini-name">${pName(o)}</div>
-              <div class="pd-mini-price">${formatIQD(o.price)}</div>
-              <div class="stock-tag ${Number(o.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${o.id}">${stockLabel(o)}</div>
-            </div>
+    function applyUIText() {
+      document.getElementById("langBtn").textContent = t("nextLabel");
+      document.getElementById("heroSub").textContent = t("heroSub");
+      document.getElementById("codBadge").textContent = t("codBadge");
+      document.getElementById("cartLabel").textContent = t("cart");
+      document.getElementById("historyBtn").textContent = t("orders");
+      document.getElementById("cartModalTitle").textContent = t("yourCart");
+      const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
+      document.getElementById("custName").placeholder = t("name");
+      document.getElementById("custPhone").placeholder = t("phone");
+      document.getElementById("orderBtn").textContent = t("placeOrder");
+      document.getElementById("footerCredit").textContent = t("footerCredit");
+    }
+    function renderFilters() {
+      const el = document.getElementById("filters");
+      if (!el) return;
+      el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
+    }
+    function setCat(cat) { currentCat = cat; renderFilters(); renderProducts(); }
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      if (!grid) return;
+      const list = currentCat === "All" ? products : products.filter(p => p.cat === currentCat);
+      grid.innerHTML = list.map(p => `
+        <div class="card" onclick="openProduct(${p.id})">
+          <img src="${p.img}" alt="${p.nameEn}" />
+          <div class="card-body">
+            <div class="card-title">${pName(p)}</div>
+            <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
+            <button class="btn-add" id="add-${p.id}" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button>
           </div>
-        `).join("")}
-      </div>
-    `;
-    if (modalBox) modalBox.scrollTop = 0;
-    modal.classList.add("open");
-  }
-
-  function closeProduct() {
-    const modal = document.getElementById("productModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  function addToCart(id) {
-  const p = products.find(x => x.id === id);
-  if (!p) return;
-  const maxStock = Math.max(0, Number(p.stock ?? 99));
-  const currentQty = cart.filter(x => x.id === id).reduce((sum, x) => sum + Number(x.qty || 1), 0);
-  if (maxStock <= 0 || currentQty >= maxStock) {
-    alert(lang === "en" ? `Only ${maxStock} left in stock` : (lang === "ar" ? `متبقي ${maxStock} فقط` : `تەنها ${maxStock} دنا ماینە`));
-    return;
-  }
-  cart.push({ ...p, qty: 1 });
-  document.getElementById("cartCount").textContent = cart.reduce((sum, x) => sum + Number(x.qty || 1), 0);
-  const btn = document.getElementById("add-" + id);
-  if (btn) {
-    btn.textContent = t("added");
-    btn.classList.add("added");
-    setTimeout(() => { btn.textContent = t("addToCart"); btn.classList.remove("added"); }, 900);
-  }
-  const pdBtn = document.getElementById("pd-add-" + id);
-  if (pdBtn) {
-    pdBtn.textContent = t("added");
-    setTimeout(() => { pdBtn.textContent = t("addToCart"); }, 900);
-  }
-  renderCart();
-}
-  function getDeliveryFee() {
-    const cityEl = document.getElementById("custCity");
-    if (!cityEl || !cityEl.value) return 0;
-    const parts = cityEl.value.split("|");
-    return Number(parts[1] || 0);
-  }
-
-  function renderCart() {
-    const box = document.getElementById("cartItems");
-    const totalEl = document.getElementById("cartTotal");
-    if (!box) return;
-
-    const currentLang = ["ku", "ar", "en"].includes(window.currentLang) ? window.currentLang : lang;
-    const unit = currentLang === "en" ? "IQD" : "د.ع";
-    const fmt = (n) => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
-    const setText = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-
-    if (!Array.isArray(cart) || cart.length === 0) {
-      box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-      setText("subtotalVal", fmt(0));
-      setText("deliveryVal", fmt(0));
-      setText("discountVal", fmt(0));
-      if (totalEl) totalEl.textContent = fmt(0);
-      return;
+        </div>
+      `).join("");
     }
-
-    const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
-    const delivery = getDeliveryFee();
-    const discount = Number(window.promoDiscountIQD || 0);
-    const grandTotal = Math.max(0, subtotal + delivery - discount);
-
-    box.innerHTML = cart.map((i, idx) => `
-      <div class="cart-item">
-        <span>${pName(i)}</span>
-        <span>${formatIQD(i.price)} <button class="close-btn" style="font-size:1rem;" onclick="removeItem(${idx})">×</button></span>
-      </div>`
-    ).join("");
-
-    setText("subtotalVal", fmt(subtotal));
-    setText("deliveryVal", fmt(delivery));
-    setText("discountVal", fmt(discount));
-    if (totalEl) totalEl.textContent = fmt(grandTotal);
-  }
-
-  function removeItem(idx) {
-    cart.splice(idx, 1);
-    document.getElementById("cartCount").textContent = cart.length;
-    renderCart();
-  }
-
-  const cartI18n = {
-    en: {
-      title: "Cart — urvan.show",
-      deliveryInfo: "Delivery Information",
-      nameLabel: "Full Name",
-      namePh: "Your full name",
-      phoneLabel: "Phone Number",
-      phonePh: "0751 140 2201",
-      cityLabel: "City",
-      addressLabel: "Address",
-      addressPh: "Neighborhood, street, landmark",
-      noteLabel: "Note (optional)",
-      notePh: "Any note...",
-      applyBtn: "Apply",
-      promoPh: "Enter promo code (if any)",
-      subtotal: "Subtotal",
-      delivery: "Delivery",
-      discount: "Discount",
-      total: "Total",
-      codNote: "Cash on Delivery (COD)",
-      submit: "Place Order",
-      close: "Close"
-    },
-    ku: {
-      title: "سەلە — urvan.show",
-      deliveryInfo: "زانیاریێن گەهاندنێ",
-      nameLabel: "ناڤێ تە",
-      namePh: "ناڤێ تە",
-      phoneLabel: "ژمارا مۆبایلێ",
-      phonePh: "0751 140 2201",
-      cityLabel: "باژێر",
-      addressLabel: "ناڤ و نیشان",
-      addressPh: "گەڕەک، کۆلان، نیشانەک",
-      noteLabel: "تێبینی (نە پێدڤییە)",
-      notePh: "تێبینی...",
-      applyBtn: "بکاربینە",
-      promoPh: "کۆدی بنڤیسە (ئەگەر هەبیت)",
-      subtotal: "کۆیی کاڵایان",
-      delivery: "گەهاندن",
-      discount: "داشکاندن",
-      total: "سەرجەم",
-      codNote: "پارەدان دەمی وەرگرتنێ (COD)",
-      submit: "داخوازی بنێرە",
-      close: "داخستن"
-    },
-    ar: {
-      title: "السلة — urvan.show",
-      deliveryInfo: "معلومات التوصيل",
-      nameLabel: "الاسم الكامل",
-      namePh: "الاسم الكامل",
-      phoneLabel: "رقم الهاتف",
-      phonePh: "0751 140 2201",
-      cityLabel: "المدينة",
-      addressLabel: "العنوان",
-      addressPh: "الحي، الشارع، أقرب نقطة دالة",
-      noteLabel: "ملاحظة (اختياري)",
-      notePh: "ملاحظة...",
-      applyBtn: "تطبيق",
-      promoPh: "أدخل كود الخصم (إن وجد)",
-      subtotal: "المجموع الفرعي",
-      delivery: "التوصيل",
-      discount: "الخصم",
-      total: "المجموع الكلي",
-      codNote: "الدفع عند الاستلام (COD)",
-      submit: "إرسال الطلب",
-      close: "إغلاق"
+    function openProduct(id) {
+      const p = products.find(x => x.id === id); if (!p) return;
+      const others = products.filter(x => x.id !== id);
+      const content = document.getElementById("productDetailContent");
+      const modal = document.getElementById("productModal");
+      if (!content || !modal) return;
+      content.innerHTML = `
+        <div class="pd-top">
+          <img src="${p.img}" alt="${p.nameEn}" />
+          <div>
+            <div class="pd-title">${pName(p)}</div>
+            <div class="pd-price">${formatIQD(p.price)}</div>
+            <div class="stock-tag ${Number(p.stock ?? 99) <= 0 ? "sold-out" : "clicked"}">${stockLabel(p)}</div>
+            <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" onclick="addToCart(${p.id})">${t("addToCart")}</button>
+          </div>
+        </div>
+        <div class="pd-more-title">${lang === "en" ? "More Products" : (lang === "ar" ? "منتجات أخرى" : "بەرهەمێن دی")}</div>
+        <div class="pd-more-grid">
+          ${others.map(o => `<div class="pd-mini-card" onclick="openProduct(${o.id})"><img src="${o.img}" alt="${o.nameEn}" /><div class="pd-mini-body"><div class="pd-mini-name">${pName(o)}</div><div class="pd-mini-price">${formatIQD(o.price)}</div></div></div>`).join("")}
+        </div>`;
+      modal.classList.add("open");
     }
-  };
-
-  function applyCartLang(selectedLang) {
-    const l = ["ku", "ar", "en"].includes(selectedLang) ? selectedLang : "ku";
-    const c = cartI18n[l];
-    const isLtr = l === "en";
-
-    const cartBox = document.querySelector("#cartModal .urvan-cart");
-    if (cartBox) {
-      cartBox.dir = isLtr ? "ltr" : "rtl";
-      cartBox.style.direction = isLtr ? "ltr" : "rtl";
-      cartBox.style.textAlign = isLtr ? "left" : "right";
+    function closeProduct() { const m = document.getElementById("productModal"); if (m) m.classList.remove("open"); }
+    function addToCart(id) {
+      const p = products.find(x => x.id === id); if (!p) return;
+      const maxStock = Math.max(0, Number(p.stock ?? 99));
+      const currentQty = cart.filter(x => x.id === id).reduce((s, x) => s + Number(x.qty || 1), 0);
+      if (maxStock <= 0 || currentQty >= maxStock) return alert(lang === "en" ? `Only ${maxStock} left` : `${maxStock} دانە ماینە`);
+      cart.push({ ...p, qty: 1 });
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
+      renderCart();
     }
+    function getDeliveryFee() { const el = document.getElementById("custCity"); return el && el.value ? Number(el.value.split("|")[1] || 0) : 0; }
+    function renderCart() {
+      const box = document.getElementById("cartItems"), totalEl = document.getElementById("cartTotal");
+      if (!box) return;
+      const unit = lang === "en" ? "IQD" : "د.ع";
+      const fmt = n => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
+        document.getElementById("subtotalVal").textContent = fmt(0);
+        document.getElementById("deliveryVal").textContent = fmt(0);
+        if (totalEl) totalEl.textContent = fmt(0);
+        return;
+      }
+      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
+      const delivery = getDeliveryFee();
+      box.innerHTML = cart.map((i, idx) => `<div class="cart-item"><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
+      document.getElementById("subtotalVal").textContent = fmt(subtotal);
+      document.getElementById("deliveryVal").textContent = fmt(delivery);
+      if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
+    }
+    function removeItem(idx) { cart.splice(idx, 1); document.getElementById("cartCount").textContent = cart.length; renderCart(); }
+    function setCartLang(selected) { pickLang(selected); }
+    function openCart() { document.getElementById("orderMessage").innerHTML = ""; renderCart(); document.getElementById("cartModal").classList.add("open"); }
+    function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
+    function applyPromo() { renderCart(); }
+    function getOrders() { return JSON.parse(localStorage.getItem("urvan_orders") || "[]"); }
+    function saveOrders(list) { localStorage.setItem("urvan_orders", JSON.stringify(list)); }
 
-    const setText = (sel, txt) => {
-      const el = document.querySelector(sel);
-      if (el) el.textContent = txt;
-    };
-    const setPh = (sel, txt) => {
-      const el = document.querySelector(sel);
-      if (el) el.placeholder = txt;
-    };
-
-    setText("#cartModalTitle", c.title);
-    setText("#cartModal .urvan-fields h3", c.deliveryInfo);
-    setText('label[for="custName"]', c.nameLabel);
-    setPh("#custName", c.namePh);
-    setText('label[for="custPhone"]', c.phoneLabel);
-    setPh("#custPhone", c.phonePh);
-    setText('label[for="custCity"]', c.cityLabel);
-    setText('label[for="custAddress"]', c.addressLabel);
-    setPh("#custAddress", c.addressPh);
-    setText('label[for="custNote"]', c.noteLabel);
-    setPh("#custNote", c.notePh);
-    setText("#cartModal .urvan-promo button", c.applyBtn);
-    setPh("#promoCode", c.promoPh);
-
-    const rows = document.querySelectorAll("#cartModal .urvan-summary .row");
-    if (rows[0]) rows[0].firstElementChild.textContent = c.subtotal;
-    if (rows[1]) rows[1].firstElementChild.textContent = c.delivery;
-    if (rows[2]) rows[2].firstElementChild.textContent = c.discount;
-    if (rows[3]) rows[3].firstElementChild.textContent = c.total;
-
-    setText("#cartModal .cod-note", c.codNote);
-    setText("#orderBtn", c.submit);
-    setText("#cartModal .urvan-close-secondary", c.close);
-
-    document.querySelectorAll("#custCity option").forEach(opt => {
-      const label = opt.getAttribute(`data-${l}`);
-      if (label) opt.textContent = label;
-    });
-  }
-
-  function setCartLang(selectedLang) {
-    const normalized = ["ku", "ar", "en"].includes(selectedLang) ? selectedLang : "ku";
-    window.currentLang = normalized;
-    lang = normalized;
-    localStorage.setItem("lang", normalized);
-    const sel = document.getElementById("cartLangSelect");
-    if (sel) sel.value = normalized;
-    applyCartLang(normalized);
-    renderCart();
-  }
-
-  function openCart() {
-    const orderMsg = document.getElementById("orderMessage");
-    if (orderMsg) orderMsg.innerHTML = "";
-    const saved = (window.currentLang || localStorage.getItem("lang") || "ku").toLowerCase();
-    setCartLang(saved.startsWith("ar") ? "ar" : saved.startsWith("en") ? "en" : "ku");
-    renderCart();
-    const modal = document.getElementById("cartModal");
-    if (modal) modal.classList.add("open");
-  }
-
-  function closeCart() {
-    const modal = document.getElementById("cartModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  function applyPromo() {
-    renderCart();
-  }
-
-  function getOrders() { return JSON.parse(localStorage.getItem("urvan_orders") || "[]"); }
-  function saveOrders(list) { localStorage.setItem("urvan_orders", JSON.stringify(list)); }
-
-  async function sendOrder() {
-    if (cart.length === 0) return alert(t("emptyCart"));
-    const name = document.getElementById("custName").value.trim();
-    const phone = document.getElementById("custPhone").value.trim();
-    const city = document.getElementById("custCity").value.trim();
-    if (!name || !phone || !city) return alert(t("fillDetails"));
-
-    const orderId = "URV-" + Date.now().toString().slice(-6);
-    const date = new Date().toLocaleString();
-    const itemsText = cart.map(i => i.nameEn).join(", ");
-    const subtotal = cart.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 1), 0);
-    const total = Math.max(0, subtotal + getDeliveryFee() - Number(window.promoDiscountIQD || 0));
-
-    const btn = document.getElementById("orderBtn");
-    btn.disabled = true;
-    btn.textContent = t("sending");
-
-    const payload = { action: "create", orderId, date, name, phone, city, items: itemsText, total: formatIQD(total) };
-
-    if (typeof SCRIPT_URL !== "undefined" && !SCRIPT_URL.includes("YOUR_DEPLOY_ID")) {
+    async function sendOrder() {
+      if (!cart.length) return alert(t("emptyCart"));
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      if (!name || !phone || !city) return alert(t("fillDetails"));
+      const orderId = "URV-" + Date.now().toString().slice(-6);
+      const date = new Date().toLocaleString();
+      const itemsText = cart.map(i => `${i.sku || i.id} x ${i.qty || 1}`).join(", ");
+      const total = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0) + getDeliveryFee();
+      const btn = document.getElementById("orderBtn");
+      btn.disabled = true; btn.textContent = t("sending");
+      const payload = { action: "create", orderId, date, name, phone, city, item: itemsText, items: itemsText, total: formatIQD(total) };
       try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
+        await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      } catch (e) {}
+      const orders = getOrders(); orders.unshift({ ...payload, status: "Pending" }); saveOrders(orders);
+      cart = []; document.getElementById("cartCount").textContent = "0"; renderCart();
+      document.getElementById("orderMessage").innerHTML = `<div class="status-box"><strong>${t("pendingMsg")}</strong><br/><small>${t("orderIdLabel")} ${orderId}</small></div>`;
+      btn.disabled = false; btn.textContent = t("placeOrder");
+    }
+
+    async function openHistory() {
+      document.getElementById("historyModal").classList.add("open");
+      renderHistory(); await syncStatuses(); renderHistory();
+    }
+    function closeHistory() { document.getElementById("historyModal").classList.remove("open"); }
+
+    async function syncStatuses() {
+      const orders = getOrders();
+      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
+      try {
+        const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${SCRIPT_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok) {
+          if (Array.isArray(data.orders) && orders.length > 0) {
+            const map = new Map(data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()]));
+            orders.forEach(o => { const latest = map.get(String(o.orderId || "").trim()); if (latest) o.status = latest; });
+            saveOrders(orders);
+          }
+          if (data.stock && typeof data.stock === "object") applyLiveStock(data.stock);
+        }
       } catch (e) {}
     }
 
-    const orders = getOrders();
-    orders.unshift({ ...payload, status: "Pending" });
-    saveOrders(orders);
-
-    cart = [];
-    document.getElementById("cartCount").textContent = "0";
-    document.getElementById("custName").value = "";
-    document.getElementById("custPhone").value = "";
-    document.getElementById("custAddress").value = "";
-    document.getElementById("custNote").value = "";
-    renderCart();
-
-    document.getElementById("orderMessage").innerHTML = `
-      <div class="status-box">
-        <strong>${t("pendingMsg")}</strong><br/>
-        <small>${t("orderIdLabel")} ${orderId}</small>
-      </div>`;
-
-    btn.disabled = false;
-    btn.textContent = t("placeOrder");
-  }
-
-  async function openHistory() {
-    const modal = document.getElementById("historyModal");
-    if (!modal) return;
-    modal.classList.add("open");
-    renderHistory();
-    await syncStatuses();
-    renderHistory();
-  }
-
-  function closeHistory() {
-    const modal = document.getElementById("historyModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  async function syncStatuses() {
-  const orders = getOrders();
-  if (typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
-  try {
-    const sep = SCRIPT_URL.includes("?") ? "&" : "?";
-    const res = await fetch(`${SCRIPT_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
-    const data = await res.json();
-    if (data && data.ok) {
-      if (Array.isArray(data.orders) && orders.length > 0) {
-        const map = new Map(
-          data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()])
-        );
-        orders.forEach(o => {
-          const latest = map.get(String(o.orderId || "").trim());
-          if (latest) o.status = latest;
-        });
-        saveOrders(orders);
-      }
-      if (data.stock && typeof data.stock === "object" && typeof applyLiveStock === "function") {
-        applyLiveStock(data.stock);
-      }
-    }
-  } catch (e) {}
-function applyLiveStock(stockMap) {
-  if (!stockMap || typeof stockMap !== "object") return;
-  const list = typeof PRODUCTS !== "undefined" ? PRODUCTS : (window.PRODUCTS || []);
-  if (!Array.isArray(list)) return;
-  list.forEach(p => {
-    const key = p.sku || p.id;
-    if (key && Object.prototype.hasOwnProperty.call(stockMap, key)) {
-      const val = Number(stockMap[key]);
-      if (!Number.isNaN(val)) p.stock = val;
-    }
-  });
-  if (typeof renderProducts === "function") renderProducts();
-  else if (typeof renderGrid === "function") renderGrid();
-}
-    if (data && data.ok && Array.isArray(data.orders)) {
-      const map = new Map(
-        data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()])
-      );
-      orders.forEach(o => {
-        const latest = map.get(String(o.orderId || "").trim());
-        if (latest) o.status = latest;
-      });
-      saveOrders(orders);
-    }
-  } catch (e) {}
-}
-  function renderHistory() {
-    const list = document.getElementById("historyList");
-    if (!list) return;
-    const orders = getOrders().filter(o => o.status !== "Cancelled");
-    saveOrders(orders);
-    if (orders.length === 0) {
-      list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`;
-      return;
-    }
-    list.innerHTML = orders.map(o => `
-      <div class="order-card">
-        <div class="order-top">
-          <strong>${o.orderId}</strong>
-          <span class="pill ${o.status}">${o.status}</span>
-        </div>
-        <div style="font-size:0.85rem;color:var(--muted);">${o.date}</div>
-        <div style="font-size:0.9rem;margin-top:6px;">${o.items}</div>
-        <div style="font-size:0.9rem;font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>
-        ${o.status === "Pending"
-          ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>`
-          : `<div class="locked-note">${t("approvedLock")}</div>`
+    function applyLiveStock(stockMap) {
+      products.forEach(p => {
+        const key = p.sku || String(p.id);
+        if (Object.prototype.hasOwnProperty.call(stockMap, key)) {
+          const val = Number(stockMap[key]);
+          if (!Number.isNaN(val)) p.stock = val;
         }
-      </div>
-    `).join("");
-  }
-
-  function openCancelReasonModal(orderId, btn) {
-    const target = getOrders().find(o => o.orderId === orderId);
-    if (!target || target.status !== "Pending") return;
-
-    pendingCancelOrderId = orderId;
-    window._pendingCancelBtn = btn || null;
-
-    const reasons = cancelReasons[lang] || cancelReasons.en;
-    const select = document.getElementById("cancelReasonSelect");
-    const custom = document.getElementById("cancelReasonCustom");
-
-    document.getElementById("cancelReasonTitle").textContent = t("cancelTitle");
-    document.getElementById("cancelReasonSub").textContent = `${orderId} — ${t("cancelSub")}`;
-    document.getElementById("cancelReasonBackBtn").textContent = t("backBtn");
-    document.getElementById("cancelReasonConfirmBtn").textContent = t("confirmCancelBtn");
-
-    select.innerHTML = reasons.map((r, i) => `<option value="${i}">${r}</option>`).join("");
-    select.value = "0";
-    custom.value = "";
-    custom.placeholder = t("customPlaceholder");
-    custom.style.display = "none";
-
-    document.getElementById("cancelReasonModal").classList.add("open");
-  }
-
-  function toggleCustomReasonInput() {
-    const select = document.getElementById("cancelReasonSelect");
-    const custom = document.getElementById("cancelReasonCustom");
-    const reasons = cancelReasons[lang] || cancelReasons.en;
-    const isOther = Number(select.value) === reasons.length - 1;
-    custom.style.display = isOther ? "block" : "none";
-  }
-
-  function closeCancelReasonModal() {
-    pendingCancelOrderId = null;
-    window._pendingCancelBtn = null;
-    const modal = document.getElementById("cancelReasonModal");
-    if (modal) modal.classList.remove("open");
-  }
-
-  async function confirmCancelWithReason() {
-    const orderId = pendingCancelOrderId;
-    const btn = window._pendingCancelBtn;
-    if (!orderId) return;
-
-    const reasons = cancelReasons[lang] || cancelReasons.en;
-    const select = document.getElementById("cancelReasonSelect");
-    const custom = document.getElementById("cancelReasonCustom");
-    const idx = Number(select.value);
-    let reason = reasons[idx] || reasons[0];
-    if (idx === reasons.length - 1 && custom.value.trim()) {
-      reason = custom.value.trim();
-    }
-
-    closeCancelReasonModal();
-    await cancelOrder(orderId, btn, reason);
-  }
-
-  async function cancelOrder(orderId, btn, cancelReason = "") {
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = t("cancelling");
-    }
-    const orders = getOrders();
-    const target = orders.find(o => o.orderId === orderId);
-    if (target && target.status === "Pending") {
-      target.status = "Cancelled";
-      target.cancelReason = cancelReason;
-      saveOrders(orders);
-    }
-    renderHistory();
-    if (typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "cancel", orderId, cancelReason })
       });
-      const data = await res.json();
-      if (!data.ok && data.reason === "Approved") {
-        if (target) {
-          target.status = "Approved";
-          delete target.cancelReason;
-        }
-        saveOrders(orders);
-        alert(t("alreadyApproved"));
-        renderHistory();
-      }
-    } catch (e) {}
-  }
+      renderProducts();
+    }
 
-  let splashDone = false;
-  function finishSplashAndShowPicker() {
-    if (splashDone) return;
-    splashDone = true;
-    const splash = document.getElementById("splash");
-    if (splash) splash.classList.add("wave-out");
-    setTimeout(() => {
-      if (splash) splash.style.display = "none";
-      openLangModal();
-    }, 550);
-  }
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const orders = getOrders().filter(o => o.status !== "Cancelled");
+      saveOrders(orders);
+      if (!orders.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`; return; }
+      list.innerHTML = orders.map(o => `<div class="order-card"><div class="order-top"><strong>${o.orderId}</strong><span class="pill ${o.status}">${o.status}</span></div><div style="font-size:0.85rem;color:var(--muted);">${o.date}</div><div style="margin-top:6px;">${o.items || o.item || ""}</div><div style="font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>${o.status === "Pending" ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>` : `<div class="locked-note">${t("approvedLock")}</div>`}</div>`).join("");
+    }
 
-  pickLang(lang);
-  closeLangModal(); // Keep hidden until splash finishes
+    function openCancelReasonModal(orderId, btn) {
+      pendingCancelOrderId = orderId; window._pendingCancelBtn = btn || null;
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      document.getElementById("cancelReasonTitle").textContent = t("cancelTitle");
+      document.getElementById("cancelReasonSub").textContent = `${orderId} — ${t("cancelSub")}`;
+      document.getElementById("cancelReasonBackBtn").textContent = t("backBtn");
+      document.getElementById("cancelReasonConfirmBtn").textContent = t("confirmCancelBtn");
+      const sel = document.getElementById("cancelReasonSelect");
+      sel.innerHTML = reasons.map((r, i) => `<option value="${i}">${r}</option>`).join("");
+      document.getElementById("cancelReasonCustom").style.display = "none";
+      document.getElementById("cancelReasonModal").classList.add("open");
+    }
+    function toggleCustomReasonInput() {
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      const isOther = Number(document.getElementById("cancelReasonSelect").value) === reasons.length - 1;
+      document.getElementById("cancelReasonCustom").style.display = isOther ? "block" : "none";
+    }
+    function closeCancelReasonModal() { pendingCancelOrderId = null; document.getElementById("cancelReasonModal").classList.remove("open"); }
+    async function confirmCancelWithReason() {
+      const orderId = pendingCancelOrderId, btn = window._pendingCancelBtn;
+      if (!orderId) return;
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      const idx = Number(document.getElementById("cancelReasonSelect").value);
+      const custom = document.getElementById("cancelReasonCustom").value.trim();
+      const reason = (idx === reasons.length - 1 && custom) ? custom : reasons[idx];
+      closeCancelReasonModal();
+      if (btn) { btn.disabled = true; btn.textContent = t("cancelling"); }
+      const orders = getOrders();
+      const target = orders.find(o => o.orderId === orderId);
+      if (target && target.status === "Pending") { target.status = "Cancelled"; target.cancelReason = reason; saveOrders(orders); }
+      renderHistory();
+      try { await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cancel", orderId, cancelReason: reason }) }); } catch (e) {}
+    }
 
-  window.addEventListener("load", () => setTimeout(finishSplashAndShowPicker, 1500));
-  setTimeout(finishSplashAndShowPicker, 2800);
-</script>
-</body><style id="urvan-modern-all">
-  :root {
-    --u-bg: #050b16;
-    --u-surface: rgba(15, 29, 56, 0.72);
-    --u-surface-hover: rgba(21, 41, 79, 0.88);
-    --u-line: rgba(125, 211, 252, 0.18);
-    --u-accent: #38bdf8;
-    --u-accent-2: #2563eb;
-    --u-text: #f8fafc;
-    --u-muted: #94a3b8;
-  }
-
-  html, body {
-    background:
-      radial-gradient(900px 420px at 50% -60px, rgba(37, 99, 235, 0.28), transparent 65%),
-      radial-gradient(600px 320px at 85% 12%, rgba(56, 189, 248, 0.14), transparent 60%),
-      var(--u-bg) !important;
-    color: var(--u-text) !important;
-    letter-spacing: -0.01em;
-  }
-
-  header, nav, .navbar, .topbar, .sticky-top {
-    background: rgba(5, 11, 22, 0.78) !important;
-    backdrop-filter: blur(16px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-    border-bottom: 1px solid var(--u-line) !important;
-  }
-
-  h1, .hero-title {
-    letter-spacing: -0.03em !important;
-    background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .filter-btn, .category-pill, [data-cat], .cat-btn {
-    border-radius: 999px !important;
-    border: 1px solid var(--u-line) !important;
-    background: rgba(15, 29, 56, 0.65) !important;
-    transition: all 0.18s ease !important;
-  }
-
-  .filter-btn.active, .category-pill.active, .cat-btn.active {
-    background: linear-gradient(135deg, var(--u-accent-2), var(--u-accent)) !important;
-    color: #ffffff !important;
-    border-color: transparent !important;
-    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35) !important;
-  }
-
-  .card, .product-card, .item-card {
-    background: var(--u-surface) !important;
-    border: 1px solid var(--u-line) !important;
-    border-radius: 18px !important;
-    overflow: hidden !important;
-    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45) !important;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
-  }
-
-  .card:hover, .product-card:hover, .item-card:hover {
-    transform: translateY(-4px) !important;
-    background: var(--u-surface-hover) !important;
-    border-color: rgba(56, 189, 248, 0.45) !important;
-  }
-
-  .card img, .product-card img, .item-card img {
-    transition: transform 0.3s ease !important;
-  }
-
-  .card:hover img, .product-card:hover img, .item-card:hover img {
-    transform: scale(1.03);
-  }
-
-  button, .btn, [class*="cart-btn"], [class*="add-to-cart"] {
-    border-radius: 12px !important;
-    font-weight: 600 !important;
-    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
-  }
-
-  button:active, .btn:active {
-    transform: scale(0.97) !important;
-  }
-
-  .modal, .drawer, .cart-panel, [role="dialog"] {
-    background: rgba(8, 17, 34, 0.94) !important;
-    backdrop-filter: blur(18px) !important;
-    border: 1px solid var(--u-line) !important;
-    border-radius: 20px !important;
-  }
-
-  footer {
-    border-top: 1px solid var(--u-line) !important;
-    background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.7)) !important;
-  }
-</style>
-</style>
+    let splashDone = false;
+    function finishSplashAndShowPicker() {
+      if (splashDone) return;
+      splashDone = true;
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("wave-out");
+      setTimeout(() => { if (splash) splash.style.display = "none"; openLangModal(); }, 550);
+    }
+    pickLang(lang);
+    closeLangModal();
+    window.addEventListener("load", () => setTimeout(finishSplashAndShowPicker, 1500));
+    setTimeout(finishSplashAndShowPicker, 2800);
+  </script>
+</body>
 </html>
