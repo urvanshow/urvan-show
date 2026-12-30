@@ -1413,35 +1413,99 @@
   window.addEventListener("load", () => setTimeout(finishSplashAndShowPicker, 1500));
   setTimeout(finishSplashAndShowPicker, 2800);
 </script>
-</body><style id="urvan-modern-theme">
+</body><style id="urvan-modern-all">
   :root {
-    --urvan-glass: rgba(14, 29, 58, 0.78);
-    --urvan-border: rgba(96, 165, 250, 0.22);
-    --urvan-glow: 0 12px 30px rgba(2, 6, 23, 0.45);
+    --u-bg: #050b16;
+    --u-surface: rgba(15, 29, 56, 0.72);
+    --u-surface-hover: rgba(21, 41, 79, 0.88);
+    --u-line: rgba(125, 211, 252, 0.18);
+    --u-accent: #38bdf8;
+    --u-accent-2: #2563eb;
+    --u-text: #f8fafc;
+    --u-muted: #94a3b8;
   }
-  body {
+
+  html, body {
     background:
-      radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.22), transparent 45%),
-      radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.14), transparent 40%),
-      #060d1b !important;
+      radial-gradient(900px 420px at 50% -60px, rgba(37, 99, 235, 0.28), transparent 65%),
+      radial-gradient(600px 320px at 85% 12%, rgba(56, 189, 248, 0.14), transparent 60%),
+      var(--u-bg) !important;
+    color: var(--u-text) !important;
+    letter-spacing: -0.01em;
   }
-  header, .topbar, nav.sticky {
-    backdrop-filter: blur(14px) !important;
-    border-bottom: 1px solid var(--urvan-border) !important;
+
+  header, nav, .navbar, .topbar, .sticky-top {
+    background: rgba(5, 11, 22, 0.78) !important;
+    backdrop-filter: blur(16px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+    border-bottom: 1px solid var(--u-line) !important;
   }
-  .card, .product-card {
-    background: var(--urvan-glass) !important;
-    border: 1px solid var(--urvan-border) !important;
-    border-radius: 16px !important;
-    box-shadow: var(--urvan-glow) !important;
-    transition: transform 0.18s ease, border-color 0.18s ease !important;
+
+  h1, .hero-title {
+    letter-spacing: -0.03em !important;
+    background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  .card:hover, .product-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(96, 165, 250, 0.55) !important;
+
+  .filter-btn, .category-pill, [data-cat], .cat-btn {
+    border-radius: 999px !important;
+    border: 1px solid var(--u-line) !important;
+    background: rgba(15, 29, 56, 0.65) !important;
+    transition: all 0.18s ease !important;
   }
-  button, .btn, [class*="add-to-cart"] {
+
+  .filter-btn.active, .category-pill.active, .cat-btn.active {
+    background: linear-gradient(135deg, var(--u-accent-2), var(--u-accent)) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35) !important;
+  }
+
+  .card, .product-card, .item-card {
+    background: var(--u-surface) !important;
+    border: 1px solid var(--u-line) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-shadow: 0 14px 32px rgba(2, 6, 23, 0.45) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+  }
+
+  .card:hover, .product-card:hover, .item-card:hover {
+    transform: translateY(-4px) !important;
+    background: var(--u-surface-hover) !important;
+    border-color: rgba(56, 189, 248, 0.45) !important;
+  }
+
+  .card img, .product-card img, .item-card img {
+    transition: transform 0.3s ease !important;
+  }
+
+  .card:hover img, .product-card:hover img, .item-card:hover img {
+    transform: scale(1.03);
+  }
+
+  button, .btn, [class*="cart-btn"], [class*="add-to-cart"] {
     border-radius: 12px !important;
+    font-weight: 600 !important;
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
   }
+
+  button:active, .btn:active {
+    transform: scale(0.97) !important;
+  }
+
+  .modal, .drawer, .cart-panel, [role="dialog"] {
+    background: rgba(8, 17, 34, 0.94) !important;
+    backdrop-filter: blur(18px) !important;
+    border: 1px solid var(--u-line) !important;
+    border-radius: 20px !important;
+  }
+
+  footer {
+    border-top: 1px solid var(--u-line) !important;
+    background: linear-gradient(180deg, transparent, rgba(2, 6, 23, 0.7)) !important;
+  }
+</style>
 </style>
 </html>
