@@ -558,7 +558,7 @@
 <div id="cartModal" class="modal-bg urvan-cart-bg" onclick="if(event.target===this)closeCart()">
   <div class="modal urvan-cart">
     <div class="modal-head">
-      <h2 id="cartModalTitle">سەلە — urvan.show</h2>
+   <h2 id="cartModalTitle">سەلکە — urvan.show</h2>
       <div style="display:flex;align-items:center;gap:8px;">
         <select id="cartLangSelect" onchange="setCartLang(this.value)" aria-label="Cart language">
           <option value="ku">کوردی</option>
@@ -805,7 +805,7 @@
   function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
   function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
 function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو"); return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دنا ماینە`); }
+function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو"); return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`); }
   function openLangModal() {
     const modal = document.getElementById("langModal");
     if (modal) modal.classList.add("open");
