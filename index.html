@@ -1301,24 +1301,24 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
   }
 
   async function syncStatuses() {
-    const orders = getOrders();
-    if (orders.length === 0 || typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
-    try {
-      const res = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "status" })
+  const orders = getOrders();
+  if (orders.length === 0 || typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
+  try {
+    const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+    const res = await fetch(`${SCRIPT_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.orders)) {
+      const map = new Map(
+        data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()])
+      );
+      orders.forEach(o => {
+        const latest = map.get(String(o.orderId || "").trim());
+        if (latest) o.status = latest;
       });
-      const data = await res.json();
-      if (data.ok && data.statuses) {
-        orders.forEach(o => {
-          if (data.statuses[o.orderId]) o.status = data.statuses[o.orderId];
-        });
-        saveOrders(orders);
-      }
-    } catch (e) {}
-  }
-
+      saveOrders(orders);
+    }
+  } catch (e) {}
+}
   function renderHistory() {
     const list = document.getElementById("historyList");
     if (!list) return;
