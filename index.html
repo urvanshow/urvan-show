@@ -595,7 +595,29 @@
       try { await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cancel", orderId, cancelReason: reason }) }); } catch (e) {}
     }
 
-    let splashDone = false;
+    function getPendingCounts(orders) {
+  const pending = {};
+  for (const row of orders || []) {
+    if ((row.status || "").trim().toLowerCase() !== "pending") continue;
+    const parts = String(row.item || row.items || "").split(",");
+    for (const part of parts) {
+      const match = part.trim().match(/^(SKU-\w+)\s*x\s*(\d+)/i);
+      if (!match) continue;
+      const sku = match[1].toUpperCase();
+      const qty = Number(match[2]) || 0;
+      pending[sku] = (pending[sku] || 0) + qty;
+    }
+  }
+  return pending;
+}
+
+function renderStockBadge(product, orders) {
+  const pendingBySku = getPendingCounts(orders);
+  const sku = String(product.sku || "").toUpperCase();
+  const reserved = pendingBySku[sku] || 0;
+  const remaining = Math.max(0, Number(product.stock || 0) - reserved);
+  return { remaining, label: remaining <= 0 ? "Out of stock" : `${remaining} are left`, disabled: remaining <= 0 };
+}
     function finishSplashAndShowPicker() {
       if (splashDone) return;
       splashDone = true;
