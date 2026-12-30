@@ -418,10 +418,29 @@ async function syncPendingOrders() {
   try {
     const res = await fetch(`${SCRIPT_URL}?action=orders`, { cache: "no-store" });
     const data = await res.json();
-    window.pendingOrders = Array.isArray(data) ? data : (data.orders || []);
+    const orders = Array.isArray(data) ? data : (data.orders || []);
+    window.pendingOrders = orders;
+
+    const statusById = {};
+    orders.forEach(o => {
+      const id = String(o.orderId || o.orderid || o.id || "").trim();
+      if (id) statusById[id] = String(o.status || "").trim();
+    });
+
+    const localOrders = JSON.parse(localStorage.getItem("urvan_orders") || "[]");
+    if (Array.isArray(localOrders) && localOrders.length) {
+      const updated = localOrders.map(o => {
+        const id = String(o.orderId || o.orderid || o.id || "").trim();
+        return statusById[id] ? { ...o, status: statusById[id] } : o;
+      });
+      localStorage.setItem("urvan_orders", JSON.stringify(updated));
+    }
   } catch (err) {
     window.pendingOrders = window.pendingOrders || [];
   }
+  if (typeof renderProducts === "function") renderProducts();
+  if (typeof renderOrders === "function") renderOrders();
+}
   if (typeof renderProducts === "function") renderProducts();
 }
 function pickLang(selected) {
