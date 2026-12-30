@@ -223,85 +223,68 @@
     const startRect = (img || sourceEl).getBoundingClientRect();
     const endRect = cartBtn.getBoundingClientRect();
     const startX = startRect.left + startRect.width / 2;
-    const startY = startRect.top + startRect.height / 2;
-    const endX = endRect.left + endRect.width / 2;
-    const endY = endRect.top + endRect.height / 2;
-    const ctrlX = (startX + endX) / 2;
-    const ctrlY = Math.min(startY, endY) - 110;
-    const orb = img && img.src ? document.createElement('img') : document.createElement('div');
-    if (orb.tagName === 'IMG') {
-      orb.src = img.currentSrc || img.src;
-      orb.alt = img.alt || '';
-    }
-    orb.className = 'urvan-fly-orb';
-    const size = Math.min(92, Math.max(54, Math.min(startRect.width, startRect.height) * 0.45));
-    orb.style.width = `${size}px`;
-    orb.style.height = `${size}px`;
-    orb.style.left = `${startX - size / 2}px`;
-    orb.style.top = `${startY - size / 2}px`;
-    document.body.appendChild(orb);
-    const duration = 620;
-    const t0 = performance.now();
-    function frame(now) {
-      const raw = Math.min(1, (now - t0) / duration);
-      const t = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-      const inv = 1 - t;
-      const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
-      const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
-      const scale = 1 - 0.72 * t;
-      orb.style.transform = `translate3d(${x - startX}px, ${y - startY}px, 0) scale(${scale}) rotate(${t * 14}deg)`;
-      orb.style.opacity = String(1 - 0.35 * Math.pow(t, 2));
-      if (raw < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        orb.remove();
-        const r = cartBtn.getBoundingClientRect();
-        cartBtn.classList.remove('urvan-cart-pulse');
-        void cartBtn.offsetWidth;
-        cartBtn.classList.add('urvan-cart-pulse');
-        const pill = document.createElement('span');
-        pill.className = 'urvan-plus-pill';
-        pill.textContent = '+1';
-        pill.style.left = `${r.left + r.width / 2}px`;
-        pill.style.top = `${r.top + 4}px`;
-        document.body.appendChild(pill);
-        setTimeout(() => pill.remove(), 800);
-      }
-    }
-    requestAnimationFrame(frame);
-  };
-  document.addEventListener(
-    'click',
-    (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      const label = (btn.textContent || '').toLowerCase();
-      if (btn.matches('.btn-add, [data-add-to-cart]') || label.includes('add to cart') || label.includes('زێدە بکە')) {
-        window.animateAddToCart(btn);
-      }
-    },
-    true
-  );
-}
-  clone.style.width = `${imgRect.width}px`;
-  clone.style.height = `${imgRect.height}px`;
-  clone.style.opacity = '1';
-  document.body.appendChild(clone);
-
-  requestAnimationFrame(() => {
-    const dx = (cartRect.left + cartRect.width / 2) - (imgRect.left + imgRect.width / 2);
-    const dy = (cartRect.top + cartRect.height / 2) - (imgRect.top + imgRect.height / 2);
-    clone.style.transform = `translate(${dx}px, ${dy}px) scale(0.15)`;
-    clone.style.opacity = '0.2';
-  });
-
-  setTimeout(() => { clone.remove(); finishEffect(); }, 650);
-}
-
+   window.animateAddToCart = function (sourceEl) {
+  if (!sourceEl) return;
+  const cartBtn = typeof findCartButton === 'function' ? findCartButton() : null;
+  if (!cartBtn) return;
+  const img = findCardImage(sourceEl);
+  const startRect = (img || sourceEl).getBoundingClientRect();
+  const endRect = cartBtn.getBoundingClientRect();
+  const startX = startRect.left + startRect.width / 2;
+  const startY = startRect.top + startRect.height / 2;
+  const endX = endRect.left + endRect.width / 2;
+  const endY = endRect.top + endRect.height / 2;
+  const ctrlX = (startX + endX) / 2;
+  const ctrlY = Math.min(startY, endY) - 110;
+  const orb = img && img.src ? document.createElement('img') : document.createElement('div');
+  if (orb.tagName === 'IMG') {
+    orb.src = img.currentSrc || img.src;
+    orb.alt = img.alt || '';
+  }
+  orb.className = 'urvan-fly-orb';
+  const size = Math.min(92, Math.max(54, Math.min(startRect.width, startRect.height) * 0.45));
+  orb.style.width = `${size}px`;
+  orb.style.height = `${size}px`;
+  orb.style.left = `${startX - size / 2}px`;
+  orb.style.top = `${startY - size / 2}px`;
+  document.body.appendChild(orb);
+  const duration = 620;
+  const t0 = performance.now();
+  function frame(now) {
+    const raw = Math.min(1, (now - t0) / duration);
+    const t = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+    const inv = 1 - t;
+    const x = inv * inv * startX + 2 * inv * t * ctrlX + t * t * endX;
+    const y = inv * inv * startY + 2 * inv * t * ctrlY + t * t * endY;
+    const scale = 1 - 0.72 * t;
+    orb.style.transform = `translate3d(${x - startX}px, ${y - startY}px, 0) scale(${scale}) rotate(${t * 14}deg)`;
+    orb.style.opacity = String(1 - 0.35 * Math.pow(t, 2));
+    if (raw < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      orb.remove();
+      const r = cartBtn.getBoundingClientRect();
+      cartBtn.classList.remove('urvan-cart-pulse');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('urvan-cart-pulse');
+      const pill = document.createElement('span');
+      pill.className = 'urvan-plus-pill';
+      pill.textContent = '+1';
+      pill.style.left = `${r.left + r.width / 2}px`;
+      pill.style.top = `${r.top + 4}px`;
+      document.body.appendChild(pill);
+      setTimeout(() => pill.remove(), 800);
+  }
+  requestAnimationFrame(frame);
+};
 document.addEventListener('click', (e) => {
-  const btn = e.target.closest('.btn-add');
-  if (btn) animateAddToCart(btn);
-});
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const label = (btn.textContent || '').toLowerCase();
+  if (btn.matches('.btn-add, [data-add-to-cart]') || label.includes('add to cart') || label.includes('زێدە بکە')) {
+    window.animateAddToCart(btn);
+  }
+}, true);
 </script>
   <style id="urvanCheckoutStyle">
     #cartModal .modal, #cartModal .urvan-cart {
