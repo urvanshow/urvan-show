@@ -1302,11 +1302,41 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
 
   async function syncStatuses() {
   const orders = getOrders();
-  if (orders.length === 0 || typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
+  if (typeof SCRIPT_URL === "undefined" || SCRIPT_URL.includes("YOUR_DEPLOY_ID")) return;
   try {
     const sep = SCRIPT_URL.includes("?") ? "&" : "?";
     const res = await fetch(`${SCRIPT_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
     const data = await res.json();
+    if (data && data.ok) {
+      if (Array.isArray(data.orders) && orders.length > 0) {
+        const map = new Map(
+          data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()])
+        );
+        orders.forEach(o => {
+          const latest = map.get(String(o.orderId || "").trim());
+          if (latest) o.status = latest;
+        });
+        saveOrders(orders);
+      }
+      if (data.stock && typeof data.stock === "object" && typeof applyLiveStock === "function") {
+        applyLiveStock(data.stock);
+      }
+    }
+  } catch (e) {}
+function applyLiveStock(stockMap) {
+  if (!stockMap || typeof stockMap !== "object") return;
+  const list = typeof PRODUCTS !== "undefined" ? PRODUCTS : (window.PRODUCTS || []);
+  if (!Array.isArray(list)) return;
+  list.forEach(p => {
+    const key = p.sku || p.id;
+    if (key && Object.prototype.hasOwnProperty.call(stockMap, key)) {
+      const val = Number(stockMap[key]);
+      if (!Number.isNaN(val)) p.stock = val;
+    }
+  });
+  if (typeof renderProducts === "function") renderProducts();
+  else if (typeof renderGrid === "function") renderGrid();
+}
     if (data && data.ok && Array.isArray(data.orders)) {
       const map = new Map(
         data.orders.map(r => [String(r.orderId || "").trim(), String(r.status || "Pending").trim()])
