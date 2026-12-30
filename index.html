@@ -804,8 +804,8 @@
   function t(key) { return i18n[lang][key]; }
   function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
   function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-  function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-
+function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
+function stockLabel (p ) {const n = Number (p . stock ?? 99 ) ; if (n <= 0 ) return lang === "en" ? "Sold out" : (lang === "ar" ? "نفد المخزون" : "خلاس بوو" ) ; return lang === "en" ? `${n} in stock` : (lang === "ar" ? `متبقي ${n}` : `${n} دنا ماینە` ) ; }
   function openLangModal() {
     const modal = document.getElementById("langModal");
     if (modal) modal.classList.add("open");
