@@ -966,27 +966,29 @@ function stockLabel(p) { const n = Number(p.stock ?? 99); if (n <= 0) return lan
   }
 
   function addToCart(id) {
-    const p = products.find(x => x.id === id);
-    if (!p) return;
-    cart.push({ ...p, qty: 1 });
-    document.getElementById("cartCount").textContent = cart.length;
-    const btn = document.getElementById("add-" + id);
-    if (btn) {
-      btn.textContent = t("added");
-      btn.classList.add("added");
-      setTimeout(() => {
-        btn.textContent = t("addToCart");
-        btn.classList.remove("added");
-      }, 900);
-    }
-    const pdBtn = document.getElementById("pd-add-" + id);
-    if (pdBtn) {
-      pdBtn.textContent = t("added");
-      setTimeout(() => { pdBtn.textContent = t("addToCart"); }, 900);
-    }
-    renderCart();
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const maxStock = Math.max(0, Number(p.stock ?? 99));
+  const currentQty = cart.filter(x => x.id === id).reduce((sum, x) => sum + Number(x.qty || 1), 0);
+  if (maxStock <= 0 || currentQty >= maxStock) {
+    alert(lang === "en" ? `Only ${maxStock} left in stock` : (lang === "ar" ? `متبقي ${maxStock} فقط` : `تەنها ${maxStock} دنا ماینە`));
+    return;
   }
-
+  cart.push({ ...p, qty: 1 });
+  document.getElementById("cartCount").textContent = cart.reduce((sum, x) => sum + Number(x.qty || 1), 0);
+  const btn = document.getElementById("add-" + id);
+  if (btn) {
+    btn.textContent = t("added");
+    btn.classList.add("added");
+    setTimeout(() => { btn.textContent = t("addToCart"); btn.classList.remove("added"); }, 900);
+  }
+  const pdBtn = document.getElementById("pd-add-" + id);
+  if (pdBtn) {
+    pdBtn.textContent = t("added");
+    setTimeout(() => { pdBtn.textContent = t("addToCart"); }, 900);
+  }
+  renderCart();
+}
   function getDeliveryFee() {
     const cityEl = document.getElementById("custCity");
     if (!cityEl || !cityEl.value) return 0;
