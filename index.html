@@ -333,7 +333,7 @@
   </section>
   <div class="filters" id="filters"></div>
   <section class="collection-banner" onclick="openCollectionModal()">
-    <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" />
+    <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144125.png';" alt="Rolex Collection" />
     <div class="collection-banner-bar">
       <div>
         <div style="font-weight:800;font-size:1rem;">Rolex Collection — Watches &amp; Boxes</div>
@@ -415,6 +415,7 @@
   </div>
 
   <script>
+    const FALLBACK_IMG = "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144125.png";
     let lang = localStorage.getItem("urvan_lang") || localStorage.getItem("lang") || "ku";
     if (!["ku", "ar", "en"].includes(lang)) lang = "ku";
     window.currentLang = lang;
@@ -546,6 +547,11 @@
     function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
     function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
+    function handleImgError(imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = FALLBACK_IMG;
+    }
 
     function flyToCart(sourceEl, imgSrc) {
       const cartBtn = document.getElementById("cartBtn");
@@ -559,6 +565,7 @@
       if (rect && (imgEl?.src || imgSrc)) {
         const flyer = document.createElement("img");
         flyer.src = imgEl?.src || imgSrc;
+        flyer.onerror = () => handleImgError(flyer);
         flyer.className = "urvan-fly-img";
         flyer.style.left = rect.left + "px";
         flyer.style.top = rect.top + "px";
@@ -767,7 +774,7 @@
         const soldOut = left <= 0;
         return `
           <div class="card" onclick="openProduct(${p.id})">
-            <img src="${p.img}" alt="${p.nameEn}" />
+            <img src="${p.img}" onerror="handleImgError(this)" alt="${p.nameEn}" />
             <div class="card-body">
               <div class="card-title">${pName(p)}</div>
               <div class="card-model">${p.model || ""}</div>
@@ -787,7 +794,7 @@
 
       content.innerHTML = `
         <div style="margin-bottom:14px;">
-          <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
+          <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" onerror="handleImgError(this)" alt="Rolex Collection" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
           <div class="pd-title" style="margin-top:10px;">Rolex Collection</div>
           <div class="pd-desc">Select any watch below to add it directly to your cart.</div>
         </div>
@@ -797,7 +804,7 @@
             const soldOut = left <= 0;
             return `
               <div class="pd-mini-card" style="display:flex;flex-direction:column;">
-                <img src="${p.img}" alt="${p.nameEn}" onclick="openProduct(${p.id})" />
+                <img src="${p.img}" onerror="handleImgError(this)" alt="${p.nameEn}" onclick="openProduct(${p.id})" />
                 <div class="pd-mini-body" style="display:flex;flex-direction:column;gap:6px;flex:1;">
                   <div class="pd-mini-name">${pName(p)}</div>
                   <div class="pd-mini-price">${formatIQD(p.price)}</div>
@@ -823,7 +830,7 @@
       const soldOut = left <= 0;
       content.innerHTML = `
         <div class="pd-top">
-          <img src="${p.img}" alt="${p.nameEn}" />
+          <img src="${p.img}" onerror="handleImgError(this)" alt="${p.nameEn}" />
           <div>
             <div class="pd-title">${pName(p)}</div>
             <div class="card-model" style="margin:4px 0;">${p.model || ""}</div>
@@ -834,7 +841,7 @@
         </div>
         <div class="pd-more-title">${lang === "en" ? "More Products" : (lang === "ar" ? "منتجات أخرى" : "بەرهەمێن دی")}</div>
         <div class="pd-more-grid">
-          ${others.map(o => `<div class="pd-mini-card" onclick="openProduct(${o.id})"><img src="${o.img}" alt="${o.nameEn}" /><div class="pd-mini-body"><div class="pd-mini-name">${pName(o)}</div><div class="pd-mini-price">${formatIQD(o.price)}</div></div></div>`).join("")}
+          ${others.map(o => `<div class="pd-mini-card" onclick="openProduct(${o.id})"><img src="${o.img}" onerror="handleImgError(this)" alt="${o.nameEn}" /><div class="pd-mini-body"><div class="pd-mini-name">${pName(o)}</div><div class="pd-mini-price">${formatIQD(o.price)}</div></div></div>`).join("")}
         </div>`;
       modal.classList.add("open");
     }
@@ -866,7 +873,7 @@
       }
       const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const delivery = getDeliveryFee();
-      box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(prod => prod.id === i.id) || {}).img || ""}" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
+      box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(prod => prod.id === i.id) || {}).img || FALLBACK_IMG}" onerror="handleImgError(this)" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
       document.getElementById("subtotalVal").textContent = fmt(subtotal);
       document.getElementById("deliveryVal").textContent = fmt(delivery);
       if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
