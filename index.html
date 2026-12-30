@@ -265,6 +265,30 @@
     .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
     .rtl { direction: rtl; }.rtl { direction: rtl; }
   @media (max-width: 600px) {
+  .products, .grid, .cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .card img, .product-card img, .piece-img-wrap {
+    height: 150px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    border-radius: 12px !important;
+    padding: 0 !important;
+  }
+  .wa-float, .whatsapp-float, a[href*="wa.me"] {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 20px !important;
+    bottom: 72px !important;
+    left: 12px !important;
+  }
+  .bottom-nav svg, .bottom-nav i, nav.mobile-nav svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+} {
     .card img,
     .product-card img,
     .piece-img-wrap {
