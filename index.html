@@ -263,7 +263,18 @@
     }
     .reason-actions { display: flex; gap: 8px; margin-top: 12px; }
     .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
-    .rtl { direction: rtl; }
+    .rtl { direction: rtl; }.rtl { direction: rtl; }
+  @media (max-width: 600px) {
+    .card img,
+    .product-card img,
+    .piece-img-wrap {
+      height: 135px;
+      object-fit: contain;
+      background: #071124;
+      padding: 6px;
+    }
+  }
+</style>
   </style>
   <style id="urvanCheckoutStyle">
     #cartModal,
