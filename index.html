@@ -142,16 +142,31 @@
     .btn-cart { position: relative; background: var(--accent); color: #fff; padding: 8px 14px; font-size: 0.85rem; box-shadow: 0 4px 14px var(--accent-glow); }
     .btn-cart.pulse { transform: scale(1.12); box-shadow: 0 0 22px rgba(59, 130, 246, 0.75); }
     .urvan-fly-img {
-      position: fixed; z-index: 20000; object-fit: cover; border-radius: 14px; pointer-events: none;
+      position: fixed;
+      z-index: 20000;
+      object-fit: cover;
+      border-radius: 14px;
+      pointer-events: none;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(96, 165, 250, 0.65);
-      transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1), top 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-                  width 0.62s cubic-bezier(0.22, 1, 0.36, 1), height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.62s ease, transform 0.62s ease;
+      transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  top 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.62s ease,
+                  transform 0.62s ease;
     }
     .urvan-plus-pill {
-      position: fixed; z-index: 20001; padding: 4px 9px; border-radius: 999px;
-      background: #22c55e; color: #052e16; font-size: 12px; font-weight: 900; pointer-events: none;
-      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.5); animation: plusFloat 0.75s ease-out forwards;
+      position: fixed;
+      z-index: 20001;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 900;
+      pointer-events: none;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.5);
+      animation: plusFloat 0.75s ease-out forwards;
     }
     @keyframes plusFloat {
       0% { opacity: 0; transform: translateY(6px) scale(0.8); }
@@ -210,6 +225,7 @@
     .card-title { font-weight: 700; font-size: 1rem; }
     .card-model { font-size: 0.8rem; color: var(--muted); margin-top: -2px; }
     .btn-add { margin-top: auto; width: 100%; padding: 10px; background: #14264a; color: var(--text); border: 1px solid var(--border); }
+    .btn-add.added { background: var(--green); color: #052e16; border-color: var(--green); }
     footer { margin-top: auto; background: #060e1f; border-top: 1px solid var(--border); padding: 28px 18px; text-align: center; }
     .footer-brand { font-size: 1rem; font-weight: 800; color: #60a5fa; margin-bottom: 10px; }
     .footer-phone { display: inline-block; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
@@ -238,21 +254,37 @@
     .reason-select, .reason-input { width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: #0c1730; color: var(--text); font-size: 0.9rem; }
     .reason-actions { display: flex; gap: 8px; margin-top: 12px; }
     .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
+    .rtl { direction: rtl; }
     @media (max-width: 600px) {
       .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
       .card img { height: 150px !important; width: 100% !important; object-fit: cover !important; border-radius: 12px !important; }
       .collection-banner img { height: 190px; }
     }
-    #cartModal .urvan-cart, #cartModal .urvan-cart * { box-sizing: border-box; }
-    #cartModal .urvan-cart { direction: rtl; text-align: right; background: #171717; color: #f5f5f5; border: 1px solid #2b2b2b; border-radius: 16px; padding: 20px; }
+    #cartModal .urvan-cart,
+    #cartModal .urvan-cart * { box-sizing: border-box; }
+    #cartModal .urvan-cart {
+      direction: rtl;
+      text-align: right;
+      background: #171717;
+      color: #f5f5f5;
+      border: 1px solid #2b2b2b;
+      border-radius: 16px;
+      padding: 20px;
+    }
     #cartModal .urvan-fields { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
     #cartModal .urvan-fields h3 { font-size: 15px; font-weight: 700; color: #f5f5f5; margin-bottom: 6px; }
     #cartModal .urvan-fields label { display: block; margin-top: 8px; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: #e5e5e5; text-align: right; }
-    #cartModal .urvan-fields input, #cartModal .urvan-fields select, #cartModal .urvan-fields textarea, #cartModal .modal-head select {
-      width: 100% !important; max-width: 100% !important; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid #343434; background: #222222; color: #f5f5f5; font-size: 14px; text-align: right;
+    #cartModal .urvan-fields input,
+    #cartModal .urvan-fields select,
+    #cartModal .urvan-fields textarea,
+    #cartModal .modal-head select {
+      width: 100% !important; max-width: 100% !important; padding: 12px 14px;
+      border-radius: 10px; border: 1px solid #343434; background: #222222;
+      color: #f5f5f5; font-size: 14px; text-align: right;
     }
     #cartModal .modal-head select { width: auto !important; padding: 6px 10px; font-size: 13px; }
+    #cartModal .urvan-fields input::placeholder,
+    #cartModal .urvan-fields textarea::placeholder { color: #9ca3af; }
     #cartModal .urvan-fields textarea { min-height: 92px; resize: vertical; }
     #cartModal .urvan-promo { display: flex !important; flex-direction: row-reverse !important; gap: 10px !important; align-items: stretch !important; margin-top: 14px !important; }
     #cartModal .urvan-promo input { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; padding: 12px 14px; border-radius: 10px; border: 1px solid #343434; background: #222222; color: #f5f5f5; text-align: right; }
@@ -265,10 +297,37 @@
     #cartModal .urvan-close-secondary { width: 100% !important; margin-top: 10px !important; padding: 11px !important; border-radius: 12px !important; border: 1px solid #2f333c !important; background: transparent !important; color: #cbd5e1 !important; }
     #productModal .pd-modal { max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; }
     .pd-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-    .pd-img-wrap { position: relative; overflow: hidden; border-radius: 14px; background: #071022; touch-action: none; }
-    .pd-img-wrap img { width: 100%; height: 260px; object-fit: cover; border-radius: 14px; transition: transform 0.22s ease; transform-origin: center center; cursor: zoom-in; display: block; }
+    .pd-img-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #071022;
+      touch-action: none;
+    }
+    .pd-img-wrap img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      transition: transform 0.22s ease;
+      transform-origin: center center;
+      cursor: zoom-in;
+      display: block;
+    }
     .pd-img-wrap.zoomed img { cursor: zoom-out; }
-    .pd-zoom-badge { position: absolute; bottom: 10px; right: 10px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(5, 11, 24, 0.82); color: #e0f2fe; border: 1px solid rgba(96, 165, 250, 0.5); pointer-events: none; }
+    .pd-zoom-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(5, 11, 24, 0.82);
+      color: #e0f2fe;
+      border: 1px solid rgba(96, 165, 250, 0.5);
+      pointer-events: none;
+    }
     .pd-title { font-size: 1.4rem; font-weight: 800; }
     .pd-price { font-size: 1.2rem; font-weight: 800; color: #60a5fa; }
     .pd-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
@@ -332,7 +391,7 @@
     </div>
   </section>
   <section class="collection-banner" onclick="openThirdBannerModal()">
-    <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401_2.jpg" alt="Rolex Collection — Two-Tone Jubilee" />
+    <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" alt="Rolex Collection — Two-Tone Jubilee" />
     <div class="collection-banner-bar">
       <div>
         <div id="banner3Title" style="font-weight:800;font-size:1rem;">کۆلێکسیۆنا ڕۆلێکس — دوو ڕەنگ (زێڕی و ستێل)</div>
@@ -432,6 +491,7 @@
     let lang = localStorage.getItem("urvan_lang") || localStorage.getItem("lang") || "ku";
     if (!["ku", "ar", "en"].includes(lang)) lang = "ku";
     window.currentLang = lang;
+
     let currentCat = "All";
     let cart = [];
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
@@ -442,65 +502,102 @@
     let pdPinchStartDist = 0;
     let pdPinchStartScale = 1;
 
-    const BANNER3_IMG = "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401_2.jpg";
-
     const i18n = {
       en: {
-        nextLabel: "بادینی", heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.",
-        codBadge: "Cash on Delivery Available", collectionTitle: "Rolex Collection — Watches & Boxes",
-        collectionSub: "Tap to view all watch models & add to cart", viewItems: "View Items",
-        banner2Title: "Rolex Collection — Plastic Model", banner2Sub: "Tap to view all colorways", banner2Btn: "View Items",
-        banner3Title: "Rolex Collection — Two-Tone Jubilee", banner3Sub: "Tap to view all four models", banner3Btn: "View Items",
-        collectionModalTitle: "Rolex Collection", collectionModalSub: "Select any watch below to add it directly to your cart.",
-        banner2ModalTitle: "Rolex Collection — Plastic Model", banner2ModalSub: "Select any watch below to add it directly to your cart.",
-        banner3ModalTitle: "Rolex Collection — Two-Tone Jubilee", banner3ModalSub: "Select any watch below to add it directly to your cart.",
+        nextLabel: "بادینی",
+        heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.",
+        codBadge: "Cash on Delivery Available",
+        collectionTitle: "Rolex Collection — Watches & Boxes",
+        collectionSub: "Tap to view all watch models & add to cart",
+        viewItems: "View Items",
+        banner2Title: "Rolex Collection — Plastic Model",
+        banner2Sub: "Tap to view all colorways",
+        banner2Btn: "View Items",
+        banner3Title: "Rolex Collection — Two-Tone Jubilee",
+        banner3Sub: "Tap to view all four models",
+        banner3Btn: "View Items",
+        collectionModalTitle: "Rolex Collection",
+        collectionModalSub: "Select any watch below to add it directly to your cart.",
+        banner2ModalTitle: "Rolex Collection — Plastic Model",
+        banner2ModalSub: "Select any watch below to add it directly to your cart.",
+        banner3ModalTitle: "Rolex Collection — Two-Tone Jubilee",
+        banner3ModalSub: "Select any watch below to add it directly to your cart.",
         cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History",
         name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)",
         addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.",
         sending: "Sending...", pendingMsg: "Thanks for trusting! Waiting for your order to be approved.",
-        doneBtn: "Done", orderIdLabel: "Order ID:", noOrders: "No orders yet.",
-        cancelOrder: "Cancel Order", cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel",
+        doneBtn: "Done",
+        orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order",
+        cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel",
+        alreadyApproved: "This order was already approved and cannot be cancelled!",
         fillDetails: "Please fill in your details.", footerCredit: "Made by urvan",
         cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.",
-        backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel", soldOut: "Sold out", backNav: "Back"
+        customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel",
+        soldOut: "Sold out", backNav: "Back"
       },
       ku: {
-        nextLabel: "بادینی", heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
-        codBadge: "پارەدان ل دەمێ وەرگرتنێ", collectionTitle: "کۆلێکسیۆنا ڕۆلێکس — دەمژمێر و قووتی",
-        collectionSub: "پەنجەیێ بدە بۆ دیتنا هەمی مۆدێلان و زێدەکرنێ", viewItems: "دیتنا بەرهەمان",
-        banner2Title: "کۆلێکسیۆنا ڕۆلێکس — مۆدێلا پلاستیک", banner2Sub: "پەنجەیێ بدە بۆ دیتنا هەر چوار ڕەنگان", banner2Btn: "دیتنا بەرهەمان",
-        banner3Title: "کۆلێکسیۆنا ڕۆلێکس — دوو ڕەنگ (زێڕی و ستێل)", banner3Sub: "پەنجەیێ بدە بۆ دیتنا هەر چوار مۆدێلان", banner3Btn: "دیتنا بەرهەمان",
-        collectionModalTitle: "کۆلێکسیۆنا ڕۆلێکس", collectionModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنا ڕاستەوخۆ.",
-        banner2ModalTitle: "کۆلێکسیۆنا ڕۆلێکس — مۆدێلا پلاستیک", banner2ModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنێ.",
-        banner3ModalTitle: "کۆلێکسیۆنا ڕۆلێکس — دوو ڕەنگ (زێڕی و ستێل)", banner3ModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنێ.",
+        nextLabel: "بادینی",
+        heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
+        codBadge: "پارەدان ل دەمێ وەرگرتنێ",
+        collectionTitle: "کۆلێکسیۆنا ڕۆلێکس — دەمژمێر و قووتی",
+        collectionSub: "پەنجەیێ بدە بۆ دیتنا هەمی مۆدێلان و زێدەکرنێ",
+        viewItems: "دیتنا بەرهەمان",
+        banner2Title: "کۆلێکسیۆنا ڕۆلێکس — مۆدێلا پلاستیک",
+        banner2Sub: "پەنجەیێ بدە بۆ دیتنا هەر چوار ڕەنگان",
+        banner2Btn: "دیتنا بەرهەمان",
+        banner3Title: "کۆلێکسیۆنا ڕۆلێکس — دوو ڕەنگ (زێڕی و ستێل)",
+        banner3Sub: "پەنجەیێ بدە بۆ دیتنا هەر چوار مۆدێلان",
+        banner3Btn: "دیتنا بەرهەمان",
+        collectionModalTitle: "کۆلێکسیۆنا ڕۆلێکس",
+        collectionModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنا ڕاستەوخۆ.",
+        banner2ModalTitle: "کۆلێکسیۆنا ڕۆلێکس — مۆدێلا پلاستیک",
+        banner2ModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنێ.",
+        banner3ModalTitle: "کۆلێکسیۆنا ڕۆلێکس — دوو ڕەنگ (زێڕی و ستێل)",
+        banner3ModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنێ.",
         cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان",
         name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە",
         addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.",
         sending: "دهێتە هنارتن...", pendingMsg: "سوپاس بۆ باوەڕییا تە! ل هیڤییا پەسەندکرنا داخوازێ نە.",
-        doneBtn: "تەمام", orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.",
-        cancelOrder: "هەلوەشاندنا داخوازێ", cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
+        doneBtn: "تەمام",
+        orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ",
+        cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
+        alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
         fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan",
         cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.",
-        backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە", soldOut: "خلاس بوو", backNav: "زڤڕین"
+        customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە",
+        soldOut: "خلاس بوو", backNav: "زڤڕین"
       },
       ar: {
-        nextLabel: "بادینی", heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.",
-        codBadge: "الدفع عند الاستلام متوفر", collectionTitle: "مجموعة رولكس — ساعات وعلب",
-        collectionSub: "اضغط لعرض جميع الموديلات والإضافة إلى السلة", viewItems: "عرض المنتجات",
-        banner2Title: "مجموعة رولكس — موديل بلاستيك", banner2Sub: "اضغط لعرض جميع الألوان", banner2Btn: "عرض المنتجات",
-        banner3Title: "مجموعة رولكس — ثنائي اللون", banner3Sub: "اضغط لعرض جميع الموديلات الأربعة", banner3Btn: "عرض المنتجات",
-        collectionModalTitle: "مجموعة رولكس", collectionModalSub: "اختر أي ساعة أدناه لإضافتها مباشرة إلى السلة.",
-        banner2ModalTitle: "مجموعة رولكس — موديل بلاستيك", banner2ModalSub: "اختر أي ساعة أدناه لإضافتها إلى السلة.",
-        banner3ModalTitle: "مجموعة رولكس — ثنائي اللون", banner3ModalSub: "اختر أي ساعة أدناه لإضافتها إلى السلة.",
+        nextLabel: "بادینی",
+        heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.",
+        codBadge: "الدفع عند الاستلام متوفر",
+        collectionTitle: "مجموعة رولكس — ساعات وعلب",
+        collectionSub: "اضغط لعرض جميع الموديلات والإضافة إلى السلة",
+        viewItems: "عرض المنتجات",
+        banner2Title: "مجموعة رولكس — موديل بلاستيك",
+        banner2Sub: "اضغط لعرض جميع الألوان",
+        banner2Btn: "عرض المنتجات",
+        banner3Title: "مجموعة رولكس — ثنائي اللون",
+        banner3Sub: "اضغط لعرض جميع الموديلات الأربعة",
+        banner3Btn: "عرض المنتجات",
+        collectionModalTitle: "مجموعة رولكس",
+        collectionModalSub: "اختر أي ساعة أدناه لإضافتها مباشرة إلى السلة.",
+        banner2ModalTitle: "مجموعة رولكس — موديل بلاستيك",
+        banner2ModalSub: "اختر أي ساعة أدناه لإضافتها إلى السلة.",
+        banner3ModalTitle: "مجموعة رولكس — ثنائي اللون",
+        banner3ModalSub: "اختر أي ساعة أدناه لإضافتها إلى السلة.",
         cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات",
         name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)",
         addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.",
         sending: "جاري الإرسال...", pendingMsg: "شكراً لثقتك! بانتظار الموافقة على طلبك.",
-        doneBtn: "تم", orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.",
-        cancelOrder: "إلغاء الطلب", cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
+        doneBtn: "تم",
+        orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب",
+        cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
+        alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
         fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan",
         cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.",
-        backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء", soldOut: "نفد المخزون", backNav: "رجوع"
+        customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء",
+        soldOut: "نفد المخزون", backNav: "رجوع"
       }
     };
 
@@ -511,12 +608,28 @@
     };
 
     const products = [
+      { id: 6, sku: "SKU-006", cat: "Watches", model: "Classic Dress", showInGrid: false, stock: 99, nameEn: "Black Watch", nameKu: "دەمژمێرا ڕەش", nameAr: "ساعة سوداء", price: 8000, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" },
+      { id: 2, sku: "SKU-005", cat: "Watches", model: "Rolex-style GMT", showInGrid: false, stock: 2, nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 9000, img: "https://github.com/urvanshow/urvan-show/blob/main/Screenshot%202026-12-29%20162514.png?raw=true" },
+      { id: 3, sku: "SKU-003", cat: "Watches", model: "Chronograph Edition", showInGrid: false, stock: 99, nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
       { id: 4, sku: "SKU-004", cat: "Bracelets", model: "Stainless Link", stock: 99, nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
       { id: 5, sku: "SKU-007", cat: "Cologne", model: "Eau de Parfum", stock: 99, nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", nameAr: "عطر عود الليل", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" },
-      { id: 21, sku: "SKU-021", cat: "TwoToneWatches", model: "Datejust Two-Tone Blue", showInGrid: false, stock: 1, nameEn: "Blue Two-Tone Datejust", nameKu: "دەمژمێرا شین (دوو ڕەنگ)", nameAr: "ساعة زرقاء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055427.jpg" },
-      { id: 22, sku: "SKU-022", cat: "TwoToneWatches", model: "Datejust Two-Tone Green", showInGrid: false, stock: 1, nameEn: "Green Two-Tone Datejust", nameKu: "دەمژمێرا کەسک (دوو ڕەنگ)", nameAr: "ساعة خضراء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055435_2.jpg" },
-      { id: 23, sku: "SKU-023", cat: "TwoToneWatches", model: "Datejust Two-Tone Black", showInGrid: false, stock: 1, nameEn: "Black Two-Tone Datejust", nameKu: "دەمژمێرا ڕەش (دوو ڕەنگ)", nameAr: "ساعة سوداء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055458.jpg" },
-      { id: 24, sku: "SKU-024", cat: "TwoToneWatches", model: "Datejust Two-Tone Mint", showInGrid: false, stock: 1, nameEn: "Mint Two-Tone Datejust", nameKu: "دەمژمێرا شینێ کەرەنگی (دوو ڕەنگ)", nameAr: "ساعة نعناعية ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055450_2.jpg" }
+      { id: 8, sku: "SKU-008", cat: "Watches", model: "GMT-Master Pepsi", showInGrid: false, stock: 2, nameEn: "Pepsi Bezel GMT Watch", nameKu: "دەمژمێرا پێپسی (شین و سوور)", nameAr: "ساعة بيبسي GMT", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144125.png" },
+      { id: 9, sku: "SKU-009", cat: "Watches", model: "GMT-Master Pepsi White", showInGrid: false, stock: 2, nameEn: "Pepsi White Dial GMT Watch", nameKu: "دەمژمێرا پێپسی (مینا سپی)", nameAr: "ساعة بيبسي بميناء أبيض", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144157.png" },
+      { id: 10, sku: "SKU-010", cat: "Watches", model: "Submariner Blue", showInGrid: false, stock: 1, nameEn: "Blue Bezel Diver Watch", nameKu: "دەمژمێرا شین", nameAr: "ساعة غطاس زرقاء", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144233.png" },
+      { id: 11, sku: "SKU-011", cat: "Watches", model: "Submariner Green Two-Tone", showInGrid: false, stock: 1, nameEn: "Green & Gold Diver Watch", nameKu: "دەمژمێرا کەسک و زێڕی", nameAr: "ساعة أخضر وذهبي", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144251.png" },
+      { id: 12, sku: "SKU-012", cat: "Watches", model: "GMT Jubilee", showInGrid: false, stock: 2, nameEn: "Black Bezel GMT Watch", nameKu: "دەمژمێرا ڕەش GMT", nameAr: "ساعة GMT سوداء", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144308.png" },
+      { id: 13, sku: "SKU-013", cat: "Watches", model: "Submariner Black Two-Tone", showInGrid: false, stock: 1, nameEn: "Black & Gold Diver Watch", nameKu: "دەمژمێرا ڕەش و زێڕی", nameAr: "ساعة أسود وذهبي", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144320.png" },
+      { id: 14, sku: "SKU-014", cat: "Watches", model: "Submariner Blue Two-Tone", showInGrid: false, stock: 1, nameEn: "Blue & Gold Diver Watch", nameKu: "دەمژمێرا شین و زێڕی", nameAr: "ساعة أزرق وذهبي", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144332.png" },
+      { id: 20, sku: "SKU-020", cat: "Watches", model: "Submariner Green", showInGrid: false, stock: 1, nameEn: "Green Dial Diver Watch", nameKu: "دەمژمێرا کەسک", nameAr: "ساعة غطاس خضراء", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20052200.png" },
+      { id: 15, sku: "SKU-015", cat: "RubberWatches", model: "GMT Silver", showInGrid: false, stock: 1, nameEn: "Silver Dial GMT", nameKu: "دەمژمێرا مینا سپی", nameAr: "ساعة ميناء فضي", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20163517.png" },
+      { id: 16, sku: "SKU-016", cat: "RubberWatches", model: "GMT Gold", showInGrid: false, stock: 3, nameEn: "Gold Dial GMT", nameKu: "دەمژمێرا زێڕی", nameAr: "ساعة ذهبية", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20163525.png" },
+      { id: 17, sku: "SKU-017", cat: "RubberWatches", model: "GMT Brown", showInGrid: false, stock: 2, nameEn: "Brown Dial GMT", nameKu: "دەمژمێرا قەهوەیی", nameAr: "ساعة بنية", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20163533.png" },
+      { id: 18, sku: "SKU-018", cat: "RubberWatches", model: "GMT Blue", showInGrid: false, stock: 2, nameEn: "Blue Dial GMT", nameKu: "دەمژمێرا شین", nameAr: "ساعة زرقاء", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20163542.png" },
+      { id: 19, sku: "SKU-019", cat: "RubberWatches", model: "GMT Two-Tone Silver", showInGrid: false, stock: 1, nameEn: "Silver Dial Two-Tone GMT", nameKu: "دەمژمێرا مینا سپی و زێڕی", nameAr: "ساعة GMT فضي وذهبي", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20045703.jpg" },
+      { id: 21, sku: "SKU-021", cat: "TwoToneWatches", model: "Datejust Two-Tone Blue", showInGrid: false, stock: 1, nameEn: "Blue Two-Tone Datejust", nameKu: "دەمژمێرا شین (دوو ڕەنگ)", nameAr: "ساعة زرقاء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" },
+      { id: 22, sku: "SKU-022", cat: "TwoToneWatches", model: "Datejust Two-Tone Green", showInGrid: false, stock: 1, nameEn: "Green Two-Tone Datejust", nameKu: "دەمژمێرا کەسک (دوو ڕەنگ)", nameAr: "ساعة خضراء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" },
+      { id: 23, sku: "SKU-023", cat: "TwoToneWatches", model: "Datejust Two-Tone Black", showInGrid: false, stock: 1, nameEn: "Black Two-Tone Datejust", nameKu: "دەمژمێرا ڕەش (دوو ڕەنگ)", nameAr: "ساعة سوداء ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" },
+      { id: 24, sku: "SKU-024", cat: "TwoToneWatches", model: "Datejust Two-Tone Mint", showInGrid: false, stock: 1, nameEn: "Mint Two-Tone Datejust", nameKu: "دەمژمێرا شینێ کەرەنگی (دوو ڕەنگ)", nameAr: "ساعة نعناعية ثنائية اللون", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" }
     ];
 
     const categories = [
@@ -530,134 +643,702 @@
     function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
     function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-    function getEffectiveStock(p) { return Math.max(0, Number(p.stock ?? 99)); }
+
+    function flyToCart(sourceEl, imgSrc) {
+      const cartBtn = document.getElementById("cartBtn");
+      if (!cartBtn) return;
+      const cartRect = cartBtn.getBoundingClientRect();
+      const card = sourceEl ? sourceEl.closest(".card, .pd-top, .pd-mini-card") : null;
+      const imgEl = card ? card.querySelector("img") : null;
+      const rect = imgEl ? imgEl.getBoundingClientRect() : (sourceEl ? sourceEl.getBoundingClientRect() : null);
+
+      if (rect && (imgEl?.src || imgSrc)) {
+        const flyer = document.createElement("img");
+        flyer.src = imgEl?.src || imgSrc;
+        flyer.className = "urvan-fly-img";
+        flyer.style.left = rect.left + "px";
+        flyer.style.top = rect.top + "px";
+        flyer.style.width = rect.width + "px";
+        flyer.style.height = rect.height + "px";
+        flyer.style.opacity = "0.96";
+        document.body.appendChild(flyer);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            flyer.style.left = (cartRect.left + cartRect.width / 2 - 16) + "px";
+            flyer.style.top = (cartRect.top + cartRect.height / 2 - 16) + "px";
+            flyer.style.width = "32px";
+            flyer.style.height = "32px";
+            flyer.style.opacity = "0.15";
+            flyer.style.transform = "rotate(12deg)";
+          });
+        });
+        setTimeout(() => flyer.remove(), 680);
+      }
+
+      const pill = document.createElement("div");
+      pill.className = "urvan-plus-pill";
+      pill.textContent = "+1";
+      pill.style.left = (cartRect.left + cartRect.width / 2 - 14) + "px";
+      pill.style.top = (cartRect.top - 6) + "px";
+      document.body.appendChild(pill);
+      setTimeout(() => pill.remove(), 800);
+      cartBtn.classList.add("pulse");
+      setTimeout(() => cartBtn.classList.remove("pulse"), 260);
+    }
+
+    function getCancelledIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem("urvan_cancelled_ids") || "[]");
+        return new Set(Array.isArray(arr) ? arr.map(x => String(x).trim()) : []);
+      } catch (e) { return new Set(); }
+    }
+    function markOrderCancelledLocal(orderId) {
+      const id = String(orderId || "").trim();
+      if (!id) return;
+      const set = getCancelledIds();
+      set.add(id);
+      localStorage.setItem("urvan_cancelled_ids", JSON.stringify([...set]));
+    }
+    function normalizeStatus(raw, orderId) {
+      const id = String(orderId || "").trim();
+      if (id && getCancelledIds().has(id)) return "Cancelled";
+      const s = String(raw || "Pending").trim().toLowerCase();
+      if (s === "approved" || s === "approve" || s === "confirmed") return "Approved";
+      if (s === "cancelled" || s === "canceled" || s === "rejected") return "Cancelled";
+      return "Pending";
+    }
+    function parseOrderItems(order) {
+      const result = [];
+      if (Array.isArray(order.items)) {
+        order.items.forEach(it => {
+          const sku = String(it.sku || it.id || "").toUpperCase().trim();
+          const qty = Number(it.qty || it.quantity || 1) || 0;
+          if (sku && qty > 0) result.push({ sku, qty });
+        });
+        if (result.length) return result;
+      }
+      const raw = String(order.items || order.item || "");
+      raw.split(",").forEach(part => {
+        const match = part.trim().match(/^([A-Z0-9_-]+)\s*x\s*(\d+)/i);
+        if (!match) return;
+        result.push({ sku: match[1].toUpperCase().trim(), qty: Number(match[2]) || 0 });
+      });
+      return result;
+    }
+    function getCommittedCounts(orders) {
+      const counts = {};
+      (orders || []).forEach(o => {
+        const id = String(o.orderId || o.orderid || o.id || "").trim();
+        const status = normalizeStatus(o.status, id).toLowerCase();
+        if (status === "cancelled") return;
+        parseOrderItems(o).forEach(({ sku, qty }) => { counts[sku] = (counts[sku] || 0) + qty; });
+      });
+      return counts;
+    }
+    function getEffectiveStock(p) {
+      const base = Math.max(0, Number(p.stock ?? 99));
+      if (window.liveStockFromSheet) return base;
+      const committedBySku = getCommittedCounts(window.pendingOrders || []);
+      const skuKey = String(p.sku || p.id || "").toUpperCase().trim();
+      return Math.max(0, base - (committedBySku[skuKey] || 0));
+    }
     function stockLabel(p) {
       const n = getEffectiveStock(p);
       if (n <= 0) return t("soldOut");
       return lang === "en" ? `${n} are left` : (lang === "ar" ? `متبقي ${n}` : `${n} دانە ماینە`);
     }
-    function openLangModal() { document.getElementById("langModal")?.classList.add("open"); }
-    function closeLangModal() { document.getElementById("langModal")?.classList.remove("open"); }
-    function renderCollectionBannerText() {
-      ["collection", "banner2", "banner3"].forEach((prefix) => {
-        const title = document.getElementById(`${prefix}Title`);
-        const sub = document.getElementById(`${prefix}Sub`);
-        const btn = document.getElementById(`${prefix}BtnText`);
-        if (prefix === "collection") {
-          if (title) title.textContent = t("collectionTitle");
-          if (sub) sub.textContent = t("collectionSub");
-          if (btn) btn.textContent = t("viewItems");
-        } else {
-          if (title) title.textContent = t(`${prefix}Title`);
-          if (sub) sub.textContent = t(`${prefix}Sub`);
-          if (btn) btn.textContent = t(`${prefix}Btn`);
+    function openLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.add("open"); }
+    function closeLangModal() { const m = document.getElementById("langModal"); if (m) m.classList.remove("open"); }
+    function applyLiveStock(stockMap) {
+      products.forEach(p => {
+        const key = String(p.sku || p.id).toUpperCase().trim();
+        if (Object.prototype.hasOwnProperty.call(stockMap, key)) {
+          const val = Number(stockMap[key]);
+          if (!Number.isNaN(val)) p.stock = Math.max(0, val);
         }
       });
+      renderProducts();
     }
+
+    async function syncPendingOrders() {
+      if (typeof SCRIPT_URL === "undefined" || !SCRIPT_URL) return;
+      try {
+        const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+        const res = await fetch(`${SCRIPT_URL}${sep}action=orders&t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        const orders = Array.isArray(data) ? data : (Array.isArray(data.orders) ? data.orders : []);
+        window.pendingOrders = orders;
+        const cancelledSet = getCancelledIds();
+        const statusById = {};
+        orders.forEach(o => {
+          const id = String(o.orderId || o.orderid || o.id || "").trim();
+          if (!id) return;
+          const serverStatus = normalizeStatus(o.status, "");
+          if (serverStatus === "Cancelled") { cancelledSet.delete(id); statusById[id] = "Cancelled"; }
+          else if (cancelledSet.has(id)) statusById[id] = "Cancelled";
+          else statusById[id] = serverStatus;
+        });
+        localStorage.setItem("urvan_cancelled_ids", JSON.stringify([...cancelledSet]));
+        const localOrders = getOrders();
+        if (localOrders.length) {
+          saveOrders(localOrders.map(o => {
+            const id = String(o.orderId || o.orderid || o.id || "").trim();
+            return statusById[id] ? { ...o, status: statusById[id] } : { ...o, status: normalizeStatus(o.status, id) };
+          }));
+        }
+        if (data && data.stock && typeof data.stock === "object") {
+          window.liveStockFromSheet = true;
+          applyLiveStock(data.stock);
+        }
+      } catch (err) { window.pendingOrders = window.pendingOrders || []; }
+      renderProducts();
+      if (document.getElementById("historyModal")?.classList.contains("open")) renderHistory();
+    }
+
+    function renderCollectionBannerText() {
+      const titleEl = document.getElementById("collectionTitle");
+      const subEl = document.getElementById("collectionSub");
+      const btnEl = document.getElementById("collectionBtnText");
+      if (titleEl) titleEl.textContent = t("collectionTitle");
+      if (subEl) subEl.textContent = t("collectionSub");
+      if (btnEl) btnEl.textContent = t("viewItems");
+
+      const b2Title = document.getElementById("banner2Title");
+      const b2Sub = document.getElementById("banner2Sub");
+      const b2Btn = document.getElementById("banner2BtnText");
+      if (b2Title) b2Title.textContent = t("banner2Title");
+      if (b2Sub) b2Sub.textContent = t("banner2Sub");
+      if (b2Btn) b2Btn.textContent = t("banner2Btn");
+
+      const b3Title = document.getElementById("banner3Title");
+      const b3Sub = document.getElementById("banner3Sub");
+      const b3Btn = document.getElementById("banner3BtnText");
+      if (b3Title) b3Title.textContent = t("banner3Title");
+      if (b3Sub) b3Sub.textContent = t("banner3Sub");
+      if (b3Btn) b3Btn.textContent = t("banner3Btn");
+    }
+
     function pickLang(selected) {
       lang = selected;
       localStorage.setItem("urvan_lang", lang);
       localStorage.setItem("lang", lang);
       localStorage.setItem("urvan_lang_picked", "1");
+      window.currentLang = lang;
       closeLangModal();
-      renderFilters(); renderProducts(); renderCollectionBannerText();
+      if (typeof applyLang === "function") applyLang();
+      renderFilters(); renderProducts(); syncPendingOrders();
       document.getElementById("heroSub").textContent = t("heroSub");
       document.getElementById("codBadge").textContent = t("codBadge");
       document.getElementById("cartLabel").textContent = t("cart");
       document.getElementById("historyBtn").textContent = t("orders");
       document.getElementById("cartModalTitle").textContent = t("yourCart");
+      const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
       document.getElementById("custName").placeholder = t("name");
       document.getElementById("custPhone").placeholder = t("phone");
       document.getElementById("orderBtn").textContent = t("placeOrder");
       document.getElementById("footerCredit").textContent = t("footerCredit");
+      const doneBtn = document.getElementById("orderConfirmDoneBtn"); if (doneBtn) doneBtn.textContent = t("doneBtn");
+      updateBackButtonLabel();
+      renderCollectionBannerText();
+      if (document.getElementById("productModal")?.classList.contains("open") && currentProductView) {
+        if (currentProductView.type === "collection") renderCollectionView();
+        else if (currentProductView.type === "collection2") renderSecondBannerView();
+        else if (currentProductView.type === "collection3") renderThirdBannerView();
+        else if (currentProductView.type === "product") renderProductDetailView(currentProductView.id);
+      }
     }
+
+    function updateBackButtonLabel() {
+      const btn = document.getElementById("pdBackBtn");
+      if (!btn) return;
+      btn.textContent = `← ${t("backNav")}`;
+      btn.style.display = productNavStack.length ? "inline-flex" : "none";
+    }
+
     function renderFilters() {
       const el = document.getElementById("filters");
-      if (el) el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
+      if (!el) return;
+      el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
     function setCat(cat) { currentCat = cat; renderFilters(); renderProducts(); }
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       if (!grid) return;
       const list = products.filter(p => p.showInGrid !== false && (currentCat === "All" || p.cat === currentCat));
-      grid.innerHTML = list.map(p => `<div class="card" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.nameEn}" /><div class="card-body"><div class="card-title">${pName(p)}</div><div class="card-model">${p.model || ""}</div><div class="stock-tag">${stockLabel(p)}</div><button class="btn-add" onclick="event.stopPropagation(); addToCart(${p.id})">${t("addToCart")}</button></div></div>`).join("");
+      grid.innerHTML = list.map(p => {
+        const left = getEffectiveStock(p);
+        const soldOut = left <= 0;
+        return `
+          <div class="card" onclick="openProduct(${p.id}, { resetStack: true })">
+            <img src="${p.img}" alt="${p.nameEn}" />
+            <div class="card-body">
+              <div class="card-title">${pName(p)}</div>
+              <div class="card-model">${p.model || ""}</div>
+              <div class="stock-tag ${soldOut ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
+              <button class="btn-add" id="add-${p.id}" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id}, this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
-    function renderThirdBannerView() {
-      const items = products.filter(p => p.cat === "TwoToneWatches");
+
+    function renderCollectionView() {
+      const watchItems = products.filter(p => p.cat === "Watches");
       const content = document.getElementById("productDetailContent");
       if (!content) return;
       content.innerHTML = `
         <div style="margin-bottom:14px;">
-          <img src="${BANNER3_IMG}" alt="Rolex Collection — Two-Tone Jubilee" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
+          <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
+          <div class="pd-title" style="margin-top:10px;">${t("collectionModalTitle")}</div>
+          <div class="pd-desc">${t("collectionModalSub")}</div>
+        </div>
+        <div class="pd-more-grid">
+          ${watchItems.map(p => {
+            const left = getEffectiveStock(p);
+            const soldOut = left <= 0;
+            return `
+              <div class="pd-mini-card" style="display:flex;flex-direction:column;">
+                <img src="${p.img}" alt="${p.nameEn}" onclick="openProduct(${p.id})" />
+                <div class="pd-mini-body" style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <div class="pd-mini-name">${pName(p)}</div>
+                  <div class="pd-mini-price">${formatIQD(p.price)}</div>
+                  <button class="btn-add" style="padding:7px;font-size:0.78rem;" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id}, this)">
+                    ${soldOut ? t("soldOut") : t("addToCart")}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function openCollectionModal() {
+      const modal = document.getElementById("productModal");
+      if (!modal) return;
+      productNavStack = [];
+      currentProductView = { type: "collection" };
+      updateBackButtonLabel();
+      renderCollectionView();
+      modal.classList.add("open");
+      const box = document.getElementById("productModalBox");
+      if (box) box.scrollTop = 0;
+    }
+
+    function renderSecondBannerView() {
+      const rubberItems = products.filter(p => p.cat === "RubberWatches");
+      const content = document.getElementById("productDetailContent");
+      if (!content) return;
+      content.innerHTML = `
+        <div style="margin-bottom:14px;">
+          <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20163552.png" alt="Rolex Collection — Plastic Model" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
+          <div class="pd-title" style="margin-top:10px;">${t("banner2ModalTitle")}</div>
+          <div class="pd-desc">${t("banner2ModalSub")}</div>
+        </div>
+        <div class="pd-more-grid">
+          ${rubberItems.map(p => {
+            const left = getEffectiveStock(p);
+            const soldOut = left <= 0;
+            return `
+              <div class="pd-mini-card" style="display:flex;flex-direction:column;">
+                <img src="${p.img}" alt="${p.nameEn}" onclick="openProduct(${p.id})" />
+                <div class="pd-mini-body" style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <div class="pd-mini-name">${pName(p)}</div>
+                  <div class="pd-mini-price">${formatIQD(p.price)}</div>
+                  <button class="btn-add" style="padding:7px;font-size:0.78rem;" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id}, this)">
+                    ${soldOut ? t("soldOut") : t("addToCart")}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function openSecondBannerModal() {
+      const modal = document.getElementById("productModal");
+      if (!modal) return;
+      productNavStack = [];
+      currentProductView = { type: "collection2" };
+      updateBackButtonLabel();
+      renderSecondBannerView();
+      modal.classList.add("open");
+      const box = document.getElementById("productModalBox");
+      if (box) box.scrollTop = 0;
+    }
+
+    function renderThirdBannerView() {
+      const twoToneItems = products.filter(p => p.cat === "TwoToneWatches");
+      const content = document.getElementById("productDetailContent");
+      if (!content) return;
+      content.innerHTML = `
+        <div style="margin-bottom:14px;">
+          <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.jpg" alt="Rolex Collection — Two-Tone Jubilee" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
           <div class="pd-title" style="margin-top:10px;">${t("banner3ModalTitle")}</div>
           <div class="pd-desc">${t("banner3ModalSub")}</div>
         </div>
         <div class="pd-more-grid">
-          ${items.map(p => `<div class="pd-mini-card" onclick="openProduct(${p.id})"><img src="${p.img}" alt="${p.nameEn}" /><div class="pd-mini-body"><div class="pd-mini-name">${pName(p)}</div><div class="pd-mini-price">${formatIQD(p.price)}</div></div></div>`).join("")}
-        </div>`;
+          ${twoToneItems.map(p => {
+            const left = getEffectiveStock(p);
+            const soldOut = left <= 0;
+            return `
+              <div class="pd-mini-card" style="display:flex;flex-direction:column;">
+                <img src="${p.img}" alt="${p.nameEn}" onclick="openProduct(${p.id})" />
+                <div class="pd-mini-body" style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                  <div class="pd-mini-name">${pName(p)}</div>
+                  <div class="pd-mini-price">${formatIQD(p.price)}</div>
+                  <button class="btn-add" style="padding:7px;font-size:0.78rem;" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id}, this)">
+                    ${soldOut ? t("soldOut") : t("addToCart")}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
+
     function openThirdBannerModal() {
+      const modal = document.getElementById("productModal");
+      if (!modal) return;
       productNavStack = [];
       currentProductView = { type: "collection3" };
+      updateBackButtonLabel();
       renderThirdBannerView();
-      document.getElementById("productModal")?.classList.add("open");
+      modal.classList.add("open");
+      const box = document.getElementById("productModalBox");
+      if (box) box.scrollTop = 0;
     }
-    function openProduct(id) {
+
+    function applyProductZoom(scale) {
+      const wrap = document.getElementById("pdImgWrap");
+      const img = document.getElementById("pdMainImg");
+      const badge = document.getElementById("pdZoomBadge");
+      if (!wrap || !img) return;
+      pdZoomScale = Math.max(1, Math.min(3, scale));
+      img.style.transform = `scale(${pdZoomScale})`;
+      wrap.classList.toggle("zoomed", pdZoomScale > 1.05);
+      if (badge) badge.textContent = pdZoomScale > 1.05 ? `${pdZoomScale.toFixed(1)}x` : "2x";
+    }
+
+    function toggleProductZoom(e) {
+      e.stopPropagation();
+      applyProductZoom(pdZoomScale > 1.05 ? 1 : 2.2);
+    }
+
+    document.addEventListener("touchstart", (e) => {
+      const wrap = e.target.closest("#pdImgWrap");
+      if (!wrap || e.touches.length !== 2) return;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      pdPinchStartDist = Math.hypot(dx, dy);
+      pdPinchStartScale = pdZoomScale || 1;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      const wrap = e.target.closest("#pdImgWrap");
+      if (!wrap || e.touches.length !== 2 || !pdPinchStartDist) return;
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      applyProductZoom(pdPinchStartScale * (dist / pdPinchStartDist));
+    }, { passive: false });
+
+    function renderProductDetailView(id) {
       const p = products.find(x => x.id === id);
       const content = document.getElementById("productDetailContent");
       if (!p || !content) return;
-      content.innerHTML = `<div class="pd-top"><div class="pd-img-wrap"><img src="${p.img}" alt="${p.nameEn}" /></div><div><div class="pd-title">${pName(p)}</div><div class="pd-price">${formatIQD(p.price)}</div><button class="btn-add" style="margin-top:10px;padding:12px;" onclick="addToCart(${p.id})">${t("addToCart")}</button></div></div>`;
-      document.getElementById("productModal")?.classList.add("open");
+      pdZoomScale = 1;
+      const others = products.filter(x => x.id !== id);
+      const left = getEffectiveStock(p);
+      const soldOut = left <= 0;
+      content.innerHTML = `
+        <div class="pd-top">
+          <div class="pd-img-wrap" id="pdImgWrap" onclick="toggleProductZoom(event)">
+            <img id="pdMainImg" src="${p.img}" alt="${p.nameEn}" />
+            <span class="pd-zoom-badge" id="pdZoomBadge">2x</span>
+          </div>
+          <div>
+            <div class="pd-title">${pName(p)}</div>
+            <div class="card-model" style="margin:4px 0;">${p.model || ""}</div>
+            <div class="pd-price">${formatIQD(p.price)}</div>
+            <div class="stock-tag ${soldOut ? "sold-out" : "clicked"}">${stockLabel(p)}</div>
+            <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" ${soldOut ? "disabled" : ""} onclick="addToCart(${p.id}, this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
+          </div>
+        </div>
+        <div class="pd-more-title">${lang === "en" ? "More Products" : (lang === "ar" ? "منتجات أخرى" : "بەرهەمێن دی")}</div>
+        <div class="pd-more-grid">
+          ${others.map(o => `<div class="pd-mini-card" onclick="openProduct(${o.id})"><img src="${o.img}" alt="${o.nameEn}" /><div class="pd-mini-body"><div class="pd-mini-name">${pName(o)}</div><div class="pd-mini-price">${formatIQD(o.price)}</div></div></div>`).join("")}
+        </div>`;
     }
-    function closeProduct() { document.getElementById("productModal")?.classList.remove("open"); }
-    function addToCart(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
+
+    function openProduct(id, opts = {}) {
+      const p = products.find(x => x.id === id); if (!p) return;
+      const modal = document.getElementById("productModal");
+      if (!modal) return;
+      pdZoomScale = 1;
+      if (opts.resetStack) {
+        productNavStack = [];
+      } else if (currentProductView && !(currentProductView.type === "product" && currentProductView.id === id)) {
+        productNavStack.push(currentProductView);
+      }
+      currentProductView = { type: "product", id };
+      updateBackButtonLabel();
+      renderProductDetailView(id);
+      modal.classList.add("open");
+      const box = document.getElementById("productModalBox");
+      if (box) box.scrollTop = 0;
+    }
+
+    function goBackProductModal() {
+      const prev = productNavStack.pop();
+      if (!prev) return;
+      pdZoomScale = 1;
+      currentProductView = prev;
+      updateBackButtonLabel();
+      if (prev.type === "collection") renderCollectionView();
+      else if (prev.type === "collection2") renderSecondBannerView();
+      else if (prev.type === "collection3") renderThirdBannerView();
+      else if (prev.type === "product") renderProductDetailView(prev.id);
+      const box = document.getElementById("productModalBox");
+      if (box) box.scrollTop = 0;
+    }
+
+    function closeProduct() {
+      productNavStack = [];
+      currentProductView = null;
+      pdZoomScale = 1;
+      updateBackButtonLabel();
+      const m = document.getElementById("productModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function addToCart(id, sourceEl) {
+      const p = products.find(x => x.id === id); if (!p) return;
+      const maxStock = getEffectiveStock(p);
+      const currentQty = cart.filter(x => x.id === id).reduce((s, x) => s + Number(x.qty || 1), 0);
+      if (maxStock <= 0 || currentQty >= maxStock) return alert(lang === "en" ? (maxStock <= 0 ? "Sold out" : `Only ${maxStock} left`) : `${maxStock} دانە ماینە`);
       cart.push({ ...p, qty: 1 });
-      document.getElementById("cartCount").textContent = String(cart.length);
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
+      flyToCart(sourceEl, p.img);
       renderCart();
     }
+
     function getDeliveryFee() { const el = document.getElementById("custCity"); return el && el.value ? Number(el.value.split("|")[1] || 0) : 0; }
     function renderCart() {
-      const box = document.getElementById("cartItems");
+      const box = document.getElementById("cartItems"), totalEl = document.getElementById("cartTotal");
       if (!box) return;
-      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0), 0);
+      const unit = lang === "en" ? "IQD" : "د.ع";
+      const fmt = n => `${Number(n || 0).toLocaleString("en-US")} ${unit}`;
+      if (!cart.length) {
+        box.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
+        document.getElementById("subtotalVal").textContent = fmt(0);
+        document.getElementById("deliveryVal").textContent = fmt(0);
+        if (totalEl) totalEl.textContent = fmt(0);
+        return;
+      }
+      const subtotal = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0);
       const delivery = getDeliveryFee();
-      box.innerHTML = cart.length ? cart.map(i => `<div class="cart-item"><span>${pName(i)}</span><span>${formatIQD(i.price)}</span></div>`).join("") : `<p style="color:var(--muted);padding:12px 0;">${t("emptyCart")}</p>`;
-      document.getElementById("subtotalVal").textContent = formatIQD(subtotal);
-      document.getElementById("deliveryVal").textContent = formatIQD(delivery);
-      document.getElementById("cartTotal").textContent = formatIQD(subtotal + delivery);
+      box.innerHTML = cart.map((i, idx) => `<div class="cart-item" style="display:flex;align-items:center;gap:10px;"><img src="${i.img || i.image || (products.find(prod => prod.id === i.id) || {}).img || ""}" alt="${pName(i)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex:0 0 auto;" /><span>${pName(i)}</span><span>${formatIQD(i.price)} <button class="close-btn" onclick="removeItem(${idx})">×</button></span></div>`).join("");
+      document.getElementById("subtotalVal").textContent = fmt(subtotal);
+      document.getElementById("deliveryVal").textContent = fmt(delivery);
+      if (totalEl) totalEl.textContent = fmt(subtotal + delivery);
     }
-    function setCartLang(s) { pickLang(s); }
-    function openCart() { renderCart(); document.getElementById("cartModal")?.classList.add("open"); }
-    function closeCart() { document.getElementById("cartModal")?.classList.remove("open"); }
-    function applyPromo() { renderCart(); }
-    function openHistory() { document.getElementById("historyModal")?.classList.add("open"); }
-    function closeHistory() { document.getElementById("historyModal")?.classList.remove("open"); }
-    function closeOrderConfirmModal() { document.getElementById("orderConfirmModal")?.classList.remove("open"); }
-    function closeCancelReasonModal() { document.getElementById("cancelReasonModal")?.classList.remove("open"); }
-    function toggleCustomReasonInput() {}
-    function confirmCancelWithReason() { closeCancelReasonModal(); }
-    function openCollectionModal() { openThirdBannerModal(); }
-    function openSecondBannerModal() { openThirdBannerModal(); }
-    function goBackProductModal() { renderThirdBannerView(); }
-    async function sendOrder() {
-      if (!cart.length) return alert(t("emptyCart"));
-      const orderId = "URV-" + Date.now().toString().slice(-6);
-      document.getElementById("orderConfirmText").textContent = t("pendingMsg");
-      document.getElementById("orderConfirmId").textContent = `${t("orderIdLabel")} ${orderId}`;
-      document.getElementById("orderConfirmModal")?.classList.add("open");
-      cart = [];
-      document.getElementById("cartCount").textContent = "0";
+    function removeItem(idx) {
+      cart.splice(idx, 1);
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
       renderCart();
     }
-    window.addEventListener("load", () => {
+    function setCartLang(selected) { pickLang(selected); }
+    function openCart() { document.getElementById("orderMessage").innerHTML = ""; renderCart(); document.getElementById("cartModal").classList.add("open"); }
+    function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
+    function openOrderConfirmModal(orderId) {
+      const modal = document.getElementById("orderConfirmModal");
+      const textEl = document.getElementById("orderConfirmText");
+      const idEl = document.getElementById("orderConfirmId");
+      const doneBtn = document.getElementById("orderConfirmDoneBtn");
+      if (!modal || !textEl || !idEl || !doneBtn) return;
+      textEl.textContent = t("pendingMsg");
+      idEl.textContent = `${t("orderIdLabel")} ${orderId}`;
+      doneBtn.textContent = t("doneBtn");
+      modal.style.direction = lang === "en" ? "ltr" : "rtl";
+      modal.classList.add("open");
+    }
+    function closeOrderConfirmModal() {
+      const modal = document.getElementById("orderConfirmModal");
+      if (modal) modal.classList.remove("open");
+      document.getElementById("orderMessage").innerHTML = "";
+      closeCart();
+    }
+    function applyPromo() { renderCart(); }
+    function getOrders() { return JSON.parse(localStorage.getItem("urvan_orders") || "[]"); }
+    function saveOrders(list) { localStorage.setItem("urvan_orders", JSON.stringify(list)); }
+
+    async function sendOrder() {
+      if (!cart.length) return alert(t("emptyCart"));
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      if (!name || !phone || !city) return alert(t("fillDetails"));
+
+      const qtyMap = {};
+      for (const item of cart) {
+        const prod = products.find(x => x.id === item.id) || item;
+        const sku = String(prod.sku || prod.id).toUpperCase().trim();
+        qtyMap[sku] = (qtyMap[sku] || 0) + Number(item.qty || 1);
+      }
+      for (const [sku, need] of Object.entries(qtyMap)) {
+        const prod = products.find(x => String(x.sku || x.id).toUpperCase().trim() === sku);
+        const left = prod ? getEffectiveStock(prod) : 0;
+        if (need > left) return alert(lang === "en" ? `Only ${left} left for ${sku}` : `${left} دانە ماینە بۆ ${sku}`);
+      }
+
+      const orderId = "URV-" + Date.now().toString().slice(-6);
+      const date = new Date().toLocaleString();
+      const itemsText = Object.entries(qtyMap).map(([sku, q]) => `${sku} x ${q}`).join(", ");
+      const total = cart.reduce((s, i) => s + Number(i.price || 0) * Number(i.qty || 1), 0) + getDeliveryFee();
+      const btn = document.getElementById("orderBtn");
+      btn.disabled = true; btn.textContent = t("sending");
+      const payload = { action: "create", orderId, date, name, phone, city, item: itemsText, items: itemsText, total: formatIQD(total) };
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      } catch (e) {}
+
+      const newOrder = { ...payload, status: "Pending" };
+      const orders = getOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      window.pendingOrders = Array.isArray(window.pendingOrders) ? window.pendingOrders : [];
+      window.pendingOrders.unshift(newOrder);
+
+      cart = []; document.getElementById("cartCount").textContent = "0"; renderCart();
+      renderProducts();
+      document.getElementById("orderMessage").innerHTML = "";
+      openOrderConfirmModal(orderId);
+      btn.disabled = false; btn.textContent = t("placeOrder");
+    }
+
+    async function openHistory() {
+      document.getElementById("historyModal").classList.add("open");
+      renderHistory();
+      await syncPendingOrders();
+      renderHistory();
+    }
+    function closeHistory() { document.getElementById("historyModal").classList.remove("open"); }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const allOrders = getOrders().map(o => ({ ...o, status: normalizeStatus(o.status, o.orderId || o.orderid || o.id) }));
+      const visibleOrders = allOrders.filter(o => o.status !== "Cancelled");
+      saveOrders(allOrders);
+      if (!visibleOrders.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;">${t("noOrders")}</p>`; return; }
+      list.innerHTML = visibleOrders.map(o => `
+        <div class="order-card">
+          <div class="order-top"><strong>${o.orderId}</strong><span class="pill ${o.status}">${o.status}</span></div>
+          <div style="font-size:0.85rem;color:var(--muted);">${o.date}</div>
+          <div style="margin-top:6px;">${o.items || o.item || ""}</div>
+          <div style="font-weight:700;color:#60a5fa;margin-top:4px;">${o.total}</div>
+          ${o.status === "Pending"
+            ? `<button class="btn-cancel" onclick="openCancelReasonModal('${o.orderId}', this)">${t("cancelOrder")}</button>`
+            : `<div class="locked-note">${t("approvedLock")}</div>`}
+        </div>
+      `).join("");
+    }
+
+    function openCancelReasonModal(orderId, btn) {
+      pendingCancelOrderId = orderId; window._pendingCancelBtn = btn || null;
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      document.getElementById("cancelReasonTitle").textContent = t("cancelTitle");
+      document.getElementById("cancelReasonSub").textContent = `${orderId} — ${t("cancelSub")}`;
+      document.getElementById("cancelReasonBackBtn").textContent = t("backBtn");
+      document.getElementById("cancelReasonConfirmBtn").textContent = t("confirmCancelBtn");
+      const sel = document.getElementById("cancelReasonSelect");
+      sel.innerHTML = reasons.map((r, i) => `<option value="${i}">${r}</option>`).join("");
+      document.getElementById("cancelReasonCustom").style.display = "none";
+      document.getElementById("cancelReasonModal").classList.add("open");
+    }
+    function toggleCustomReasonInput() {
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      const isOther = Number(document.getElementById("cancelReasonSelect").value) === reasons.length - 1;
+      document.getElementById("cancelReasonCustom").style.display = isOther ? "block" : "none";
+    }
+    function closeCancelReasonModal() { pendingCancelOrderId = null; document.getElementById("cancelReasonModal").classList.remove("open"); }
+    async function confirmCancelWithReason() {
+      const orderId = String(pendingCancelOrderId || "").trim(), btn = window._pendingCancelBtn;
+      if (!orderId) return;
+      const reasons = cancelReasons[lang] || cancelReasons.en;
+      const idx = Number(document.getElementById("cancelReasonSelect").value);
+      const custom = document.getElementById("cancelReasonCustom").value.trim();
+      const reason = (idx === reasons.length - 1 && custom) ? custom : reasons[idx];
+      closeCancelReasonModal();
+      if (btn) { btn.disabled = true; btn.textContent = t("cancelling"); }
+
+      markOrderCancelledLocal(orderId);
+      const orders = getOrders().map(o => {
+        const id = String(o.orderId || o.orderid || o.id || "").trim();
+        return id === orderId ? { ...o, status: "Cancelled", cancelReason: reason } : o;
+      });
+      saveOrders(orders);
+
+      if (Array.isArray(window.pendingOrders)) {
+        window.pendingOrders = window.pendingOrders.map(o => {
+          const id = String(o.orderId || o.orderid || o.id || "").trim();
+          return id === orderId ? { ...o, status: "Cancelled" } : o;
+        });
+      }
+      renderHistory();
+      renderProducts();
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "cancel", orderId, cancelReason: reason })
+        });
+      } catch (e) {}
+      await syncPendingOrders();
+    }
+
+    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+    document.addEventListener("touchmove", (e) => {
+      if (e.target && e.target.closest("#pdImgWrap")) return;
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    let splashDone = false;
+    function finishSplashAndShowPicker() {
+      if (splashDone) return;
+      splashDone = true;
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("wave-out");
       setTimeout(() => {
-        const s = document.getElementById("splash");
-        if (s) s.style.display = "none";
-        renderFilters(); renderProducts(); renderCollectionBannerText();
-      }, 600);
-    });
+        if (splash) splash.style.display = "none";
+        renderFilters();
+        renderProducts();
+        renderCollectionBannerText();
+        document.getElementById("heroSub").textContent = t("heroSub");
+        document.getElementById("codBadge").textContent = t("codBadge");
+        document.getElementById("cartLabel").textContent = t("cart");
+        document.getElementById("historyBtn").textContent = t("orders");
+        document.getElementById("cartModalTitle").textContent = t("yourCart");
+        const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
+        document.getElementById("custName").placeholder = t("name");
+        document.getElementById("custPhone").placeholder = t("phone");
+        document.getElementById("orderBtn").textContent = t("placeOrder");
+        document.getElementById("footerCredit").textContent = t("footerCredit");
+        const doneBtn = document.getElementById("orderConfirmDoneBtn"); if (doneBtn) doneBtn.textContent = t("doneBtn");
+        updateBackButtonLabel();
+        if (!localStorage.getItem("urvan_lang_picked")) {
+          openLangModal();
+        }
+        syncPendingOrders();
+      }, 550);
+    }
+    window.addEventListener("load", () => setTimeout(finishSplashAndShowPicker, 1500));
+    setTimeout(finishSplashAndShowPicker, 2800);
   </script>
 </body>
 </html>
