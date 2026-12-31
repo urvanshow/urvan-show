@@ -210,61 +210,35 @@
     .collection-banner:hover { transform: translateY(-2px); border-color: #3b82f6; }
     .collection-banner img { width: 100%; height: 260px; object-fit: cover; display: block; }
     .collection-banner-bar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-
-    /* Left sidebar layout for Necklaces (ڕستک) */
-    .catalog-layout {
-      max-width: 1050px;
-      width: 100%;
-      margin: 0 auto 40px;
-      padding: 0 16px;
-      display: block;
-    }
-    .catalog-layout.has-sidebar {
-      display: grid;
-      grid-template-columns: 180px minmax(0, 1fr);
-      gap: 16px;
-      align-items: start;
-    }
-    .rstk-sidebar {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      position: sticky;
-      top: 76px;
-    }
-    .rstk-sidebar.open { display: flex; }
-    .rstk-side-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      background: #071022;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-    }
-    html[dir="rtl"] .rstk-side-btn,
-    .rtl .rstk-side-btn {
-      text-align: right;
-    }
-    .rstk-side-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .catalog-layout .grid {
-      max-width: none;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px; max-width: 1050px; width: 100%; margin: 0 auto 40px; padding: 0 16px;
+    }
+    .rstk-wrap {
+      max-width: 1050px; width: 100%; margin: 0 auto 40px; padding: 0 16px;
+    }
+    .rstk-wrap.is-rstk {
+      display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 16px; align-items: start;
+    }
+    .rstk-wrap .grid { max-width: none; width: 100%; margin: 0; padding: 0; }
+    .rstk-side {
+      display: none; flex-direction: column; gap: 10px;
+      background: #071226; border: 1px solid #172a4d; border-radius: 20px;
+      padding: 14px; position: sticky; top: 76px;
+    }
+    .rstk-wrap.is-rstk .rstk-side { display: flex; }
+    .rstk-side-btn {
+      width: 100%; text-align: right; padding: 14px 16px; border-radius: 14px;
+      background: #09162d; color: #cbd5e1; border: 1px solid #1b3159;
+      font-size: 1rem; font-weight: 700;
+    }
+    .rstk-side-btn.active {
+      background: #4f8ef7; color: #fff; border-color: #4f8ef7;
+    }
+    @media (max-width: 600px) {
+      .rstk-wrap.is-rstk { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; }
+      .rstk-side { padding: 10px; border-radius: 16px; }
+      .rstk-side-btn { padding: 11px 12px; font-size: 0.9rem; border-radius: 12px; }
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -276,17 +250,6 @@
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-weight: 700; font-size: 1rem; }
     .card-model { font-size: 0.8rem; color: var(--muted); margin-top: -2px; }
-    .variant-pill {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(59, 130, 246, 0.16);
-      color: #93c5fd;
-      border: 1px solid rgba(96, 165, 250, 0.4);
-    }
     .btn-add { margin-top: auto; width: 100%; padding: 10px; background: #14264a; color: var(--text); border: 1px solid var(--border); }
     .btn-add.added { background: var(--green); color: #052e16; border-color: var(--green); }
     footer { margin-top: auto; background: #060e1f; border-top: 1px solid var(--border); padding: 28px 18px; text-align: center; }
@@ -318,20 +281,6 @@
     .reason-actions { display: flex; gap: 8px; margin-top: 12px; }
     .reason-actions button { flex: 1; padding: 10px; font-size: 0.88rem; }
     .rtl { direction: rtl; }
-    @media (max-width: 720px) {
-      .catalog-layout.has-sidebar {
-        grid-template-columns: 118px minmax(0, 1fr);
-        gap: 10px;
-      }
-      .rstk-sidebar {
-        padding: 8px;
-        top: 68px;
-      }
-      .rstk-side-btn {
-        padding: 8px 10px;
-        font-size: 0.82rem;
-      }
-    }
     @media (max-width: 600px) {
       .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
       .card img { height: 150px !important; width: 100% !important; object-fit: cover !important; border-radius: 12px !important; }
@@ -477,8 +426,8 @@
       <span id="banner3BtnText" class="btn-cart" style="padding:8px 14px;border-radius:10px;white-space:nowrap;">دیتنا بەرهەمان</span>
     </div>
   </section>
-  <div class="catalog-layout" id="catalogLayout">
-    <aside class="rstk-sidebar" id="rstkSidebar" aria-label="Necklace styles"></aside>
+  <div class="rstk-wrap" id="rstkWrap">
+    <aside class="rstk-side" id="rstkSide"></aside>
     <div class="grid" id="productGrid"></div>
   </div>
   <footer>
@@ -573,7 +522,6 @@
     window.currentLang = lang;
 
     let currentCat = "All";
-    let currentVariant = "All"; // "All" | "Normal" | "Crystal"
     let cart = [];
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyaJ7Oszk2RfQ_zUu73RIvysZYyJSocpg5X4gYaDooO9D8hmqItycx6MYwXS_jAN3JF/exec";
     let pendingCancelOrderId = null;
@@ -582,13 +530,12 @@
     let pdZoomScale = 1;
     let pdPinchStartDist = 0;
     let pdPinchStartScale = 1;
-
+    let currentVariant = "All";
     const variantLabels = {
       All:     { en: "All",     ku: "هەمی",    ar: "الكل" },
-      Normal:  { en: "Normal",  ku: "ئاسایی",  ar: "عادي" },
-      Crystal: { en: "Crystal", ku: "کریستاڵ", ar: "كريستال" }
+      Crystal: { en: "Crystal", ku: "کریستاڵ", ar: "كريستال" },
+      Normal:  { en: "Normal",  ku: "ئاسایی",  ar: "عادي" }
     };
-
     const i18n = {
       en: {
         nextLabel: "بادینی",
@@ -699,11 +646,11 @@
       { id: 2, sku: "SKU-005", cat: "Watches", model: "Rolex-style GMT", showInGrid: false, stock: 2, nameEn: "Gold & Green Dial Watch", nameKu: "دەمژمێرا زێڕی و کەسک", nameAr: "ساعة ذهبية بميناء أخضر", price: 9000, img: "https://github.com/urvanshow/urvan-show/blob/main/Screenshot%202026-12-29%20162514.png?raw=true" },
       { id: 3, sku: "SKU-003", cat: "Watches", model: "Chronograph Edition", showInGrid: false, stock: 99, nameEn: "Stealth Black Watch", nameKu: "دەمژمێرا ڕەش یا تایبەت", nameAr: "ساعة سوداء فاخرة", price: 30000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" },
       { id: 4, sku: "SKU-004", cat: "Bracelets", model: "Stainless Link", stock: 99, nameEn: "Steel Link Bracelet", nameKu: "بازنگا ستێل", nameAr: "سوار ستانلس ستيل", price: 12000, img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80" },
-      { id: 27, sku: "SKU-027", cat: "Necklaces", variant: "Normal", model: "Rolex Dog Tag", showInGrid: true, stock: 2, nameEn: "Rolex Dog Tag Necklace", nameKu: "ڕستکا ڕۆلێکس دۆگ تاگ", nameAr: "قلادة رولكس دوج تاغ", price: 6500, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/IEDY7699.JPEG" },
+      { id: 27, sku: "SKU-027", cat: "Necklaces", model: "Rolex Dog Tag", showInGrid: true, stock: 2, nameEn: "Rolex Dog Tag Necklace", nameKu: "ڕستکا ڕۆلێکس دۆگ تاگ", nameAr: "قلادة رولكس دوج تاغ", price: 6500, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/IEDY7699.JPEG" },
       { id: 28, sku: "SKU-028", cat: "Necklaces", variant: "Crystal", model: "Rolex Two-Tone Dog Tag", showInGrid: true, stock: 1, nameEn: "Two-Tone Rolex Dog Tag Necklace", nameKu: "ڕستکا ڕۆلێکس دۆگ تاگ (دوو ڕەنگ)", nameAr: "قلادة رولكس دوج تاغ ثنائية اللون", price: 6500, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/DMWC9536.JPEG" },
-      { id: 29, sku: "SKU-029", cat: "Necklaces", variant: "Normal", model: "Black Spider Pendant", showInGrid: true, stock: 1, nameEn: "Black Spider Necklace", nameKu: "ڕستکا جاڵجاڵۆکا ڕەش", nameAr: "قلادة عنكبوت سوداء", price: 5000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/IWRY8326.JPEG" },
+      { id: 29, sku: "SKU-029", cat: "Necklaces", model: "Black Spider Pendant", showInGrid: true, stock: 1, nameEn: "Black Spider Necklace", nameKu: "ڕستکا جاڵجاڵۆکا ڕەش", nameAr: "قلادة عنكبوت سوداء", price: 5000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/IWRY8326.JPEG" },
       { id: 5, sku: "SKU-007", cat: "Cologne", model: "Eau de Parfum", stock: 99, nameEn: "Night Oud Cologne", nameKu: "عەترێ شەڤێ (عود)", nameAr: "عطر عود الليل", price: 28000, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=600&q=80" },
-      { id: 26, sku: "SKU-026", cat: "Necklaces", variant: "Normal", model: "Rolex Medallion", showInGrid: true, stock: 1, nameEn: "Rolex Medallion Necklace", nameKu: "ڕستکا ڕۆلێکس مێدالیا", nameAr: "قلادة رولكس ميدالية", price: 6500, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/GYWW0285.JPEG" },
+      { id: 26, sku: "SKU-026", cat: "Necklaces", model: "Rolex Medallion", showInGrid: true, stock: 1, nameEn: "Rolex Medallion Necklace", nameKu: "ڕستکا ڕۆلێکس مێدالیا", nameAr: "قلادة رولكس ميدالية", price: 6500, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/GYWW0285.JPEG" },
       { id: 8, sku: "SKU-008", cat: "Watches", model: "GMT-Master Pepsi", showInGrid: false, stock: 2, nameEn: "Pepsi Bezel GMT Watch", nameKu: "دەمژمێرا پێپسی (شین و سوور)", nameAr: "ساعة بيبسي GMT", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144125.png" },
       { id: 9, sku: "SKU-009", cat: "Watches", model: "GMT-Master Pepsi White", showInGrid: false, stock: 2, nameEn: "Pepsi White Dial GMT Watch", nameKu: "دەمژمێرا پێپسی (مینا سپی)", nameAr: "ساعة بيبسي بميناء أبيض", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144157.png" },
       { id: 10, sku: "SKU-010", cat: "Watches", model: "Submariner Blue", showInGrid: false, stock: 1, nameEn: "Blue Bezel Diver Watch", nameKu: "دەمژمێرا شین", nameAr: "ساعة غطاس زرقاء", price: 9000, img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20144233.png" },
@@ -734,34 +681,7 @@
     function t(key) { return i18n[lang][key]; }
     function pName(p) { return lang === "en" ? p.nameEn : (lang === "ku" ? p.nameKu : p.nameAr); }
     function cName(c) { return lang === "en" ? c.en : (lang === "ku" ? c.ku : c.ar); }
-    function vName(v) {
-      const item = variantLabels[v] || variantLabels.Normal;
-      return item[lang] || item.en;
-    }
     function formatIQD(num) { return Number(num || 0).toLocaleString("en-US") + " IQD"; }
-
-    function renderRstkSidebar() {
-      const layout = document.getElementById("catalogLayout");
-      const sidebar = document.getElementById("rstkSidebar");
-      const isRstk = currentCat === "Necklaces";
-      if (layout) layout.classList.toggle("has-sidebar", isRstk);
-      if (!sidebar) return;
-      sidebar.classList.toggle("open", isRstk);
-      if (!isRstk) {
-        sidebar.innerHTML = "";
-        return;
-      }
-      sidebar.innerHTML = ["All", "Normal", "Crystal"].map(key => {
-        const label = vName(key);
-        return `<button type="button" class="rstk-side-btn ${currentVariant === key ? "active" : ""}" onclick="setVariant('${key}')">${label}</button>`;
-      }).join("");
-    }
-
-    function setVariant(v) {
-      currentVariant = v;
-      renderRstkSidebar();
-      renderProducts();
-    }
 
     function flyToCart(sourceEl, imgSrc) {
       const cartBtn = document.getElementById("cartBtn");
@@ -945,9 +865,7 @@
       window.currentLang = lang;
       closeLangModal();
       if (typeof applyLang === "function") applyLang();
-      renderFilters(); renderRstkSidebar(); renderProducts(); syncPendingOrders();
-      const showWatchBanners = currentCat === "All" || currentCat === "Watches";
-      ["banner1", "banner2", "banner3"].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = showWatchBanners ? "" : "none"; });
+      renderFilters(); renderProducts(); syncPendingOrders(); const showWatchBanners = currentCat === "All" || currentCat === "Watches"; ["banner1", "banner2", "banner3"].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = showWatchBanners ? "" : "none"; });
       document.getElementById("heroSub").textContent = t("heroSub");
       document.getElementById("codBadge").textContent = t("codBadge");
       document.getElementById("cartLabel").textContent = t("cart");
@@ -981,18 +899,35 @@
       if (!el) return;
       el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
+    function renderRstkSide() {
+      const wrap = document.getElementById("rstkWrap");
+      const side = document.getElementById("rstkSide");
+      const isRstk = currentCat === "Necklaces";
+      if (wrap) wrap.classList.toggle("is-rstk", isRstk);
+      if (!side) return;
+      if (!isRstk) { side.innerHTML = ""; return; }
+      const keys = ["All", "Normal", "Crystal"];
+      side.innerHTML = keys.map(k => {
+        const lbl = variantLabels[k][lang] || variantLabels[k].en;
+        return `<button type="button" class="rstk-side-btn ${currentVariant === k ? "active" : ""}" onclick="setVariant('${k}')">${lbl}</button>`;
+      }).join("");
+    }
+    function setVariant(v) {
+      currentVariant = v;
+      renderRstkSide();
+      renderProducts();
+    }
     function setCat(cat) {
       currentCat = cat;
       if (cat !== "Necklaces") currentVariant = "All";
       const show = cat === "All" || cat === "Watches";
       ["banner1", "banner2", "banner3"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = show ? "" : "none"; });
       renderFilters();
-      renderRstkSidebar();
       renderProducts();
     }
 
     function renderProducts() {
-      renderRstkSidebar();
+      renderRstkSide();
       const grid = document.getElementById("productGrid");
       if (!grid) return;
       const list = products.filter(p => {
@@ -1007,14 +942,12 @@
       grid.innerHTML = list.map(p => {
         const left = getEffectiveStock(p);
         const soldOut = left <= 0;
-        const variantBadge = p.cat === "Necklaces" ? `<span class="variant-pill">${vName(p.variant || "Normal")}</span>` : "";
         return `
           <div class="card" onclick="openProduct(${p.id}, { resetStack: true })">
             <img src="${p.img}" alt="${p.nameEn}" />
             <div class="card-body">
               <div class="card-title">${pName(p)}</div>
               <div class="card-model">${p.model || ""}</div>
-              ${variantBadge}
               <div class="stock-tag ${soldOut ? "sold-out" : ""}" data-id="${p.id}" onclick="event.stopPropagation(); this.classList.add('clicked');">${stockLabel(p)}</div>
               <button class="btn-add" id="add-${p.id}" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart(${p.id}, this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
             </div>
@@ -1195,7 +1128,6 @@
       const others = products.filter(x => x.id !== id);
       const left = getEffectiveStock(p);
       const soldOut = left <= 0;
-      const variantBadge = p.cat === "Necklaces" ? `<div class="variant-pill" style="margin-bottom:6px;">${vName(p.variant || "Normal")}</div>` : "";
       content.innerHTML = `
         <div class="pd-top">
           <div class="pd-img-wrap" id="pdImgWrap" onclick="toggleProductZoom(event)">
@@ -1205,7 +1137,6 @@
           <div>
             <div class="pd-title">${pName(p)}</div>
             <div class="card-model" style="margin:4px 0;">${p.model || ""}</div>
-            ${variantBadge}
             <div class="pd-price">${formatIQD(p.price)}</div>
             <div class="stock-tag ${soldOut ? "sold-out" : "clicked"}">${stockLabel(p)}</div>
             <button class="btn-add" style="margin-top:8px;padding:12px;" id="pd-add-${p.id}" ${soldOut ? "disabled" : ""} onclick="addToCart(${p.id}, this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
@@ -1459,7 +1390,6 @@
       setTimeout(() => {
         if (splash) splash.style.display = "none";
         renderFilters();
-        renderRstkSidebar();
         renderProducts();
         renderCollectionBannerText();
         document.getElementById("heroSub").textContent = t("heroSub");
