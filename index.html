@@ -861,7 +861,7 @@
       if (!el) return;
       el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
-    function setCat(cat) {   currentCat = cat;   const banner1 = document.getElementById("banner1");   if (banner1) {     banner1.style.display = (cat === "All" || cat === "Watches") ? "" : "none";   }   renderFilters();   renderProducts(); }
+    function setCat (cat ) {currentCat = cat ; const show = cat === "All" || cat === "Watches" ; ["banner1" , "banner2" , "banner3" ] . forEach (id => {const el = document . getElementById (id ) ; if (el ) el . style . display = show ? "" : "none" ; } ) ; renderFilters () ; renderProducts () ; }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
