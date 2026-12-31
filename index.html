@@ -827,7 +827,7 @@
       window.currentLang = lang;
       closeLangModal();
       if (typeof applyLang === "function") applyLang();
-      renderFilters(); renderProducts(); syncPendingOrders();
+      renderFilters(); renderProducts(); syncPendingOrders(); const showWatchBanners = currentCat === "All" || currentCat === "Watches"; ["banner1", "banner2", "banner3"].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = showWatchBanners ? "" : "none"; });
       document.getElementById("heroSub").textContent = t("heroSub");
       document.getElementById("codBadge").textContent = t("codBadge");
       document.getElementById("cartLabel").textContent = t("cart");
