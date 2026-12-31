@@ -370,7 +370,7 @@
     </div>
   </section>
   <div class="filters" id="filters"></div>
-  <section class="collection-banner" onclick="openCollectionModal()">
+  <section class="collection-banner" id="banner1" onclick="openCollectionModal()">
     <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" />
     <div class="collection-banner-bar">
       <div>
@@ -861,7 +861,7 @@
       if (!el) return;
       el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
-    function setCat(cat) { currentCat = cat; renderFilters(); renderProducts(); }
+    function setCat(cat) {   currentCat = cat;   const banner1 = document.getElementById("banner1");   if (banner1) {     banner1.style.display = (cat === "All" || cat === "Watches") ? "" : "none";   }   renderFilters();   renderProducts(); }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
