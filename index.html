@@ -337,10 +337,10 @@
     <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" />
     <div class="collection-banner-bar">
       <div>
-        <div style="font-weight:800;font-size:1rem;">Rolex Collection — Watches &amp; Boxes</div>
-        <div style="color:var(--muted);font-size:0.85rem;">Tap to view all watch models &amp; add to cart</div>
+        <div id="collectionTitle" style="font-weight:800;font-size:1rem;">Rolex Collection — Watches &amp; Boxes</div>
+        <div id="collectionSub" style="color:var(--muted);font-size:0.85rem;">Tap to view all watch models &amp; add to cart</div>
       </div>
-      <span class="btn-cart" style="padding:8px 14px;border-radius:10px;white-space:nowrap;">View Items</span>
+      <span id="collectionBtnText" class="btn-cart" style="padding:8px 14px;border-radius:10px;white-space:nowrap;">View Items</span>
     </div>
   </section>
   <div class="grid" id="productGrid"></div>
@@ -434,9 +434,69 @@
     let currentProductView = null;
 
     const i18n = {
-      en: { nextLabel: "بادینی", heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.", codBadge: "Cash on Delivery Available", cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History", name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)", addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.", sending: "Sending...", pendingMsg: "Thanks for trusting! Waiting for your order to be approved.", orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order", cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel", alreadyApproved: "This order was already approved and cannot be cancelled!", fillDetails: "Please fill in your details.", footerCredit: "Made by urvan", cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.", customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel", soldOut: "Sold out", backNav: "Back" },
-      ku: { nextLabel: "بادینی", heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.", codBadge: "پارەدان ل دەمێ وەرگرتنێ", cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان", name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە", addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.", sending: "دهێتە هنارتن...", pendingMsg: "سوپاس بۆ باوەڕییا تە! ل هیڤییا پەسەندکرنا داخوازێ نە.", orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ", cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن", alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!", fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan", cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.", customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە", soldOut: "خلاس بوو", backNav: "زڤڕین" },
-      ar: { nextLabel: "بادینی", heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.", codBadge: "الدفع عند الاستلام متوفر", cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات", name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)", addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.", sending: "جاري الإرسال...", pendingMsg: "شكراً لثقتك! بانتظار الموافقة على طلبك.", orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب", cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء", alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!", fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan", cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.", customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء", soldOut: "نفد المخزون", backNav: "رجوع" }
+      en: {
+        nextLabel: "بادینی",
+        heroSub: "Premium watches, bracelets, necklaces & colognes delivered across Kurdistan.",
+        codBadge: "Cash on Delivery Available",
+        collectionTitle: "Rolex Collection — Watches & Boxes",
+        collectionSub: "Tap to view all watch models & add to cart",
+        viewItems: "View Items",
+        collectionModalTitle: "Rolex Collection",
+        collectionModalSub: "Select any watch below to add it directly to your cart.",
+        cart: "Cart", orders: "Orders", yourCart: "Your Cart", orderHistory: "Order History",
+        name: "Full Name", phone: "Phone Number", placeOrder: "Place Order (Cash on Delivery)",
+        addToCart: "Add to Cart", added: "Added! ✓", emptyCart: "Your cart is empty.",
+        sending: "Sending...", pendingMsg: "Thanks for trusting! Waiting for your order to be approved.",
+        orderIdLabel: "Order ID:", noOrders: "No orders yet.", cancelOrder: "Cancel Order",
+        cancelling: "Cancelling...", approvedLock: "Approved — Cannot cancel",
+        alreadyApproved: "This order was already approved and cannot be cancelled!",
+        fillDetails: "Please fill in your details.", footerCredit: "Made by urvan",
+        cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.",
+        customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel",
+        soldOut: "Sold out", backNav: "Back"
+      },
+      ku: {
+        nextLabel: "بادینی",
+        heroSub: "دەمژمێر، بازنگ، گەردەنی و عەترێن باشترین ب گەهاندنا سەرانسەری کوردستانێ.",
+        codBadge: "پارەدان ل دەمێ وەرگرتنێ",
+        collectionTitle: "کۆلێکسیۆنا ڕۆلێکس — دەمژمێر و قووتی",
+        collectionSub: "پەنجەیێ بدە بۆ دیتنا هەمی مۆدێلان و زێدەکرنێ",
+        viewItems: "دیتنا بەرهەمان",
+        collectionModalTitle: "کۆلێکسیۆنا ڕۆلێکس",
+        collectionModalSub: "هەر دەمژمێرەکێ ل خوارێ هەلبژێرە بۆ زێدەکرنا ڕاستەوخۆ.",
+        cart: "سەلکە", orders: "داخواز", yourCart: "سەلکا تە", orderHistory: "مێژووا داخوازان",
+        name: "ناڤێ تەمام", phone: "ژمارا مۆبایلێ", placeOrder: "داخوازێ بکە",
+        addToCart: "زێدە بکە د سەلکێ دا", added: "هاتە زێدەکرن! ✓", emptyCart: "سەلکا تە یا ڤالایە.",
+        sending: "دهێتە هنارتن...", pendingMsg: "سوپاس بۆ باوەڕییا تە! ل هیڤییا پەسەندکرنا داخوازێ نە.",
+        orderIdLabel: "ژمارا داخوازێ:", noOrders: "چ داخواز نینن.", cancelOrder: "هەلوەشاندنا داخوازێ",
+        cancelling: "دهێتە هەلوەشاندن...", approvedLock: "هاتە پەسەندکرن — ناهێتە هەلوەشاندن",
+        alreadyApproved: "ئەڤ داخوازا هاتییە پەسەندکرن و ناهێتە هەلوەشاندن!",
+        fillDetails: "هیڤییە زانیارییێن خۆ تژی بکە.", footerCredit: "دروستکری ژلایێ urvan",
+        cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.",
+        customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە",
+        soldOut: "خلاس بوو", backNav: "زڤڕین"
+      },
+      ar: {
+        nextLabel: "بادینی",
+        heroSub: "ساعات، أساور، قلادات وعطور فاخرة مع التوصيل لجميع أنحاء كوردستان.",
+        codBadge: "الدفع عند الاستلام متوفر",
+        collectionTitle: "مجموعة رولكس — ساعات وعلب",
+        collectionSub: "اضغط لعرض جميع الموديلات والإضافة إلى السلة",
+        viewItems: "عرض المنتجات",
+        collectionModalTitle: "مجموعة رولكس",
+        collectionModalSub: "اختر أي ساعة أدناه لإضافتها مباشرة إلى السلة.",
+        cart: "السلة", orders: "الطلبات", yourCart: "سلتك", orderHistory: "سجل الطلبات",
+        name: "الاسم الكامل", phone: "رقم الهاتف", placeOrder: "تأكيد الطلب (الدفع عند الاستلام)",
+        addToCart: "أضف إلى السلة", added: "تمت الإضافة! ✓", emptyCart: "سلتك فارغة.",
+        sending: "جاري الإرسال...", pendingMsg: "شكراً لثقتك! بانتظار الموافقة على طلبك.",
+        orderIdLabel: "رقم الطلب:", noOrders: "لا توجد طلبات بعد.", cancelOrder: "إلغاء الطلب",
+        cancelling: "جاري الإلغاء...", approvedLock: "تمت الموافقة — لا يمكن الإلغاء",
+        alreadyApproved: "تمت الموافقة على هذا الطلب بالفعل ولا يمكن إلغاؤه!",
+        fillDetails: "يرجى ملء جميع بياناتك.", footerCredit: "صُنع بواسطة urvan",
+        cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.",
+        customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء",
+        soldOut: "نفد المخزون", backNav: "رجوع"
+      }
     };
 
     const cancelReasons = {
@@ -623,10 +683,20 @@
       if (document.getElementById("historyModal")?.classList.contains("open")) renderHistory();
     }
 
+    function renderCollectionBannerText() {
+      const titleEl = document.getElementById("collectionTitle");
+      const subEl = document.getElementById("collectionSub");
+      const btnEl = document.getElementById("collectionBtnText");
+      if (titleEl) titleEl.textContent = t("collectionTitle");
+      if (subEl) subEl.textContent = t("collectionSub");
+      if (btnEl) btnEl.textContent = t("viewItems");
+    }
+
     function pickLang(selected) {
       lang = selected;
       localStorage.setItem("urvan_lang", lang);
       localStorage.setItem("lang", lang);
+      localStorage.setItem("urvan_lang_picked", "1");
       window.currentLang = lang;
       closeLangModal();
       if (typeof applyLang === "function") applyLang();
@@ -642,6 +712,11 @@
       document.getElementById("orderBtn").textContent = t("placeOrder");
       document.getElementById("footerCredit").textContent = t("footerCredit");
       updateBackButtonLabel();
+      renderCollectionBannerText();
+      if (document.getElementById("productModal")?.classList.contains("open") && currentProductView) {
+        if (currentProductView.type === "collection") renderCollectionView();
+        else if (currentProductView.type === "product") renderProductDetailView(currentProductView.id);
+      }
     }
 
     function updateBackButtonLabel() {
@@ -686,8 +761,8 @@
       content.innerHTML = `
         <div style="margin-bottom:14px;">
           <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" style="width:100%;height:210px;object-fit:cover;border-radius:14px;" />
-          <div class="pd-title" style="margin-top:10px;">Rolex Collection</div>
-          <div class="pd-desc">Select any watch below to add it directly to your cart.</div>
+          <div class="pd-title" style="margin-top:10px;">${t("collectionModalTitle")}</div>
+          <div class="pd-desc">${t("collectionModalSub")}</div>
         </div>
         <div class="pd-more-grid">
           ${watchItems.map(p => {
@@ -957,7 +1032,23 @@
       if (splash) splash.classList.add("wave-out");
       setTimeout(() => {
         if (splash) splash.style.display = "none";
-        openLangModal();
+        renderFilters();
+        renderProducts();
+        renderCollectionBannerText();
+        document.getElementById("heroSub").textContent = t("heroSub");
+        document.getElementById("codBadge").textContent = t("codBadge");
+        document.getElementById("cartLabel").textContent = t("cart");
+        document.getElementById("historyBtn").textContent = t("orders");
+        document.getElementById("cartModalTitle").textContent = t("yourCart");
+        const hTitle = document.getElementById("historyTitle"); if (hTitle) hTitle.textContent = t("orderHistory");
+        document.getElementById("custName").placeholder = t("name");
+        document.getElementById("custPhone").placeholder = t("phone");
+        document.getElementById("orderBtn").textContent = t("placeOrder");
+        document.getElementById("footerCredit").textContent = t("footerCredit");
+        updateBackButtonLabel();
+        if (!localStorage.getItem("urvan_lang_picked")) {
+          openLangModal();
+        }
         syncPendingOrders();
       }, 550);
     }
