@@ -501,7 +501,12 @@
     let pdZoomScale = 1;
     let pdPinchStartDist = 0;
     let pdPinchStartScale = 1;
-
+let currentVariant = "All";
+const variantLabels = {
+  All:     { en: "All",     ku: "هەمی",    ar: "الكل" },
+  Crystal: { en: "Crystal", ku: "کریستاڵ", ar: "كريستال" },
+  Normal:  { en: "Normal",  ku: "ئاسایی",  ar: "عادي" }
+};
     const i18n = {
       en: {
         nextLabel: "بادینی",
