@@ -1016,7 +1016,23 @@
 
     let currentCat = "All";
     let currentVariant = "All";
-    let cart = [];
+    function loadCart() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("urvan_cart") || "[]");
+        if (!Array.isArray(raw)) return [];
+        return raw
+          .filter(x => x && typeof x.sku === "string" && Number(x.qty) > 0)
+          .map(x => ({ sku: x.sku, qty: Math.floor(Number(x.qty)) }));
+      } catch {
+        return [];
+      }
+    }
+    function saveCart() {
+      try {
+        localStorage.setItem("urvan_cart", JSON.stringify(cart));
+      } catch {}
+    }
+    let cart = loadCart();
     let products = [];
     let deliveryCities = [
       { city: "Duhok", fee: 3000, label_en: "Duhok — 3,000 IQD", label_ku: "دهۆک — 3,000 د.ع", label_ar: "دهوك — 3,000 د.ع" },
@@ -1235,11 +1251,28 @@
         sb.from("products").select("*").order("sort_order", { ascending: true }).order("sku", { ascending: true })
       ]);
       if (!cityRes.error && Array.isArray(cityRes.data) && cityRes.data.length) deliveryCities = cityRes.data;
-      if (!prodRes.error && Array.isArray(prodRes.data)) products = prodRes.data;
+      if (!prodRes.error && Array.isArray(prodRes.data)) {
+        products = prodRes.data;
+        // Keep saved cart synced with live database products & stock
+        const cleaned = [];
+        cart.forEach(item => {
+          const p = products.find(x => x.sku === item.sku);
+          if (!p) return;
+          const maxStock = Math.max(0, Number(p.stock || 0));
+          if (maxStock <= 0) return;
+          cleaned.push({ sku: p.sku, qty: Math.min(Number(item.qty || 1), maxStock) });
+        });
+        if (JSON.stringify(cleaned) !== JSON.stringify(cart)) {
+          cart = cleaned;
+          saveCart();
+        }
+      }
       updateCollectionCounts();
       renderCityOptions();
       renderFilters();
       renderProducts();
+      updateCartBadge();
+      renderCart();
     }
 
     function updateCollectionCounts() {
@@ -1700,6 +1733,7 @@
       }
       if (existing) existing.qty += 1;
       else cart.push({ sku: p.sku, qty: 1 });
+      saveCart();
       updateCartBadge();
       flyToCart(sourceEl, p.img_url);
       if (sourceEl && (sourceEl.classList.contains("btn-add") || sourceEl.classList.contains("urvan-submit"))) {
@@ -1720,6 +1754,7 @@
       if (next <= 0) cart.splice(idx, 1);
       else if (next <= maxStock) cart[idx].qty = next;
       else alert(lang === "en" ? `Only ${maxStock} left` : `${maxStock} دانە ماینە`);
+      saveCart();
       updateCartBadge();
       renderCart();
     }
@@ -1825,6 +1860,7 @@
         saveOrderRefs(refs.slice(0, 30));
 
         cart = [];
+        saveCart();
         updateCartBadge();
         document.getElementById("custAddress").value = "";
         document.getElementById("custNote").value = "";
