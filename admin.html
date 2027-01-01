@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="urvan Admin" />
+  <meta name="theme-color" content="#050b18" />
+  <title>urvan.show — Admin Panel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <style>
+    :root {
+      --bg: #050b18;
+      --bg-soft: #091326;
+      --card: #0c1730;
+      --card-2: #102042;
+      --text: #f0f6ff;
+      --muted: #8fa6c9;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --border: #1e325c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; background: radial-gradient(circle at top, #0f244d 0%, var(--bg) 52%); color: var(--text); min-height: 100vh; }
+    body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; border-radius: 12px; font-weight: 700; transition: transform 0.12s, opacity 0.15s, background 0.18s; }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .hidden { display: none !important; }
+
+    /* Login screen */
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(165deg, #0c1f42 0%, #071226 100%);
+      border: 1px solid #25467a;
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .auth-logo {
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 0.05em;
+      background: linear-gradient(90deg, #93c5fd, #38bdf8, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .auth-sub { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 22px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13px; font-weight: 700; color: #cbd5e1; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #071022;
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .btn-secondary {
+      background: rgba(59, 130, 246, 0.12);
+      color: #bfdbfe;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .btn-success { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.45); padding: 10px 12px; font-size: 13px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); padding: 10px 12px; font-size: 13px; }
+    .btn-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); padding: 10px 12px; font-size: 13px; }
+
+    .alert {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+      word-break: break-word;
+    }
+    .alert.error { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .alert.success { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .alert.info { background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.45); color: #bfdbfe; }
+    .sql-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #040914;
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #93c5fd;
+      overflow-x: auto;
+      user-select: all;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 11, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; }
+    .brand { font-size: 18px; font-weight: 900; color: #60a5fa; }
+    .brand-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* Main container */
+    main { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+    /* Desktop top tabs */
+    .desktop-tabs { display: none; gap: 8px; margin-bottom: 16px; }
+    .tab-chip {
+      padding: 10px 18px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .tab-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px var(--accent-glow); }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      background: rgba(6, 14, 31, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      gap: 6px;
+    }
+    .bnav-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bnav-btn .ico { font-size: 19px; line-height: 1; }
+    .bnav-btn.active { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+
+    @media (min-width: 760px) {
+      .desktop-tabs { display: flex; }
+      .bottom-nav { display: none; }
+      body { padding-bottom: 36px; }
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 20px; font-weight: 900; margin-top: 4px; }
+    .stat-val.blue { color: #60a5fa; }
+    .stat-val.green { color: #4ade80; }
+    .stat-val.red { color: #f87171; }
+
+    /* Filters / search */
+    .toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Orders list */
+    .orders-list { display: flex; flex-direction: column; gap: 12px; }
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .order-id {
+      font-size: 16px;
+      font-weight: 900;
+      color: #93c5fd;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+    .status-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .status-pill.Pending { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .status-pill.Approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.45); }
+    .status-pill.Cancelled { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.45); }
+    .order-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .cust-box {
+      background: #071022;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .cust-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .link-pill.call { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.4); }
+    .link-pill.wa { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+
+    .items-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(16, 32, 66, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .item-row img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; background: #040914; flex: 0 0 auto; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sku { font-size: 11px; color: var(--muted); }
+    .item-price { font-size: 13px; font-weight: 800; color: #93c5fd; white-space: nowrap; }
+
+    .order-totals {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .order-totals strong { font-size: 17px; color: #4ade80; }
+    .order-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Products grid */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 11px;
+    }
+    @media (min-width: 640px) { .prod-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; } }
+    .prod-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-card img { width: 100%; height: 150px; object-fit: cover; background: #071022; display: block; }
+    .prod-body { padding: 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .prod-sku { font-size: 11px; font-weight: 800; color: #60a5fa; }
+    .prod-name { font-size: 14px; font-weight: 800; line-height: 1.3; }
+    .prod-cat { font-size: 11px; color: var(--muted); }
+    .prod-price { font-size: 15px; font-weight: 900; color: #4ade80; }
+    .stock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #071022;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin-top: 2px;
+    }
+    .stock-bar button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #14264a;
+      color: #fff;
+      font-size: 16px;
+    }
+    .stock-val { font-size: 12px; font-weight: 800; }
+    .stock-val.zero { color: #f87171; }
+    .stock-val.low { color: #fbbf24; }
+    .prod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; padding-top: 6px; }
+
+    /* Form card */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .form-title { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+    .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .photo-box {
+      border: 2px dashed #2d4c85;
+      border-radius: 16px;
+      background: #071022;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .photo-preview {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: block;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #071022;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .toggle-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
+
+    /* Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 17, 0.8);
+      backdrop-filter: blur(6px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-bg.open { display: flex; }
+    @media (min-width: 640px) { .modal-bg { align-items: center; padding: 18px; } }
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) { .modal { border-radius: 22px; padding: 20px; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { background: transparent; color: var(--muted); font-size: 26px; padding: 0 6px; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(70px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #0f291e;
+      border: 1px solid #22c55e;
+      color: #bbf7d0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .toast.err { background: #2c1014; border-color: #ef4444; color: #fecaca; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- Auth View -->
+  <section id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">urvan.show</div>
+      <div class="auth-sub">Admin Dashboard — Private Login</div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <button id="loginBtn" type="submit" class="btn-primary">Sign In</button>
+      </form>
+      <div id="authMsg"></div>
+      <div id="notAdminBox" class="hidden">
+        <div class="alert info">
+          Your account is signed in, but not yet listed as an admin in <code>public.admin_users</code>.
+          Run this once in Supabase SQL Editor:
+          <div id="adminSqlSnippet" class="sql-box"></div>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%;margin-top:10px;" onclick="signOut()">Sign Out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- App View -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="brand-wrap">
+        <span class="brand">urvan.show</span>
+        <span class="brand-pill">Admin</span>
+      </div>
+      <div class="hdr-actions">
+        <button class="btn-secondary" onclick="refreshAll()" id="refreshBtn">↻</button>
+        <button class="btn-secondary" onclick="signOut()">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="desktop-tabs">
+        <button class="tab-chip active" data-tab="orders" onclick="switchTab('orders')">📦 Orders</button>
+        <button class="tab-chip" data-tab="products" onclick="switchTab('products')">⌚ Products</button>
+        <button class="tab-chip" data-tab="add" onclick="switchTab('add')">＋ Add Item</button>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <section id="tab-orders">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-val blue" id="statPending">0</div></div>
+          <div class="stat-card"><div class="stat-label">Approved</div><div class="stat-val green" id="statApproved">0</div></div>
+          <div class="stat-card"><div class="stat-label">Cancelled</div><div class="stat-val red" id="statCancelled">0</div></div>
+          <div class="stat-card"><div class="stat-label">Approved Sales</div><div class="stat-val green" id="statRevenue">0</div></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="orderSearch" class="search-input" type="search" placeholder="Search order ID (URV-...), name, or phone..." oninput="renderOrders()" />
+          <div class="chips" id="orderStatusChips">
+            <button class="chip active" data-st="All" onclick="setOrderFilter('All')">All</button>
+            <button class="chip" data-st="Pending" onclick="setOrderFilter('Pending')">Pending</button>
+            <button class="chip" data-st="Approved" onclick="setOrderFilter('Approved')">Approved</button>
+            <button class="chip" data-st="Cancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
+          </div>
+        </div>
+
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+      <!-- PRODUCTS TAB -->
+      <section id="tab-products" class="hidden">
+        <div class="toolbar">
+          <input id="productSearch" class="search-input" type="search" placeholder="Search SKU, name, or model..." oninput="renderProducts()" />
+          <div class="chips" id="prodCatChips">
+            <button class="chip active" data-cat="All" onclick="setProdCat('All')">All</button>
+            <button class="chip" data-cat="Watches" onclick="setProdCat('Watches')">Watches</button>
+            <button class="chip" data-cat="RubberWatches" onclick="setProdCat('RubberWatches')">Rubber Watches</button>
+            <button class="chip" data-cat="TwoToneWatches" onclick="setProdCat('TwoToneWatches')">Two-Tone</button>
+            <button class="chip" data-cat="Bracelets" onclick="setProdCat('Bracelets')">Bracelets</button>
+            <button class="chip" data-cat="Necklaces" onclick="setProdCat('Necklaces')">Necklaces</button>
+            <button class="chip" data-cat="Colognes" onclick="setProdCat('Colognes')">Colognes</button>
+          </div>
+        </div>
+        <div id="prodGrid" class="prod-grid"></div>
+      </section>
+
+      <!-- ADD ITEM TAB -->
+      <section id="tab-add" class="hidden">
+        <div class="form-card">
+          <h2 class="form-title">Upload New Item</h2>
+          <p class="form-sub">Take a photo from your phone or choose from gallery. It goes straight into Supabase and shows on urvan.show.</p>
+          <form id="addProductForm">
+            <label class="photo-box" for="addPhotoFile" style="display:block;">
+              <div style="font-size:26px;margin-bottom:4px;">📷</div>
+              <div style="font-weight:800;font-size:14px;">Tap to take photo or choose image</div>
+              <div style="color:var(--muted);font-size:12px;margin-top:2px;">Compressed automatically for fast mobile upload</div>
+              <img id="addPhotoPreview" class="photo-preview hidden" alt="Preview" />
+            </label>
+            <input id="addPhotoFile" type="file" accept="image/*" class="hidden" onchange="previewImage(this, 'addPhotoPreview')" />
+
+            <div class="field">
+              <label for="addImgUrl">Or paste image URL (optional)</label>
+              <input id="addImgUrl" type="url" placeholder="https://..." />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="addSku">SKU (PK) *</label>
+                <input id="addSku" type="text" required placeholder="SKU-043" />
+              </div>
+              <div class="field">
+                <label for="addCat">Category *</label>
+                <select id="addCat" required>
+                  <option value="Watches">Watches (Banner 1)</option>
+                  <option value="RubberWatches">Rubber Watches (Banner 2)</option>
+                  <option value="TwoToneWatches">Two-Tone Watches (Banner 3)</option>
+                  <option value="Bracelets" selected>Bracelets</option>
+                  <option value="Necklaces">Necklaces</option>
+                  <option value="Colognes">Colognes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="addPrice">Price (IQD) *</label>
+                <input id="addPrice" type="number" min="0" step="250" required placeholder="5000" />
+              </div>
+              <div class="field">
+                <label for="addStock">Stock Qty *</label>
+                <input id="addStock" type="number" min="0" step="1" required value="1" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="addNameKu">Name — Kurdish (بادینی) *</label>
+              <input id="addNameKu" type="text" dir="rtl" required placeholder="بۆ نموونە: بازنگا زێڕی" />
+            </div>
+            <div class="field">
+              <label for="addNameEn">Name — English (optional, copies Kurdish if empty)</label>
+              <input id="addNameEn" type="text" placeholder="e.g. Gold Bracelet" />
+            </div>
+            <div class="field">
+              <label for="addNameAr">Name — Arabic (optional, copies Kurdish if empty)</label>
+              <input id="addNameAr" type="text" dir="rtl" placeholder="مثال: سوار ذهبي" />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="addModel">Model (optional)</label>
+                <input id="addModel" type="text" placeholder="e.g. Cuban Link" />
+              </div>
+              <div class="field">
+                <label for="addVariant">Variant (Necklaces)</label>
+                <select id="addVariant">
+                  <option value="">None</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Crystal">Crystal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:14px;font-weight:700;">Show in main store grid</div>
+                <div style="font-size:12px;color:var(--muted);">Turn off for banner-only Rolex watches</div>
+              </div>
+              <input id="addShowInGrid" type="checkbox" checked />
+            </div>
+
+            <button id="addSubmitBtn" type="submit" class="btn-primary">Upload &amp; Save Item</button>
+            <div id="addMsg"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="bnav-btn active" data-tab="orders" onclick="switchTab('orders')"><span class="ico">📦</span>Orders</button>
+      <button class="bnav-btn" data-tab="products" onclick="switchTab('products')"><span class="ico">⌚</span>Products</button>
+      <button class="bnav-btn" data-tab="add" onclick="switchTab('add')"><span class="ico">＋</span>Add Item</button>
+    </nav>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div id="editModal" class="modal-bg" onclick="if(event.target===this)closeEditModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="editModalTitle">Edit Product</h3>
+        <button class="close-btn" onclick="closeEditModal()">&times;</button>
+      </div>
+      <form id="editProductForm">
+        <input id="editSku" type="hidden" />
+        <label class="photo-box" for="editPhotoFile" style="display:block;padding:12px;">
+          <div style="font-weight:700;font-size:13px;">📷 Tap to replace photo</div>
+          <img id="editPhotoPreview" class="photo-preview hidden" alt="Preview" />
+        </label>
+        <input id="editPhotoFile" type="file" accept="image/*" class="hidden" onchange="previewImage(this, 'editPhotoPreview')" />
+
+        <div class="field">
+          <label for="editImgUrl">Image URL</label>
+          <input id="editImgUrl" type="url" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="editCat">Category</label>
+            <select id="editCat" required>
+              <option value="Watches">Watches</option>
+              <option value="RubberWatches">Rubber Watches</option>
+              <option value="TwoToneWatches">Two-Tone Watches</option>
+              <option value="Bracelets">Bracelets</option>
+              <option value="Necklaces">Necklaces</option>
+              <option value="Colognes">Colognes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editVariant">Variant</label>
+            <select id="editVariant">
+              <option value="">None</option>
+              <option value="Normal">Normal</option>
+              <option value="Crystal">Crystal</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="editPrice">Price (IQD)</label>
+            <input id="editPrice" type="number" min="0" required />
+          </div>
+          <div class="field">
+            <label for="editStock">Stock</label>
+            <input id="editStock" type="number" min="0" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="editNameKu">Name — Kurdish</label>
+          <input id="editNameKu" type="text" dir="rtl" required />
+        </div>
+        <div class="field">
+          <label for="editNameEn">Name — English</label>
+          <input id="editNameEn" type="text" required />
+        </div>
+        <div class="field">
+          <label for="editNameAr">Name — Arabic</label>
+          <input id="editNameAr" type="text" dir="rtl" required />
+        </div>
+        <div class="field">
+          <label for="editModel">Model</label>
+          <input id="editModel" type="text" />
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:14px;font-weight:700;">Show in main grid</span>
+          <input id="editShowInGrid" type="checkbox" />
+        </div>
+        <button id="editSaveBtn" type="submit" class="btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://yukajayrgorzgbydatfk.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HMFmGRHONjlzewDpUc4alA_-K1S8loJ";
+    const STORAGE_BUCKET = "product-images";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true }
+    });
+
+    let allProducts = [];
+    let allOrders = [];
+    let orderFilter = "All";
+    let prodCatFilter = "All";
+    let currentTab = "orders";
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[m]);
+    }
+    function fmtIQD(n) { return Number(n || 0).toLocaleString("en-US") + " IQD"; }
+    function toast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast show" + (isErr ? " err" : "");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function toWhatsAppPhone(phone) {
+      let digits = String(phone || "").replace(/\D/g, "");
+      if (digits.startsWith("0")) digits = "964" + digits.slice(1);
+      else if (digits.length === 10 && digits.startsWith("7")) digits = "964" + digits;
+      return digits;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["orders", "products", "add"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "add") suggestNextSku();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function suggestNextSku() {
+      const inp = document.getElementById("addSku");
+      if (inp.value.trim()) return;
+      let maxNum = 42;
+      allProducts.forEach(p => {
+        const m = String(p.sku || "").match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, Number(m[1]));
+      });
+      inp.value = `SKU-${String(maxNum + 1).padStart(3, "0")}`;
+    }
+
+    async function checkAdminAndBoot() {
+      const { data: { session } } = await sb.auth.getSession();
+      const authView = document.getElementById("authView");
+      const appView = document.getElementById("appView");
+      const notAdminBox = document.getElementById("notAdminBox");
+      notAdminBox.classList.add("hidden");
+
+      if (!session?.user) {
+        authView.classList.remove("hidden");
+        appView.classList.add("hidden");
+        return;
+      }
+
+      const { data: adminRow, error } = await sb
+        .from("admin_users")
+        .select("user_id")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+
+      if (error || !adminRow) {
+        authView.classList.remove("hidden");
+        appView.classList.add("hidden");
+        document.getElementById("adminSqlSnippet").textContent =
+          `INSERT INTO public.admin_users (user_id, note) VALUES ('${session.user.id}', '${session.user.email || "owner"}');`;
+        notAdminBox.classList.remove("hidden");
+        return;
+      }
+
+      authView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      await refreshAll();
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("loginBtn");
+      const msg = document.getElementById("authMsg");
+      msg.innerHTML = "";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await checkAdminAndBoot();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert error">${esc(err.message || "Sign in failed")}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+
+    async function signOut() {
+      await sb.auth.signOut();
+      allOrders = [];
+      allProducts = [];
+      document.getElementById("authMsg").innerHTML = "";
+      await checkAdminAndBoot();
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "...";
+      try {
+        const [prodRes, ordRes] = await Promise.all([
+          sb.from("products").select("*").order("sort_order", { ascending: true }).order("sku", { ascending: true }),
+          sb.from("orders").select("*, order_items(id, sku, qty, unit_price)").order("created_at", { ascending: false })
+        ]);
+        if (prodRes.error) throw prodRes.error;
+        if (ordRes.error) throw ordRes.error;
+        allProducts = prodRes.data || [];
+        allOrders = ordRes.data || [];
+        renderStats();
+        renderOrders();
+        renderProducts();
+        if (currentTab === "add") suggestNextSku();
+      } catch (err) {
+        toast(err.message || "Failed to load data", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "↻";
+      }
+    }
+
+    function renderStats() {
+      const pending = allOrders.filter(o => o.status === "Pending").length;
+      const approvedList = allOrders.filter(o => o.status === "Approved");
+      const cancelled = allOrders.filter(o => o.status === "Cancelled").length;
+      const revenue = approvedList.reduce((s, o) => s + Number(o.total || 0), 0);
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statApproved").textContent = approvedList.length;
+      document.getElementById("statCancelled").textContent = cancelled;
+      document.getElementById("statRevenue").textContent = revenue.toLocaleString("en-US");
+    }
+
+    function setOrderFilter(st) {
+      orderFilter = st;
+      document.querySelectorAll("#orderStatusChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.st === st);
+      });
+      renderOrders();
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).then(() => toast(`Copied ${txt}`)).catch(() => {});
+    }
+
+    function renderOrders() {
+      const box = document.getElementById("ordersList");
+      const q = document.getElementById("orderSearch").value.trim().toLowerCase();
+      const prodMap = Object.fromEntries(allProducts.map(p => [p.sku, p]));
+
+      const filtered = allOrders.filter(o => {
+        if (orderFilter !== "All" && o.status !== orderFilter) return false;
+        if (!q) return true;
+        return [o.order_id, o.customer_name, o.phone, o.city, o.address].some(v =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="empty-state">No orders found.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(o => {
+        const dt = new Date(o.created_at).toLocaleString("en-GB", {
+          day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+        });
+        const wa = toWhatsAppPhone(o.phone);
+        const itemsHtml = (o.order_items || []).map(it => {
+          const p = prodMap[it.sku];
+          const img = p?.img_url ? `<img src="${esc(p.img_url)}" alt="${esc(it.sku)}" />` : `<div style="width:44px;height:44px;border-radius:9px;background:#040914;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);">N/A</div>`;
+          return `
+            <div class="item-row">
+              ${img}
+              <div class="item-info">
+                <div class="item-name">${esc(p ? p.name_en : it.sku)}</div>
+                <div class="item-sku">FK: ${esc(it.sku)} &bull; Qty: ${Number(it.qty)} &times; ${fmtIQD(it.unit_price)}</div>
+              </div>
+              <div class="item-price">${fmtIQD(Number(it.qty) * Number(it.unit_price))}</div>
+            </div>
+          `;
+        }).join("");
+
+        let actionsHtml = "";
+        if (o.status === "Pending") {
+          actionsHtml = `
+            <button class="btn-success" onclick="updateOrderStatus('${esc(o.order_id)}', 'Approved')">✓ Approve</button>
+            <button class="btn-danger" onclick="cancelOrderPrompt('${esc(o.order_id)}')">✕ Cancel</button>
+          `;
+        } else if (o.status === "Approved") {
+          actionsHtml = `
+            <button class="btn-amber" onclick="updateOrderStatus('${esc(o.order_id)}', 'Pending')">↺ Set Pending</button>
+            <button class="btn-danger" onclick="cancelOrderPrompt('${esc(o.order_id)}')">✕ Cancel</button>
+          `;
+        } else {
+          actionsHtml = `
+            <button class="btn-secondary" style="grid-column:1 / -1;" onclick="updateOrderStatus('${esc(o.order_id)}', 'Pending')">↺ Reopen Order (re-deducts stock)</button>
+          `;
+        }
+
+        return `
+          <div class="order-card">
+            <div class="order-head">
+              <div class="order-id" onclick="copyText('${esc(o.order_id)}')">${esc(o.order_id)}</div>
+              <span class="status-pill ${esc(o.status)}">${esc(o.status)}</span>
+            </div>
+            <div class="order-meta">${esc(dt)} &bull; ${esc(o.city)}</div>
+            <div class="cust-box">
+              <div><strong>${esc(o.customer_name)}</strong></div>
+              <div>Phone: <strong>${esc(o.phone)}</strong></div>
+              ${o.address ? `<div>Address: ${esc(o.address)}</div>` : ""}
+              ${o.note ? `<div style="color:#fcd34d;">Note: ${esc(o.note)}</div>` : ""}
+              ${o.promo_code ? `<div style="color:#86efac;">Promo: ${esc(o.promo_code)}</div>` : ""}
+              ${o.cancel_reason ? `<div style="color:#fca5a5;">Cancel reason: ${esc(o.cancel_reason)}</div>` : ""}
+              <div class="cust-links">
+                <a class="link-pill call" href="tel:${esc(o.phone)}">📞 Call</a>
+                <a class="link-pill wa" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent('Hi ' + o.customer_name + ', regarding your urvan.show order ' + o.order_id)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+              </div>
+            </div>
+            <div class="items-box">${itemsHtml}</div>
+            <div class="order-totals">
+              <span>Items: ${fmtIQD(o.subtotal)} + Ship: ${fmtIQD(o.delivery_fee)}${o.discount ? ` - Disc: ${fmtIQD(o.discount)}` : ""}</span>
+              <strong>${fmtIQD(o.total)}</strong>
+            </div>
+            <div class="order-actions">${actionsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrderStatus(orderId, newStatus, reason = null) {
+      try {
+        const { error } = await sb.rpc("admin_update_order_status", {
+          p_order_id: orderId,
+          p_new_status: newStatus,
+          p_reason: reason
+        });
+        if (error) throw error;
+        toast(`${orderId} → ${newStatus}`);
+        await refreshAll();
+      } catch (err) {
+        toast(err.message || "Update failed", true);
+      }
+    }
+
+    async function cancelOrderPrompt(orderId) {
+      const reason = prompt(`Cancel reason for ${orderId}? (optional)`);
+      if (reason === null) return;
+      await updateOrderStatus(orderId, "Cancelled", reason.trim() || "Cancelled by admin");
+    }
+
+    function setProdCat(cat) {
+      prodCatFilter = cat;
+      document.querySelectorAll("#prodCatChips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.cat === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("prodGrid");
+      const q = document.getElementById("productSearch").value.trim().toLowerCase();
+      const filtered = allProducts.filter(p => {
+        if (prodCatFilter !== "All" && p.cat !== prodCatFilter) return false;
+        if (!q) return true;
+        return [p.sku, p.name_en, p.name_ku, p.name_ar, p.model].some(v =>
+          String(v || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1 / -1;">No products found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const stCls = p.stock <= 0 ? "zero" : (p.stock <= 2 ? "low" : "");
+        return `
+          <div class="prod-card">
+            <img src="${esc(p.img_url || "")}" alt="${esc(p.name_en)}" loading="lazy" />
+            <div class="prod-body">
+              <div class="prod-sku">PK: ${esc(p.sku)}</div>
+              <div class="prod-name">${esc(p.name_ku)}</div>
+              <div class="prod-cat">${esc(p.cat)}${p.model ? " &bull; " + esc(p.model) : ""}</div>
+              <div class="prod-price">${fmtIQD(p.price)}</div>
+              <div class="stock-bar">
+                <button type="button" onclick="adjustStock('${esc(p.sku)}', -1)">−</button>
+                <span class="stock-val ${stCls}">${p.stock <= 0 ? "Sold out (0)" : `Stock: ${p.stock}`}</span>
+                <button type="button" onclick="adjustStock('${esc(p.sku)}', 1)">+</button>
+              </div>
+              <div class="prod-actions">
+                <button class="btn-secondary" onclick="openEditModal('${esc(p.sku)}')">Edit</button>
+                <button class="btn-danger" onclick="deleteProduct('${esc(p.sku)}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function adjustStock(sku, delta) {
+      const p = allProducts.find(x => x.sku === sku);
+      if (!p) return;
+      const next = Math.max(0, Number(p.stock || 0) + delta);
+      if (next === p.stock) return;
+      const { error } = await sb.from("products").update({ stock: next }).eq("sku", sku);
+      if (error) return toast(error.message, true);
+      p.stock = next;
+      renderProducts();
+      toast(`${sku} stock: ${next}`);
+    }
+
+    async function deleteProduct(sku) {
+      if (!confirm(`Delete ${sku}? Products already linked to orders cannot be deleted (set stock to 0 instead).`)) return;
+      const { error } = await sb.from("products").delete().eq("sku", sku);
+      if (error) {
+        if (error.code === "23503") {
+          return toast(`${sku} is linked to an existing order (FK protected). Set stock to 0 instead.`, true);
+        }
+        return toast(error.message, true);
+      }
+      toast(`Deleted ${sku}`);
+      await refreshAll();
+    }
+
+    // Image preview & compression
+    function previewImage(input, previewId) {
+      const img = document.getElementById(previewId);
+      const file = input.files?.[0];
+      if (!file) { img.classList.add("hidden"); return; }
+      const url = URL.createObjectURL(file);
+      img.src = url;
+      img.classList.remove("hidden");
+    }
+
+    function compressImage(file, maxSize = 1200, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              const ratio = Math.min(maxSize / width, maxSize / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            canvas.toBlob(blob => {
+              if (!blob) return reject(new Error("Image compression failed"));
+              resolve(blob);
+            }, "image/jpeg", quality);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadProductImage(file, sku) {
+      const blob = await compressImage(file);
+      const cleanSku = String(sku).replace(/[^A-Za-z0-9_-]/g, "_");
+      const path = `${cleanSku}-${Date.now()}.jpg`;
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, blob, {
+        contentType: "image/jpeg",
+        upsert: true
+      });
+      if (error) throw error;
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    // Add product form
+    document.getElementById("addProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("addSubmitBtn");
+      const msg = document.getElementById("addMsg");
+      msg.innerHTML = "";
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+      try {
+        const sku = document.getElementById("addSku").value.trim().toUpperCase();
+        const cat = document.getElementById("addCat").value;
+        const price = Number(document.getElementById("addPrice").value);
+        const stock = Number(document.getElementById("addStock").value);
+        const nameKu = document.getElementById("addNameKu").value.trim();
+        const nameEn = document.getElementById("addNameEn").value.trim() || nameKu;
+        const nameAr = document.getElementById("addNameAr").value.trim() || nameKu;
+        const model = document.getElementById("addModel").value.trim() || null;
+        const variant = document.getElementById("addVariant").value || null;
+        const showInGrid = document.getElementById("addShowInGrid").checked;
+        const file = document.getElementById("addPhotoFile").files?.[0];
+        let imgUrl = document.getElementById("addImgUrl").value.trim() || null;
+
+        if (file) imgUrl = await uploadProductImage(file, sku);
+
+        const { error } = await sb.from("products").insert({
+          sku, cat, variant, model,
+          name_en: nameEn, name_ku: nameKu, name_ar: nameAr,
+          price, stock, img_url: imgUrl, show_in_grid: showInGrid, sort_order: 200
+        });
+        if (error) {
+          if (error.code === "23505") throw new Error(`SKU ${sku} already exists (Primary Key)! Choose a different SKU.`);
+          throw error;
+        }
+
+        document.getElementById("addProductForm").reset();
+        document.getElementById("addPhotoPreview").classList.add("hidden");
+        document.getElementById("addShowInGrid").checked = true;
+        msg.innerHTML = `<div class="alert success">✓ Saved <strong>${esc(sku)}</strong>! It's now live on urvan.show.</div>`;
+        toast(`Added ${sku}!`);
+        await refreshAll();
+        suggestNextSku();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert error">${esc(err.message || "Failed to save item")}</div>`;
+        toast(err.message || "Upload failed", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload & Save Item";
+      }
+    });
+
+    // Edit modal
+    function openEditModal(sku) {
+      const p = allProducts.find(x => x.sku === sku);
+      if (!p) return;
+      document.getElementById("editModalTitle").textContent = `Edit ${p.sku}`;
+      document.getElementById("editSku").value = p.sku;
+      document.getElementById("editCat").value = p.cat;
+      document.getElementById("editVariant").value = p.variant || "";
+      document.getElementById("editPrice").value = p.price;
+      document.getElementById("editStock").value = p.stock;
+      document.getElementById("editNameKu").value = p.name_ku;
+      document.getElementById("editNameEn").value = p.name_en;
+      document.getElementById("editNameAr").value = p.name_ar;
+      document.getElementById("editModel").value = p.model || "";
+      document.getElementById("editImgUrl").value = p.img_url || "";
+      document.getElementById("editShowInGrid").checked = !!p.show_in_grid;
+      document.getElementById("editPhotoFile").value = "";
+      const prev = document.getElementById("editPhotoPreview");
+      if (p.img_url) { prev.src = p.img_url; prev.classList.remove("hidden"); }
+      else { prev.classList.add("hidden"); }
+      document.getElementById("editModal").classList.add("open");
+    }
+    function closeEditModal() { document.getElementById("editModal").classList.remove("open"); }
+
+    document.getElementById("editProductForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("editSaveBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const sku = document.getElementById("editSku").value;
+        const file = document.getElementById("editPhotoFile").files?.[0];
+        let imgUrl = document.getElementById("editImgUrl").value.trim() || null;
+        if (file) imgUrl = await uploadProductImage(file, sku);
+
+        const { error } = await sb.from("products").update({
+          cat: document.getElementById("editCat").value,
+          variant: document.getElementById("editVariant").value || null,
+          model: document.getElementById("editModel").value.trim() || null,
+          name_ku: document.getElementById("editNameKu").value.trim(),
+          name_en: document.getElementById("editNameEn").value.trim(),
+          name_ar: document.getElementById("editNameAr").value.trim(),
+          price: Number(document.getElementById("editPrice").value),
+          stock: Number(document.getElementById("editStock").value),
+          img_url: imgUrl,
+          show_in_grid: document.getElementById("editShowInGrid").checked
+        }).eq("sku", sku);
+
+        if (error) throw error;
+        closeEditModal();
+        toast(`Updated ${sku}`);
+        await refreshAll();
+      } catch (err) {
+        toast(err.message || "Update failed", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Changes";
+      }
+    });
+
+    sb.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+      }
+    });
+
+    checkAdminAndBoot();
+  </script>
+</body>
+</html>
