@@ -933,7 +933,7 @@
       if (!grid) return;
       const list = products.filter(p => {
         if (p.showInGrid === false) return false;
-        if (currentCat === "All") return p.cat !== "Necklaces" || p.sku === "SKU-030"; return p.cat !== "Necklaces";
+        if (currentCat === "All") return p.cat !== "Necklaces" || p.sku === "SKU-030";
         if (p.cat !== currentCat) return false;
         if (currentCat === "Necklaces" && currentVariant !== "All") {
           return (p.variant || "Normal") === currentVariant;
