@@ -200,7 +200,10 @@
     }
     .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 18px 16px 24px; }
     .filter-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 16px; font-size: 0.88rem; }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px var(--accent-glow); } .rstk-select-wrap { max-width: 1050px; width: calc(100% - 32px); margin: -10px auto 16px; display: flex; justify-content: center; } .rstk-select { width: 100%; max-width: 320px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 700; outline: none; } .rstk-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); } .rstk-select-wrap { max-width: 1050px; width: calc(100% - 32px); margin: -10px auto 16px; display: flex; justify-content: center; } .rstk-select { width: 100%; max-width: 320px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 700; outline: none; } .rstk-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px var(--accent-glow); }
+    .rstk-select-wrap { max-width: 1050px; width: calc(100% - 32px); margin: -10px auto 16px; display: flex; justify-content: center; }
+    .rstk-select { width: 100%; max-width: 320px; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 0.95rem; font-weight: 700; outline: none; }
+    .rstk-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
     .collection-banner {
       max-width: 1050px; width: calc(100% - 32px); margin: 0 auto 20px;
       cursor: pointer; border-radius: 18px; overflow: hidden;
@@ -218,28 +221,10 @@
       max-width: 1050px; width: 100%; margin: 0 auto 40px; padding: 0 16px;
     }
     .rstk-wrap.is-rstk {
-      display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 16px; align-items: start;
+      display: block;
     }
     .rstk-wrap .grid { max-width: none; width: 100%; margin: 0; padding: 0; }
-    .rstk-side {
-      display: none; flex-direction: column; gap: 10px;
-      background: #071226; border: 1px solid #172a4d; border-radius: 20px;
-      padding: 14px; position: sticky; top: 76px;
-    }
-    .rstk-wrap.is-rstk .rstk-side { display: flex; }
-    .rstk-side-btn {
-      width: 100%; text-align: right; padding: 14px 16px; border-radius: 14px;
-      background: #09162d; color: #cbd5e1; border: 1px solid #1b3159;
-      font-size: 1rem; font-weight: 700;
-    }
-    .rstk-side-btn.active {
-      background: #4f8ef7; color: #fff; border-color: #4f8ef7;
-    }
-    @media (max-width: 600px) {
-      .rstk-wrap.is-rstk { grid-template-columns: 124px minmax(0, 1fr); gap: 10px; }
-      .rstk-side { padding: 10px; border-radius: 16px; }
-      .rstk-side-btn { padding: 11px 12px; font-size: 0.9rem; border-radius: 12px; }
-    }
+    .rstk-side { display: none !important; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; display: flex; flex-direction: column;
@@ -395,7 +380,14 @@
       <span class="badge" id="codBadge">Cash on Delivery Available</span>
     </div>
   </section>
-  <div class="filters" id="filters"></div> <div id="rstkSelectWrap" class="rstk-select-wrap" style="display:none;">   <select id="rstkVariantSelect" class="rstk-select" aria-label="Rstk variant">     <option value="All">هەمی</option>     <option value="Normal">ئاسایی</option>     <option value="Crystal">کریستاڵ</option>   </select> </div>
+  <div class="filters" id="filters"></div>
+  <div id="rstkSelectWrap" class="rstk-select-wrap" style="display:none;">
+    <select id="rstkVariantSelect" class="rstk-select" aria-label="Rstk variant">
+      <option value="All">هەمی</option>
+      <option value="Normal">ئاسایی</option>
+      <option value="Crystal">کریستاڵ</option>
+    </select>
+  </div>
   <section class="collection-banner" id="banner1" onclick="openCollectionModal()">
     <img src="https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png" alt="Rolex Collection" />
     <div class="collection-banner-bar">
@@ -427,7 +419,6 @@
     </div>
   </section>
   <div class="rstk-wrap" id="rstkWrap">
-    <aside class="rstk-side" id="rstkSide"></aside>
     <div class="grid" id="productGrid"></div>
   </div>
   <footer>
@@ -859,6 +850,16 @@
       if (b3Btn) b3Btn.textContent = t("banner3Btn");
     }
 
+    function syncRstkSelectOptions() {
+      const sel = document.getElementById("rstkVariantSelect");
+      if (!sel) return;
+      const opts = sel.querySelectorAll("option");
+      opts.forEach(opt => {
+        const lbl = variantLabels[opt.value];
+        if (lbl) opt.textContent = lbl[lang] || lbl.en;
+      });
+    }
+
     function pickLang(selected) {
       lang = selected;
       localStorage.setItem("urvan_lang", lang);
@@ -867,6 +868,7 @@
       window.currentLang = lang;
       closeLangModal();
       if (typeof applyLang === "function") applyLang();
+      syncRstkSelectOptions();
       renderFilters(); renderProducts(); syncPendingOrders(); const showWatchBanners = currentCat === "All" || currentCat === "Watches"; ["banner1", "banner2", "banner3"].forEach((id) => { const el = document.getElementById(id); if (el) el.style.display = showWatchBanners ? "" : "none"; });
       document.getElementById("heroSub").textContent = t("heroSub");
       document.getElementById("codBadge").textContent = t("codBadge");
@@ -901,35 +903,42 @@
       if (!el) return;
       el.innerHTML = categories.map(c => `<button class="filter-btn ${currentCat === c.key ? 'active' : ''}" onclick="setCat('${c.key}')">${cName(c)}</button>`).join("");
     }
-    function renderRstkSide() {
-      const wrap = document.getElementById("rstkWrap");
-      const side = document.getElementById("rstkSide");
-      const isRstk = currentCat === "Necklaces";
-      if (wrap) wrap.classList.toggle("is-rstk", isRstk);
-      if (!side) return;
-      if (!isRstk) { side.innerHTML = ""; return; }
-      const keys = ["All", "Normal", "Crystal"];
-      side.innerHTML = keys.map(k => {
-        const lbl = variantLabels[k][lang] || variantLabels[k].en;
-        return `<button type="button" class="rstk-side-btn ${currentVariant === k ? "active" : ""}" onclick="setVariant('${k}')">${lbl}</button>`;
-      }).join("");
+
+    function syncRstkSelect(cat, variant = "All") {
+      const wrap = document.getElementById("rstkSelectWrap");
+      const sel = document.getElementById("rstkVariantSelect");
+      const show = cat === "Necklaces";
+      if (wrap) wrap.style.display = show ? "flex" : "none";
+      if (show && sel) sel.value = variant;
     }
-    function syncRstkSelect(cat, variant = "All") { const wrap = document.getElementById("rstkSelectWrap"); const sel = document.getElementById("rstkVariantSelect"); const show = cat === "Necklaces"; if (wrap) wrap.style.display = show ? "flex" : "none"; if (show && sel) sel.value = variant; } document.addEventListener("DOMContentLoaded", () => { const sel = document.getElementById("rstkVariantSelect"); sel?.addEventListener("change", (e) => { setVariant(e.target.value); }); }); function setVariant(v) { currentVariant = v; syncRstkSelect(currentCat, currentVariant);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const sel = document.getElementById("rstkVariantSelect");
+      sel?.addEventListener("change", (e) => {
+        setVariant(e.target.value);
+      });
+    });
+
+    function setVariant(v) {
       currentVariant = v;
-      renderRstkSide();
+      syncRstkSelect(currentCat, currentVariant);
       renderProducts();
     }
-    const rstkSelectWrap = document.getElementById("rstkSelectWrap"); const rstkVariantSelect = document.getElementById("rstkVariantSelect"); function syncRstkSelect(cat, variant = "All") {   const show = cat === "Necklaces";   if (rstkSelectWrap) rstkSelectWrap.style.display = show ? "flex" : "none";   if (show && rstkVariantSelect) rstkVariantSelect.value = variant; } rstkVariantSelect?.addEventListener("change", (e) => {   if (typeof setRstkVariant === "function") setRstkVariant(e.target.value); }); function setCat(cat) {
+
+    function setCat(cat) {
       currentCat = cat;
       if (cat !== "Necklaces") currentVariant = "All";
       const show = cat === "All" || cat === "Watches";
       ["banner1", "banner2", "banner3"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = show ? "" : "none"; });
+      syncRstkSelect(currentCat, currentVariant);
       renderFilters();
       renderProducts();
     }
 
     function renderProducts() {
-      renderRstkSide();
+      const wrap = document.getElementById("rstkWrap");
+      if (wrap) wrap.classList.toggle("is-rstk", currentCat === "Necklaces");
+      syncRstkSelect(currentCat, currentVariant);
       const grid = document.getElementById("productGrid");
       if (!grid) return;
       const list = products.filter(p => {
@@ -1391,6 +1400,7 @@
       if (splash) splash.classList.add("wave-out");
       setTimeout(() => {
         if (splash) splash.style.display = "none";
+        syncRstkSelectOptions();
         renderFilters();
         renderProducts();
         renderCollectionBannerText();
