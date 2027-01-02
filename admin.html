@@ -504,6 +504,14 @@
               <input id="addShowInGrid" type="checkbox" checked />
             </div>
 
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:14px;font-weight:700;">Include in Set Offer (8k / 12k / 15k)</div>
+                <div style="font-size:12px;color:var(--muted);">Turn off if this item is excluded from bundle discounts</div>
+              </div>
+              <input id="addInSetOffer" type="checkbox" checked />
+            </div>
+
             <button id="addSubmitBtn" type="submit" class="btn-primary">Upload &amp; Save Item</button>
             <div id="addMsg"></div>
           </form>
@@ -606,6 +614,10 @@
         <div class="toggle-row">
           <span style="font-size:14px;font-weight:700;">Show in main grid</span>
           <input id="editShowInGrid" type="checkbox" />
+        </div>
+        <div class="toggle-row">
+          <span style="font-size:14px;font-weight:700;">Include in Set Offer (8k / 12k / 15k)</span>
+          <input id="editInSetOffer" type="checkbox" />
         </div>
         <button id="editSaveBtn" type="submit" class="btn-primary">Save Changes</button>
       </form>
@@ -1302,6 +1314,7 @@
         const model = document.getElementById("addModel").value.trim() || null;
         const variant = document.getElementById("addVariant").value || null;
         const showInGrid = document.getElementById("addShowInGrid").checked;
+        const inSetOffer = document.getElementById("addInSetOffer").checked;
         const file = document.getElementById("addPhotoFile").files?.[0];
         let imgUrl = document.getElementById("addImgUrl").value.trim() || null;
 
@@ -1311,7 +1324,7 @@
           sku, cat, variant, model,
           name_en: nameEn, name_ku: nameKu, name_ar: nameAr,
           price, compare_price: comparePrice, cost_price: costPrice, stock, reorder_level: reorderLevel,
-          img_url: imgUrl, show_in_grid: showInGrid, sort_order: 200
+          img_url: imgUrl, show_in_grid: showInGrid, in_set_offer: inSetOffer, sort_order: 200
         });
         if (error) {
           if (error.code === "23505") throw new Error(`SKU ${sku} already exists (Primary Key)! Choose a different SKU.`);
@@ -1324,6 +1337,7 @@
         document.getElementById("addCost").value = "0";
         document.getElementById("addReorder").value = "2";
         document.getElementById("addShowInGrid").checked = true;
+        document.getElementById("addInSetOffer").checked = true;
         msg.innerHTML = `<div class="alert success">✓ Saved <strong>${esc(sku)}</strong>! It's now live on urvan.show.</div>`;
         toast(`Added ${sku}!`);
         await refreshAll();
@@ -1355,6 +1369,7 @@
       document.getElementById("editModel").value = p.model || "";
       document.getElementById("editImgUrl").value = p.img_url || "";
       document.getElementById("editShowInGrid").checked = !!p.show_in_grid;
+      document.getElementById("editInSetOffer").checked = p.in_set_offer !== false;
       document.getElementById("editPhotoFile").value = "";
       updateProfitPreview("edit");
       const prev = document.getElementById("editPhotoPreview");
@@ -1392,7 +1407,8 @@
           stock: Number(document.getElementById("editStock").value),
           reorder_level: Number(document.getElementById("editReorder").value ?? 2),
           img_url: imgUrl,
-          show_in_grid: document.getElementById("editShowInGrid").checked
+          show_in_grid: document.getElementById("editShowInGrid").checked,
+          in_set_offer: document.getElementById("editInSetOffer").checked
         }).eq("sku", sku);
 
         if (error) throw error;

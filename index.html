@@ -2030,6 +2030,7 @@
         const price = Number(p.price || 0);
         const qty = Math.max(0, Math.floor(Number(item.qty || 1)));
         subtotal += price * qty;
+        if (p.in_set_offer === false) return;
         for (let i = 0; i < qty; i++) {
           if (isWatchCat(p.cat)) watches.push(price);
           else if (p.cat === "Bracelets") bracelets.push(price);
@@ -2077,9 +2078,9 @@
       box.classList.toggle("open", show);
       if (!show || !products.length) return;
 
-      const watchList = products.filter(p => isWatchCat(p.cat) && Number(p.stock || 0) > 0);
-      const braceletList = products.filter(p => p.cat === "Bracelets" && Number(p.stock || 0) > 0);
-      const necklaceList = products.filter(p => p.cat === "Necklaces" && Number(p.stock || 0) > 0);
+      const watchList = products.filter(p => isWatchCat(p.cat) && Number(p.stock || 0) > 0 && p.in_set_offer !== false);
+      const braceletList = products.filter(p => p.cat === "Bracelets" && Number(p.stock || 0) > 0 && p.in_set_offer !== false);
+      const necklaceList = products.filter(p => p.cat === "Necklaces" && Number(p.stock || 0) > 0 && p.in_set_offer !== false);
 
       if (setSelWatch && !watchList.some(p => p.sku === setSelWatch)) setSelWatch = watchList[0]?.sku || null;
       if (setSelWatch === undefined) setSelWatch = watchList[0]?.sku || null;
