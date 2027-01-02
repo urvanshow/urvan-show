@@ -517,7 +517,20 @@
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .card-model { font-size: 0.69rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .card-title { font-weight: 700; font-size: 0.88rem; line-height: 1.32; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .card-price { font-size: 0.98rem; font-weight: 800; color: var(--gold); margin: 3px 0 8px; }
+    .card-price { font-size: 0.98rem; font-weight: 800; color: var(--gold); margin: 3px 0 8px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+    .price-old { font-size: 0.76rem; font-weight: 600; color: var(--muted); text-decoration: line-through; }
+    .sale-badge {
+      position: absolute; bottom: 9px; inset-inline-start: 9px; z-index: 2;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.66rem; font-weight: 900;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: #fff; letter-spacing: 0.02em;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.45);
+    }
+    .pd-save-pill {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; margin-inline-start: 6px;
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45);
+    }
 
     .btn-add {
       margin-top: auto; width: 100%; padding: 9px 10px; border-radius: 999px;
@@ -2226,17 +2239,24 @@
         const soldOut = stock <= 0;
         const low = !soldOut && stock <= 2;
         const isFav = favs.has(p.sku);
+        const oldP = Number(p.compare_price || 0);
+        const onSale = oldP > Number(p.price || 0);
+        const salePct = onSale ? Math.round(((oldP - Number(p.price)) / oldP) * 100) : 0;
         return `
           <div class="card reveal" onclick="openProduct('${esc(p.sku)}', { resetStack: true })">
             <div class="card-img-wrap">
               <img src="${esc(p.img_url || "")}" alt="${esc(p.name_en)}" loading="lazy" />
               <span class="stock-pill ${soldOut ? "sold-out" : (low ? "low" : "")}">${esc(stockLabel(p))}</span>
+              ${onSale ? `<span class="sale-badge">−${salePct}%</span>` : ""}
               <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFav('${esc(p.sku)}', event)" aria-label="Save">${isFav ? "♥" : "♡"}</button>
             </div>
             <div class="card-body">
               <div class="card-model">${esc(p.model || p.sku)}</div>
               <div class="card-title">${esc(pName(p))}</div>
-              <div class="card-price">${fmtPrice(p.price)}</div>
+              <div class="card-price">
+                <span>${fmtPrice(p.price)}</span>
+                ${onSale ? `<span class="price-old">${fmtPrice(oldP)}</span>` : ""}
+              </div>
               <button class="btn-add" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart('${esc(p.sku)}', this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
             </div>
           </div>
@@ -2263,7 +2283,10 @@
                 <img src="${esc(p.img_url || "")}" alt="${esc(p.name_en)}" onclick="openProduct('${esc(p.sku)}')" />
                 <div class="pd-mini-body" style="flex:1;">
                   <div class="pd-mini-name">${esc(pName(p))}</div>
-                  <div class="pd-mini-price">${fmtPrice(p.price)}</div>
+                  <div class="pd-mini-price">
+                    ${fmtPrice(p.price)}
+                    ${Number(p.compare_price || 0) > Number(p.price || 0) ? `<span class="price-old" style="margin-inline-start:4px;">${Number(p.compare_price).toLocaleString("en-US")}</span>` : ""}
+                  </div>
                   <button class="btn-add" style="padding:7px;font-size:0.74rem;margin-top:auto;" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation(); addToCart('${esc(p.sku)}', this)">
                     ${soldOut ? t("soldOut") : t("addToCart")}
                   </button>
@@ -2344,7 +2367,10 @@
           <div>
             <div class="card-model" style="margin-bottom:4px;">${esc(p.model || p.sku)} &bull; ${esc(p.sku)}</div>
             <div class="pd-title">${esc(pName(p))}</div>
-            <div class="pd-price">${fmtPrice(p.price)}</div>
+            <div class="pd-price">
+              ${fmtPrice(p.price)}
+              ${Number(p.compare_price || 0) > Number(p.price || 0) ? `<span class="price-old" style="font-size:0.95rem;margin-inline-start:6px;">${fmtPrice(p.compare_price)}</span><span class="pd-save-pill">−${Math.round(((Number(p.compare_price) - Number(p.price)) / Number(p.compare_price)) * 100)}%</span>` : ""}
+            </div>
             <div class="pd-stock-inline ${soldOut ? "sold-out" : ""}">${esc(stockLabel(p))}</div>
             <button class="urvan-submit" style="margin-top:4px;" ${soldOut ? "disabled" : ""} onclick="addToCart('${esc(p.sku)}', this)">${soldOut ? t("soldOut") : t("addToCart")}</button>
             <div class="pd-actions-row">
