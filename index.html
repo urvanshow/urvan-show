@@ -653,6 +653,12 @@
     #cartModal .urvan-fields input:focus, #cartModal .urvan-fields select:focus, #cartModal .urvan-fields textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
     #cartModal .modal-head select { width: auto; padding: 6px 10px; font-size: 0.76rem; border-radius: 999px; }
     #cartModal .urvan-fields textarea { min-height: 70px; resize: vertical; }
+    .urvan-promo { display: flex; gap: 8px; align-items: stretch; margin-top: 10px; }
+    .urvan-promo input { flex: 1; min-width: 0; text-transform: uppercase; }
+    .urvan-promo button { flex: 0 0 auto; padding: 0 18px; border-radius: 14px; background: rgba(230, 194, 108, 0.16); color: var(--gold); border: 1px solid var(--border-gold); font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+    .promo-status { font-size: 0.76rem; font-weight: 700; margin-top: 4px; }
+    .promo-status.ok { color: var(--green); }
+    .promo-status.err { color: var(--red); }
     #cartModal .urvan-summary {
       margin-top: 16px; padding: 14px; border-radius: 16px;
       background: var(--input-bg); border: 1px solid var(--border);
@@ -951,10 +957,16 @@
         <select id="custCity" onchange="renderCart()"></select>
         <label for="custAddress" id="lblAddress">ناڤ و نیشان</label><input id="custAddress" type="text" placeholder="گەڕەک، کۆلان، نیشانەک">
         <label for="custNote" id="lblNote">تێبینی (نە پێدڤییە)</label><textarea id="custNote" rows="2" placeholder="تێبینی..."></textarea>
+        <div class="urvan-promo">
+          <input id="promoCodeInput" type="text" placeholder="کۆدی داشکاندنێ" />
+          <button type="button" id="applyPromoBtn" onclick="applyPromoCode()">بکاربینە</button>
+        </div>
+        <div id="promoStatus" class="promo-status"></div>
       </div>
       <div class="urvan-summary">
         <div class="row"><span id="lblSubtotal">کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
         <div class="row"><span id="lblDelivery">گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
+        <div class="row" id="discountRow" style="display:none;color:var(--green);font-weight:700;"><span id="lblDiscount">داشکاندن</span><span id="discountVal">0 د.ع</span></div>
         <div class="row total"><span id="lblTotal">سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
         <div class="cod-note" id="lblCodNote">پارەدان دەمی وەرگرتنێ (COD)</div>
       </div>
@@ -1054,6 +1066,7 @@
 
     let currentCat = "All";
     let currentVariant = "All";
+    let appliedPromo = null;
     let cart = loadCart();
     let favs = loadFavs();
     let products = [];
@@ -1144,7 +1157,9 @@
         cancelTitle: "Why are you cancelling?", cancelSub: "Select a reason before cancelling this pending order.",
         customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel",
         soldOut: "Sold out", backNav: "Back",
-        stAll: "All", stRolex: "Rolex", stSport: "Sport", stTwoTone: "Two-Tone", stBracelets: "Bracelets", stNecklaces: "Necklaces", stSaved: "Saved"
+        promoPh: "Promo code (optional)", promoApply: "Apply", discount: "Discount",
+        promoRemoved: "Promo code removed",
+        stAll: "All", stRolex: "Rolex", stSport: "Sport", stTwoTone: "Two-Tone", stBracelets: "Bracelets", stNecklaces: "Necklaces", stSets: "Sets", stSaved: "Saved"
       },
       ku: {
         langLabel: "بادینی",
@@ -1197,7 +1212,9 @@
         cancelTitle: "بۆچی داخوازێ هەلوەدشینی؟", cancelSub: "ئەگەرەکێ هەلبژێرە بەری هەلوەشاندنا ئەڤێ داخوازێ.",
         customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە",
         soldOut: "خلاس بوو", backNav: "زڤڕین",
-        stAll: "هەمی", stRolex: "ڕۆلێکس", stSport: "سپۆرت", stTwoTone: "دوو ڕەنگ", stBracelets: "بازنگ", stNecklaces: "ڕستک", stSaved: "دڵخواز"
+        promoPh: "کۆدی داشکاندنێ (ئەگەر هەبیت)", promoApply: "بکاربینە", discount: "داشکاندن",
+        promoRemoved: "کۆدی داشکاندنێ هاتە راکرن",
+        stAll: "هەمی", stRolex: "ڕۆلێکس", stSport: "سپۆرت", stTwoTone: "دوو ڕەنگ", stBracelets: "بازنگ", stNecklaces: "ڕستک", stSets: "سێت", stSaved: "دڵخواز"
       },
       ar: {
         langLabel: "عربي",
@@ -1250,7 +1267,9 @@
         cancelTitle: "لماذا تريد إلغاء الطلب؟", cancelSub: "اختر سبباً قبل إلغاء هذا الطلب المعلق.",
         customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء",
         soldOut: "نفد المخزون", backNav: "رجوع",
-        stAll: "الكل", stRolex: "رولكس", stSport: "سبورت", stTwoTone: "ثنائي اللون", stBracelets: "أساور", stNecklaces: "قلائد", stSaved: "المفضلة"
+        promoPh: "كود الخصم (اختياري)", promoApply: "تطبيق", discount: "الخصم",
+        promoRemoved: "تمت إزالة كود الخصم",
+        stAll: "الكل", stRolex: "رولكس", stSport: "سبورت", stTwoTone: "ثنائي اللون", stBracelets: "أساور", stNecklaces: "قلائد", stSets: "أطقم", stSaved: "المفضلة"
       }
     };
 
@@ -1265,6 +1284,7 @@
       { key: "Watches", en: "Watches", ku: "دەمژمێر", ar: "ساعات" },
       { key: "Bracelets", en: "Bracelets", ku: "بازنگ", ar: "أساور" },
       { key: "Necklaces", en: "Necklaces", ku: "ڕستک", ar: "قلائد" },
+      { key: "Sets", en: "Sets", ku: "سێت", ar: "أطقم" },
       { key: "Colognes", en: "Colognes", ku: "عەتر", ar: "عطور" },
       { key: "Saved", en: "Saved ♥", ku: "دڵخواز ♥", ar: "المفضلة ♥" }
     ];
@@ -1341,6 +1361,7 @@
         { id: "TwoTone", label: t("stTwoTone"), img: "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-31%20055401.png", action: openThirdBannerModal },
         { id: "Bracelets", label: t("stBracelets"), img: (products.find(p => p.cat === "Bracelets") || {}).img_url, action: () => { setCat("Bracelets"); scrollToCatalog(); } },
         { id: "Necklaces", label: t("stNecklaces"), img: (products.find(p => p.cat === "Necklaces") || {}).img_url, action: () => { setCat("Necklaces"); scrollToCatalog(); } },
+        { id: "Sets", label: t("stSets"), icon: "🎁", img: (products.find(p => p.cat === "Sets") || {}).img_url, action: () => { setCat("Sets"); scrollToCatalog(); } },
         { id: "Saved", label: t("stSaved"), icon: "♥", img: null, action: openFavView }
       ];
       row.innerHTML = items.map((s, idx) => `
@@ -1528,6 +1549,9 @@
       document.getElementById("custAddress").placeholder = t("addressPh");
       document.getElementById("lblNote").textContent = t("note");
       document.getElementById("custNote").placeholder = t("notePh");
+      document.getElementById("promoCodeInput").placeholder = t("promoPh");
+      document.getElementById("applyPromoBtn").textContent = t("promoApply");
+      document.getElementById("lblDiscount").textContent = t("discount");
       document.getElementById("lblSubtotal").textContent = t("subtotal");
       document.getElementById("lblDelivery").textContent = t("delivery");
       document.getElementById("lblTotal").textContent = t("total");
@@ -1939,9 +1963,70 @@
         `;
       }).join("");
       const delivery = getDeliveryFee();
+      let discount = 0;
+      const discRow = document.getElementById("discountRow");
+      const discVal = document.getElementById("discountVal");
+      if (appliedPromo && appliedPromo.valid) {
+        if (subtotal < Number(appliedPromo.min_order || 0)) {
+          appliedPromo = null;
+          document.getElementById("promoStatus").textContent = "";
+        } else {
+          discount = appliedPromo.discount_type === "percent"
+            ? Math.floor((subtotal * Math.min(Number(appliedPromo.discount_value || 0), 100)) / 100)
+            : Math.min(Number(appliedPromo.discount_value || 0), subtotal);
+        }
+      }
+      if (discRow && discVal) {
+        discRow.style.display = discount > 0 ? "flex" : "none";
+        discVal.textContent = `−${fmtPrice(discount)}`;
+      }
       document.getElementById("subtotalVal").textContent = fmtPrice(subtotal);
       document.getElementById("deliveryVal").textContent = fmtPrice(delivery);
-      if (totalEl) totalEl.textContent = fmtPrice(subtotal + delivery);
+      if (totalEl) totalEl.textContent = fmtPrice(Math.max(0, subtotal + delivery - discount));
+    }
+
+    async function applyPromoCode() {
+      const inp = document.getElementById("promoCodeInput");
+      const statusEl = document.getElementById("promoStatus");
+      const btn = document.getElementById("applyPromoBtn");
+      const code = (inp?.value || "").trim().toUpperCase();
+      if (!code) {
+        appliedPromo = null;
+        statusEl.textContent = "";
+        renderCart();
+        return;
+      }
+      const subtotal = cart.reduce((s, item) => {
+        const p = products.find(x => x.sku === item.sku);
+        return s + (p ? Number(p.price || 0) * Number(item.qty || 1) : 0);
+      }, 0);
+      btn.disabled = true;
+      try {
+        const { data, error } = await sb.rpc("check_promo_code", {
+          p_code: code,
+          p_subtotal: subtotal
+        });
+        if (error) throw error;
+        if (data && data.valid) {
+          appliedPromo = data;
+          const desc = data.discount_type === "percent"
+            ? `${data.discount_value}%`
+            : fmtPrice(data.discount_value);
+          statusEl.className = "promo-status ok";
+          statusEl.textContent = `✓ ${data.code} (−${desc})`;
+        } else {
+          appliedPromo = null;
+          statusEl.className = "promo-status err";
+          statusEl.textContent = (data && data.message) || "Invalid promo code";
+        }
+      } catch (err) {
+        appliedPromo = null;
+        statusEl.className = "promo-status err";
+        statusEl.textContent = err.message || "Promo check failed";
+      } finally {
+        btn.disabled = false;
+        renderCart();
+      }
     }
 
     function openCart() { document.getElementById("orderMessage").innerHTML = ""; renderCart(); document.getElementById("cartModal").classList.add("open"); }
@@ -1983,7 +2068,8 @@
       try {
         const { data, error } = await sb.rpc("place_order", {
           p_name: name, p_phone: phone, p_city: city,
-          p_address: address || null, p_note: note || null, p_promo_code: null,
+          p_address: address || null, p_note: note || null,
+          p_promo_code: appliedPromo?.code || null,
           p_items: cart.map(x => ({ sku: x.sku, qty: x.qty }))
         });
         if (error) throw error;
@@ -1991,6 +2077,9 @@
         refs.unshift({ order_id: data.order_id, cancel_token: data.cancel_token });
         saveOrderRefs(refs.slice(0, 30));
         cart = []; saveCart(); updateCartBadge();
+        appliedPromo = null;
+        document.getElementById("promoCodeInput").value = "";
+        document.getElementById("promoStatus").textContent = "";
         document.getElementById("custAddress").value = "";
         document.getElementById("custNote").value = "";
         renderCart();

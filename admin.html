@@ -70,11 +70,16 @@
     .tab-chip { padding: 10px 18px; background: var(--card); color: var(--muted); border: 1px solid var(--border); font-size: 14px; position: relative; }
     .tab-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px var(--accent-glow); }
 
-    /* Mobile bottom nav (4 tabs) */
-    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(6, 14, 31, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px calc(10px + env(safe-area-inset-bottom)); gap: 4px; }
-    .bnav-btn { position: relative; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; }
-    .bnav-btn .ico { font-size: 19px; line-height: 1; }
+    /* Mobile bottom nav (5 tabs) */
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(6, 14, 31, 0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(10px + env(safe-area-inset-bottom)); gap: 2px; }
+    .bnav-btn { position: relative; background: transparent; color: var(--muted); padding: 7px 2px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10px; font-weight: 700; }
+    .bnav-btn .ico { font-size: 18px; line-height: 1; }
     .bnav-btn.active { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .promo-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 14px; background: #071022; border: 1px solid var(--border); margin-bottom: 9px; flex-wrap: wrap; }
+    .promo-code-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; font-weight: 900; color: #93c5fd; letter-spacing: 0.05em; }
+    .promo-off { font-size: 12px; font-weight: 800; color: #4ade80; margin-left: 6px; }
+    .promo-off.off { color: #f87171; }
+    .promo-actions { display: flex; gap: 6px; align-items: center; }
     .nav-dot { position: absolute; top: 4px; right: 14px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
     .tab-chip .nav-dot { top: -6px; right: -6px; }
 
@@ -248,6 +253,7 @@
       <div class="desktop-tabs">
         <button class="tab-chip active" data-tab="orders" onclick="switchTab('orders')">📦 Orders</button>
         <button class="tab-chip" data-tab="stats" onclick="switchTab('stats')">📊 Sales &amp; Profit <span id="deskReorderDot" class="nav-dot hidden">0</span></button>
+        <button class="tab-chip" data-tab="promos" onclick="switchTab('promos')">🎟 Promos</button>
         <button class="tab-chip" data-tab="products" onclick="switchTab('products')">⌚ Products</button>
         <button class="tab-chip" data-tab="add" onclick="switchTab('add')">＋ Add Item</button>
       </div>
@@ -324,6 +330,58 @@
         </div>
       </section>
 
+      <!-- PROMO CODES TAB -->
+      <section id="tab-promos" class="hidden">
+        <div class="form-card" style="margin-bottom:14px;">
+          <h2 class="form-title">Create Promo Code</h2>
+          <p class="form-sub">Customers enter this code in the Cart. Discounts are verified safely by Supabase.</p>
+          <form id="addPromoForm">
+            <div class="row-2">
+              <div class="field">
+                <label for="promoCodeInput">Code *</label>
+                <input id="promoCodeInput" type="text" required placeholder="URVAN10" style="text-transform:uppercase;" />
+              </div>
+              <div class="field">
+                <label for="promoType">Discount Type *</label>
+                <select id="promoType">
+                  <option value="percent">Percent (%)</option>
+                  <option value="fixed">Fixed Amount (IQD)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="promoValue">Value (e.g. 10 or 2000) *</label>
+                <input id="promoValue" type="number" min="1" required placeholder="10" />
+              </div>
+              <div class="field">
+                <label for="promoMinOrder">Min Order (IQD)</label>
+                <input id="promoMinOrder" type="number" min="0" value="0" placeholder="0" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="promoMaxUses">Max Uses (optional)</label>
+                <input id="promoMaxUses" type="number" min="1" placeholder="Unlimited" />
+              </div>
+              <div class="field">
+                <label for="promoExpires">Expires On (optional)</label>
+                <input id="promoExpires" type="date" />
+              </div>
+            </div>
+            <button id="promoSaveBtn" type="submit" class="btn-primary">Create Promo Code</button>
+            <div id="promoMsg"></div>
+          </form>
+        </div>
+
+        <div class="section-card">
+          <div class="sec-head">
+            <div class="sec-title">🎟 Active &amp; Past Promo Codes</div>
+          </div>
+          <div id="promosList"></div>
+        </div>
+      </section>
+
       <!-- PRODUCTS TAB -->
       <section id="tab-products" class="hidden">
         <div class="toolbar">
@@ -335,6 +393,7 @@
             <button class="chip" data-cat="TwoToneWatches" onclick="setProdCat('TwoToneWatches')">Two-Tone</button>
             <button class="chip" data-cat="Bracelets" onclick="setProdCat('Bracelets')">Bracelets</button>
             <button class="chip" data-cat="Necklaces" onclick="setProdCat('Necklaces')">Necklaces</button>
+            <button class="chip" data-cat="Sets" onclick="setProdCat('Sets')">Sets</button>
             <button class="chip" data-cat="Colognes" onclick="setProdCat('Colognes')">Colognes</button>
           </div>
         </div>
@@ -373,6 +432,7 @@
                   <option value="TwoToneWatches">Two-Tone Watches (Banner 3)</option>
                   <option value="Bracelets" selected>Bracelets</option>
                   <option value="Necklaces">Necklaces</option>
+                  <option value="Sets">Sets</option>
                   <option value="Colognes">Colognes</option>
                 </select>
               </div>
@@ -447,7 +507,8 @@
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-tab="orders" onclick="switchTab('orders')"><span class="ico">📦</span>Orders</button>
       <button class="bnav-btn" data-tab="stats" onclick="switchTab('stats')"><span class="ico">📊</span>Stats<span id="mobReorderDot" class="nav-dot hidden">0</span></button>
-      <button class="bnav-btn" data-tab="products" onclick="switchTab('products')"><span class="ico">⌚</span>Products</button>
+      <button class="bnav-btn" data-tab="promos" onclick="switchTab('promos')"><span class="ico">🎟</span>Promos</button>
+      <button class="bnav-btn" data-tab="products" onclick="switchTab('products')"><span class="ico">⌚</span>Items</button>
       <button class="bnav-btn" data-tab="add" onclick="switchTab('add')"><span class="ico">＋</span>Add</button>
     </nav>
   </div>
@@ -480,6 +541,7 @@
               <option value="TwoToneWatches">Two-Tone Watches</option>
               <option value="Bracelets">Bracelets</option>
               <option value="Necklaces">Necklaces</option>
+              <option value="Sets">Sets</option>
               <option value="Colognes">Colognes</option>
             </select>
           </div>
@@ -549,6 +611,7 @@
 
     let allProducts = [];
     let allOrders = [];
+    let allPromos = [];
     let orderFilter = "All";
     let prodCatFilter = "All";
     let statsRange = "all";
@@ -592,7 +655,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ["orders", "stats", "products", "add"].forEach(t => {
+      ["orders", "stats", "promos", "products", "add"].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll("[data-tab]").forEach(btn => {
@@ -600,6 +663,7 @@
       });
       if (tab === "add") suggestNextSku();
       if (tab === "stats") renderStatsTab();
+      if (tab === "promos") renderPromos();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -681,18 +745,21 @@
       btn.disabled = true;
       btn.textContent = "...";
       try {
-        const [prodRes, ordRes] = await Promise.all([
+        const [prodRes, ordRes, promoRes] = await Promise.all([
           sb.from("products").select("*").order("sort_order", { ascending: true }).order("sku", { ascending: true }),
-          sb.from("orders").select("*, order_items(id, sku, qty, unit_price, unit_cost)").order("created_at", { ascending: false })
+          sb.from("orders").select("*, order_items(id, sku, qty, unit_price, unit_cost)").order("created_at", { ascending: false }),
+          sb.from("promo_codes").select("*").order("created_at", { ascending: false })
         ]);
         if (prodRes.error) throw prodRes.error;
         if (ordRes.error) throw ordRes.error;
         allProducts = prodRes.data || [];
         allOrders = ordRes.data || [];
+        allPromos = promoRes.error ? [] : (promoRes.data || []);
         renderStats();
         renderOrders();
         renderProducts();
         renderStatsTab();
+        renderPromos();
         if (currentTab === "add") suggestNextSku();
       } catch (err) {
         toast(err.message || "Failed to load data", true);
@@ -721,6 +788,7 @@
           const cost = getUnitCost(it, prodMap);
           totalProfit += (Number(it.unit_price || 0) - cost) * Number(it.qty || 0);
         });
+        totalProfit -= Number(o.discount || 0);
       });
 
       document.getElementById("statPending").textContent = pending;
@@ -771,6 +839,7 @@
 
       approved.forEach(o => {
         shipping += Number(o.delivery_fee || 0);
+        revenue -= Number(o.discount || 0);
         (o.order_items || []).forEach(it => {
           const qty = Number(it.qty || 0);
           const uPrice = Number(it.unit_price || 0);
@@ -971,6 +1040,7 @@
               <div>Phone: <strong>${esc(o.phone)}</strong></div>
               ${o.address ? `<div>Address: ${esc(o.address)}</div>` : ""}
               ${o.note ? `<div style="color:#fcd34d;">Note: ${esc(o.note)}</div>` : ""}
+              ${o.promo_code ? `<div style="color:#86efac;">Promo: <strong>${esc(o.promo_code)}</strong> (−${fmtIQD(o.discount || 0)})</div>` : ""}
               ${o.cancel_reason ? `<div style="color:#fca5a5;">Cancel reason: ${esc(o.cancel_reason)}</div>` : ""}
               <div class="cust-links">
                 <a class="link-pill call" href="tel:${esc(o.phone)}">📞 Call</a>
@@ -1261,6 +1331,94 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Save Changes";
+      }
+    });
+
+    function renderPromos() {
+      const box = document.getElementById("promosList");
+      if (!box) return;
+      if (!allPromos.length) {
+        box.innerHTML = `<div class="empty-state">No promo codes yet. Create your first code above (e.g. URVAN10).</div>`;
+        return;
+      }
+      box.innerHTML = allPromos.map(pr => {
+        const desc = pr.discount_type === "percent"
+          ? `${pr.discount_value}% OFF`
+          : `${fmtIQD(pr.discount_value)} OFF`;
+        const uses = pr.max_uses ? `${pr.used_count} / ${pr.max_uses}` : `${pr.used_count} used`;
+        const exp = pr.expires_at ? new Date(pr.expires_at).toLocaleDateString("en-GB") : "No expiry";
+        return `
+          <div class="promo-row">
+            <div>
+              <div>
+                <span class="promo-code-badge">${esc(pr.code)}</span>
+                <span class="promo-off ${pr.active ? "" : "off"}">${esc(desc)}${pr.active ? "" : " • OFF"}</span>
+              </div>
+              <div class="row-sub">Min: ${fmtIQD(pr.min_order)} &bull; Uses: ${esc(uses)} &bull; ${esc(exp)}</div>
+            </div>
+            <div class="promo-actions">
+              <button class="btn-secondary" style="padding:7px 10px;font-size:12px;" onclick="togglePromo('${esc(pr.code)}', ${!pr.active})">${pr.active ? "Turn Off" : "Turn On"}</button>
+              <button class="btn-danger" style="padding:7px 10px;font-size:12px;" onclick="deletePromo('${esc(pr.code)}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function togglePromo(code, nextActive) {
+      const { error } = await sb.from("promo_codes").update({ active: nextActive }).eq("code", code);
+      if (error) return toast(error.message, true);
+      toast(`${code} → ${nextActive ? "ON" : "OFF"}`);
+      await refreshAll();
+    }
+
+    async function deletePromo(code) {
+      if (!confirm(`Delete promo code ${code}?`)) return;
+      const { error } = await sb.from("promo_codes").delete().eq("code", code);
+      if (error) return toast(error.message, true);
+      toast(`Deleted ${code}`);
+      await refreshAll();
+    }
+
+    document.getElementById("addPromoForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("promoSaveBtn");
+      const msg = document.getElementById("promoMsg");
+      msg.innerHTML = "";
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const code = document.getElementById("promoCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
+        const discountType = document.getElementById("promoType").value;
+        const discountValue = Number(document.getElementById("promoValue").value);
+        const minOrder = Number(document.getElementById("promoMinOrder").value || 0);
+        const maxUsesRaw = document.getElementById("promoMaxUses").value.trim();
+        const maxUses = maxUsesRaw ? Number(maxUsesRaw) : null;
+        const expRaw = document.getElementById("promoExpires").value;
+        const expiresAt = expRaw ? new Date(expRaw + "T23:59:59Z").toISOString() : null;
+
+        if (discountType === "percent" && discountValue > 100) {
+          throw new Error("Percent discount cannot be more than 100%");
+        }
+
+        const { error } = await sb.from("promo_codes").insert({
+          code, discount_type: discountType, discount_value: discountValue,
+          min_order: minOrder, max_uses: maxUses, active: true, expires_at: expiresAt
+        });
+        if (error) {
+          if (error.code === "23505") throw new Error(`Promo code ${code} already exists!`);
+          throw error;
+        }
+        document.getElementById("addPromoForm").reset();
+        msg.innerHTML = `<div class="alert success">✓ Promo code <strong>${esc(code)}</strong> is live!</div>`;
+        toast(`Created ${code}`);
+        await refreshAll();
+      } catch (err) {
+        msg.innerHTML = `<div class="alert error">${esc(err.message || "Failed (did you run the SQL?)")}</div>`;
+        toast(err.message || "Failed", true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Promo Code";
       }
     });
 
