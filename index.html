@@ -801,6 +801,34 @@
     .cart-set-tip.applied {
       background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4); color: var(--green);
     }
+
+    /* Girls Sets Section Banner */
+    .girls-banner {
+      display: none; margin-bottom: 18px; padding: 18px 20px; border-radius: 22px;
+      background:
+        radial-gradient(420px 180px at 0% 0%, rgba(244, 114, 182, 0.24), transparent 68%),
+        radial-gradient(360px 160px at 100% 100%, rgba(230, 194, 108, 0.14), transparent 68%),
+        var(--surface);
+      border: 1px solid rgba(244, 114, 182, 0.42);
+      box-shadow: var(--shadow-card);
+    }
+    .girls-banner.open { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .girls-badge {
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+      background: rgba(244, 114, 182, 0.18); color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.45); margin-bottom: 6px;
+    }
+    .girls-title { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .girls-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+    .girls-share-btn {
+      padding: 9px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+      background: rgba(244, 114, 182, 0.18); color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.48); white-space: nowrap;
+    }
+    .story-btn.girls .story-ring {
+      background: linear-gradient(135deg, #f472b6 0%, #fb7185 50%, #f7df9d 100%);
+    }
     #cartModal .urvan-summary {
       margin-top: 16px; padding: 14px; border-radius: 16px;
       background: var(--input-bg); border: 1px solid var(--border);
@@ -1086,6 +1114,14 @@
         </div>
       </div>
 
+      <div class="girls-banner" id="girlsBannerBox">
+        <div>
+          <span class="girls-badge" id="girlsBadge">🌸 GIRLS COLLECTION</span>
+          <div class="girls-title" id="girlsTitle">Girls Sets</div>
+          <div class="girls-sub" id="girlsSub">Elegant curated gift sets made for her.</div>
+        </div>
+        <button type="button" class="girls-share-btn" id="girlsShareBtn" onclick="shareCategoryLink('GirlsSets')">↗ Share Link</button>
+      </div>
       <div class="set-builder" id="setBuilderBox"></div>
       <div class="grid" id="productGrid"></div>
     </section>
@@ -1366,7 +1402,9 @@
         sbTipAddWatchForFull: "Add any watch → whole set for just 15,000!",
         sbTipAddWatchAndBracelet: "Add a watch & bracelet → whole set for just 15,000!",
         promoRemoved: "Promo code removed",
-        stAll: "All", stRolex: "Rolex", stSport: "Sport", stTwoTone: "Two-Tone", stBracelets: "Bracelets", stNecklaces: "Necklaces", stSets: "Sets", stSaved: "Saved"
+        stAll: "All", stRolex: "Rolex", stSport: "Sport", stTwoTone: "Two-Tone", stBracelets: "Bracelets", stNecklaces: "Necklaces", stSets: "Sets", stGirlsSets: "Girls Sets", stSaved: "Saved",
+        girlsBadge: "🌸 GIRLS COLLECTION", girlsTitle: "Girls Sets", girlsSub: "Elegant curated gift sets made for her.", girlsShare: "↗ Share Link",
+        noGirlsSets: "New girls sets are coming soon!"
       },
       ku: {
         langLabel: "بادینی",
@@ -1443,7 +1481,9 @@
         sbTipAddWatchForFull: "دەمژمێرەکێ زێدە بکە ← هەمی سێت ب تنێ 15,000 د.ع!",
         sbTipAddWatchAndBracelet: "دەمژمێر و بازنگەکێ زێدە بکە ← هەمی سێت ب تنێ 15,000 د.ع!",
         promoRemoved: "کۆدی داشکاندنێ هاتە راکرن",
-        stAll: "هەمی", stRolex: "ڕۆلێکس", stSport: "سپۆرت", stTwoTone: "دوو ڕەنگ", stBracelets: "بازنگ", stNecklaces: "ڕستک", stSets: "سێت", stSaved: "دڵخواز"
+        stAll: "هەمی", stRolex: "ڕۆلێکس", stSport: "سپۆرت", stTwoTone: "دوو ڕەنگ", stBracelets: "بازنگ", stNecklaces: "ڕستک", stSets: "سێت", stGirlsSets: "سێتێن کچان", stSaved: "دڵخواز",
+        girlsBadge: "🌸 بەشێ کچان", girlsTitle: "سێتێن کچان", girlsSub: "سێتێن نازک و تایبەت بۆ کچان و دیارییان.", girlsShare: "↗ پارڤەکرنا لینکی",
+        noGirlsSets: "سێتێن نوو یێن کچان دێ زویکا هێنە زێدەکرن!"
       },
       ar: {
         langLabel: "عربي",
@@ -1520,7 +1560,9 @@
         sbTipAddWatchForFull: "أضف أي ساعة ← الطقم الكامل بـ 15,000 د.ع فقط!",
         sbTipAddWatchAndBracelet: "أضف ساعة وسوار ← الطقم الكامل بـ 15,000 د.ع فقط!",
         promoRemoved: "تمت إزالة كود الخصم",
-        stAll: "الكل", stRolex: "رولكس", stSport: "سبورت", stTwoTone: "ثنائي اللون", stBracelets: "أساور", stNecklaces: "قلائد", stSets: "أطقم", stSaved: "المفضلة"
+        stAll: "الكل", stRolex: "رولكس", stSport: "سبورت", stTwoTone: "ثنائي اللون", stBracelets: "أساور", stNecklaces: "قلائد", stSets: "أطقم", stGirlsSets: "أطقم بنات", stSaved: "المفضلة",
+        girlsBadge: "🌸 قسم البنات", girlsTitle: "أطقم بنات", girlsSub: "أطقم هدايا أنيقة ومختارة خصيصاً للبنات.", girlsShare: "↗ مشاركة الرابط",
+        noGirlsSets: "سيتم إضافة أطقم بنات جديدة قريباً!"
       }
     };
 
@@ -1536,6 +1578,7 @@
       { key: "Bracelets", en: "Bracelets", ku: "بازنگ", ar: "أساور" },
       { key: "Necklaces", en: "Necklaces", ku: "ڕستک", ar: "قلائد" },
       { key: "Sets", en: "Sets", ku: "سێت", ar: "أطقم" },
+      { key: "GirlsSets", en: "Girls Sets", ku: "سێتێن کچان", ar: "أطقم بنات" },
       { key: "Colognes", en: "Colognes", ku: "عەتر", ar: "عطور" },
       { key: "Saved", en: "Saved ♥", ku: "دڵخواز ♥", ar: "المفضلة ♥" }
     ];
@@ -1613,10 +1656,11 @@
         { id: "Bracelets", label: t("stBracelets"), img: (products.find(p => p.cat === "Bracelets") || {}).img_url, action: () => { setCat("Bracelets"); scrollToCatalog(); } },
         { id: "Necklaces", label: t("stNecklaces"), img: (products.find(p => p.cat === "Necklaces") || {}).img_url, action: () => { setCat("Necklaces"); scrollToCatalog(); } },
         { id: "Sets", label: t("stSets"), icon: "🎁", img: (products.find(p => p.cat === "Sets") || {}).img_url, action: () => { setCat("Sets"); scrollToCatalog(); } },
+        { id: "GirlsSets", label: t("stGirlsSets"), icon: "🌸", extraCls: "girls", img: (products.find(p => p.cat === "GirlsSets") || {}).img_url, action: () => { setCat("GirlsSets"); scrollToCatalog(); } },
         { id: "Saved", label: t("stSaved"), icon: "♥", img: null, action: openFavView }
       ];
       row.innerHTML = items.map((s, idx) => `
-        <button class="story-btn ${(currentCat === s.id) ? "active" : ""}" onclick="window._storyActions[${idx}]()">
+        <button class="story-btn ${s.extraCls || ""} ${(currentCat === s.id) ? "active" : ""}" onclick="window._storyActions[${idx}]()">
           <span class="story-ring">
             <span class="story-inner">
               ${s.img ? `<img src="${esc(s.img)}" alt="${esc(s.label)}" />` : `<span>${s.icon || "◆"}</span>`}
@@ -1692,10 +1736,27 @@
       updateCartBadge();
       renderCart();
 
-      // Deep link ?sku=SKU-XXX
-      const deepSku = new URLSearchParams(window.location.search).get("sku");
+      // Deep link ?sku=SKU-XXX or ?cat=GirlsSets
+      const params = new URLSearchParams(window.location.search);
+      const deepCat = params.get("cat");
+      if (deepCat && categories.some(c => c.key.toLowerCase() === deepCat.toLowerCase())) {
+        const matched = categories.find(c => c.key.toLowerCase() === deepCat.toLowerCase());
+        setCat(matched.key);
+        setTimeout(() => document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" }), 250);
+      }
+      const deepSku = params.get("sku");
       if (deepSku && products.some(p => p.sku === deepSku.toUpperCase())) {
         openProduct(deepSku.toUpperCase(), { resetStack: true });
+      }
+    }
+
+    function shareCategoryLink(catKey) {
+      const url = `${window.location.origin}${window.location.pathname}?cat=${encodeURIComponent(catKey)}`;
+      const title = `${catKey === "GirlsSets" ? t("girlsTitle") : catKey} — urvan.show`;
+      if (navigator.share) {
+        navigator.share({ title, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => showToast(t("copiedToast"))).catch(() => {});
       }
     }
 
@@ -1810,6 +1871,10 @@
       document.getElementById("setStripDuo").innerHTML = t("setStripDuo");
       document.getElementById("setStripFull").innerHTML = t("setStripFull");
       document.getElementById("setStripCta").textContent = t("setStripCta");
+      document.getElementById("girlsBadge").textContent = t("girlsBadge");
+      document.getElementById("girlsTitle").textContent = t("girlsTitle");
+      document.getElementById("girlsSub").textContent = t("girlsSub");
+      document.getElementById("girlsShareBtn").textContent = t("girlsShare");
       document.getElementById("lblSubtotal").textContent = t("subtotal");
       document.getElementById("lblDelivery").textContent = t("delivery");
       document.getElementById("lblTotal").textContent = t("total");
@@ -1909,6 +1974,7 @@
       if (cat !== "Necklaces") currentVariant = "All";
       const show = cat === "All" || cat === "Watches";
       document.getElementById("collectionsSection").style.display = show ? "" : "none";
+      document.getElementById("girlsBannerBox")?.classList.toggle("open", cat === "GirlsSets");
       syncRstkSelect(currentCat, currentVariant);
       renderStories();
       renderFilters();
@@ -2147,6 +2213,8 @@
       if (!list.length) {
         if (currentCat === "Sets") {
           grid.innerHTML = "";
+        } else if (currentCat === "GirlsSets") {
+          grid.innerHTML = `<div class="empty-grid">${esc(t("noGirlsSets"))}</div>`;
         } else {
           grid.innerHTML = `<div class="empty-grid">${esc(currentCat === "Saved" ? t("noFavs") : t("noResults"))}</div>`;
         }
