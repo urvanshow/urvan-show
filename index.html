@@ -700,6 +700,53 @@
     .sb-head { margin-bottom: 14px; }
     .sb-head h3 { font-size: 1.08rem; font-weight: 800; color: var(--gold); }
     .sb-head p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+    /* Live Side-by-Side Set Combo Preview */
+    .sb-preview {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 14px 10px; margin-bottom: 16px; border-radius: 20px;
+      background:
+        radial-gradient(360px 140px at 50% 0%, var(--gold-glow), transparent 72%),
+        var(--input-bg);
+      border: 1px solid var(--border-gold);
+    }
+    .sb-slot {
+      flex: 1; min-width: 0; max-width: 140px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      text-align: center;
+    }
+    .sb-slot-frame {
+      width: 100%; aspect-ratio: 1 / 1; border-radius: 15px; overflow: hidden;
+      background: var(--surface-solid); border: 1.5px solid var(--border-gold);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+      position: relative;
+    }
+    .sb-slot.empty .sb-slot-frame {
+      border-style: dashed; border-color: var(--border); box-shadow: none;
+      color: var(--muted); font-size: 0.72rem; font-weight: 700; padding: 6px;
+    }
+    .sb-slot-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sb-slot-name {
+      font-size: 0.68rem; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
+    }
+    .sb-slot-tag {
+      font-size: 0.62rem; font-weight: 700; color: var(--gold);
+    }
+    .sb-plus {
+      flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, #e6c26c 0%, #c89a38 100%);
+      color: #0b0f19; font-size: 0.85rem; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; box-shadow: 0 4px 12px var(--gold-glow);
+    }
+    .sb-plus.muted { background: var(--surface); color: var(--muted); border: 1px dashed var(--border); box-shadow: none; }
+    .sb-preview-label {
+      font-size: 0.72rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 7px; text-align: center;
+    }
+
     .sb-step { margin-bottom: 14px; }
     .sb-step-label {
       display: flex; justify-content: space-between; align-items: center;
@@ -1284,6 +1331,9 @@
         sbSkipNecklace: "No necklace (12,000 Duo)", sbAddSet: "Add Set to Cart",
         sbPickBoth: "Pick a watch & bracelet",
         sbSave: "You save",
+        sbPreviewLabel: "Your Set Together",
+        sbSlotWatch: "Watch", sbSlotBracelet: "Bracelet", sbSlotNecklace: "Necklace",
+        sbAddOpt: "+ Necklace\n(15,000 Set)",
         sbDuoApplied: "Duo Set applied (12,000)! Add a necklace to upgrade to the 15,000 Full Set.",
         sbFullApplied: "Full Set applied (15,000)! You saved",
         sbTipAddBraceletForDuo: "Add any bracelet → Watch + Bracelet for just 12,000!",
@@ -1358,6 +1408,9 @@
         sbSkipNecklace: "بێ ڕستک (12,000 د.ع)", sbAddSet: "سێتێ زێدە بکە د سەلکێ دا",
         sbPickBoth: "دەمژمێر و بازنگێ هەلبژێرە",
         sbSave: "تۆ پاشەکەوت دکەی",
+        sbPreviewLabel: "سێتا تە پێکڤە",
+        sbSlotWatch: "دەمژمێر", sbSlotBracelet: "بازنگ", sbSlotNecklace: "ڕستک",
+        sbAddOpt: "+ ڕستک\n(15,000)",
         sbDuoApplied: "ئۆفەرا دوو پارچە (12,000) هاتە بکارئینان! ڕستکەکێ زێدە بکە بۆ سێتا تەمام ب 15,000.",
         sbFullApplied: "ئۆفەرا سێتا تەمام (15,000) هاتە بکارئینان! تە پاشەکەوت کر",
         sbTipAddBraceletForDuo: "بازنگەکێ زێدە بکە ← هەردوو ب تنێ 12,000 د.ع!",
@@ -1432,6 +1485,9 @@
         sbSkipNecklace: "بدون قلادة (12,000 د.ع)", sbAddSet: "أضف الطقم إلى السلة",
         sbPickBoth: "اختر ساعة وسوار",
         sbSave: "وفّرت",
+        sbPreviewLabel: "طقمك معاً",
+        sbSlotWatch: "ساعة", sbSlotBracelet: "سوار", sbSlotNecklace: "قلادة",
+        sbAddOpt: "+ قلادة\n(15,000)",
         sbDuoApplied: "تم تطبيق عرض القطعتين (12,000)! أضف قلادة لتحصل على الطقم الكامل بـ 15,000.",
         sbFullApplied: "تم تطبيق عرض الطقم الكامل (15,000)! وفّرت",
         sbTipAddBraceletForDuo: "أضف أي سوار ← الاثنان بـ 12,000 د.ع فقط!",
@@ -1924,10 +1980,32 @@
         </div>
       `).join("");
 
+      const makeSlot = (item, tag, emptyText) => item ? `
+        <div class="sb-slot">
+          <div class="sb-slot-frame"><img src="${esc(item.img_url || "")}" alt="${esc(item.name_en)}" /></div>
+          <div class="sb-slot-tag">${esc(tag)}</div>
+          <div class="sb-slot-name">${esc(pName(item))}</div>
+        </div>
+      ` : `
+        <div class="sb-slot empty">
+          <div class="sb-slot-frame">${esc(emptyText).replace(/\n/g, "<br>")}</div>
+          <div class="sb-slot-tag">${esc(tag)}</div>
+          <div class="sb-slot-name">—</div>
+        </div>
+      `;
+
       box.innerHTML = `
         <div class="sb-head">
           <h3>${esc(t("sbTitle"))}</h3>
           <p>${esc(t("sbSub"))}</p>
+        </div>
+        <div class="sb-preview-label">✨ ${esc(t("sbPreviewLabel"))}</div>
+        <div class="sb-preview">
+          ${makeSlot(w, t("sbSlotWatch"), t("sbSlotWatch"))}
+          <span class="sb-plus">+</span>
+          ${makeSlot(b, t("sbSlotBracelet"), t("sbSlotBracelet"))}
+          <span class="sb-plus ${n ? "" : "muted"}">+</span>
+          ${makeSlot(n, t("sbSlotNecklace"), t("sbAddOpt"))}
         </div>
         <div class="sb-step">
           <div class="sb-step-label"><span>${esc(t("sbStepWatch"))}</span><span class="sb-step-hint">${w ? fmtPrice(w.price) : ""}</span></div>
@@ -2033,9 +2111,13 @@
       else if (sortBy === "high") list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
 
       if (countEl) {
-        countEl.textContent = lang === "en"
-          ? `${list.length} items`
-          : (lang === "ar" ? `${list.length} منتج` : `${list.length} بەرهەم`);
+        if (currentCat === "Sets" && list.length === 0) {
+          countEl.textContent = lang === "en" ? "12,000 / 15,000 Set Deal" : (lang === "ar" ? "عرض 12,000 / 15,000" : "ئۆفەرا 12,000 / 15,000");
+        } else {
+          countEl.textContent = lang === "en"
+            ? `${list.length} items`
+            : (lang === "ar" ? `${list.length} منتج` : `${list.length} بەرهەم`);
+        }
       }
 
       if (!list.length) {
