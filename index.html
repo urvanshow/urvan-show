@@ -868,6 +868,29 @@
     .error-box { padding: 12px; border-radius: 14px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.42); color: var(--red); text-align: center; margin-top: 10px; font-size: 0.84rem; }
     .order-card { border: 1px solid var(--border); border-radius: 16px; padding: 13px; margin-bottom: 10px; background: var(--input-bg); }
     .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .hist-items { display: flex; flex-direction: column; gap: 7px; margin: 9px 0; }
+    .hist-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.18s ease;
+    }
+    .hist-item:hover { border-color: var(--border-gold); }
+    .hist-item img {
+      width: 46px; height: 46px; border-radius: 10px; object-fit: cover;
+      flex: 0 0 auto; background: var(--skel-1); border: 1px solid var(--border);
+    }
+    .hist-item-ph {
+      width: 46px; height: 46px; border-radius: 10px; flex: 0 0 auto;
+      background: var(--skel-1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.7rem; font-weight: 700;
+    }
+    .hist-item-info { flex: 1; min-width: 0; }
+    .hist-item-name { font-size: 0.84rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-item-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .hist-item-price { font-size: 0.78rem; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .confirm-items { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; text-align: start; }
     .pill { font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .pill.Pending { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
     .pill.Approved { background: rgba(34, 197, 94, 0.18); color: var(--green); }
@@ -1141,6 +1164,7 @@
         <div style="font-size:2rem;margin-bottom:6px;">✓</div>
         <div id="orderConfirmText" style="font-weight:800;font-size:1rem;unicode-bidi:plaintext;"></div>
         <div id="orderConfirmId" style="margin-top:10px;font-size:0.96rem;font-weight:800;color:var(--gold);"></div>
+        <div id="orderConfirmItems" class="confirm-items"></div>
       </div>
       <button id="orderConfirmDoneBtn" class="urvan-submit" style="margin-top:16px;" onclick="closeOrderConfirmModal()">Done</button>
     </div>
@@ -2490,10 +2514,31 @@
     function openCart() { document.getElementById("orderMessage").innerHTML = ""; renderCart(); document.getElementById("cartModal").classList.add("open"); }
     function closeCart() { document.getElementById("cartModal").classList.remove("open"); }
 
-    function openOrderConfirmModal(orderId) {
+    function openOrderConfirmModal(orderId, orderedItems = []) {
       document.getElementById("orderConfirmText").textContent = t("pendingMsg");
       document.getElementById("orderConfirmId").textContent = `${t("orderIdLabel")} ${orderId}`;
       document.getElementById("orderConfirmDoneBtn").textContent = t("doneBtn");
+      const itemsBox = document.getElementById("orderConfirmItems");
+      if (itemsBox) {
+        itemsBox.innerHTML = (orderedItems || []).map(it => {
+          const p = products.find(x => x.sku === it.sku);
+          const name = p ? pName(p) : it.sku;
+          const img = p?.img_url
+            ? `<img src="${esc(p.img_url)}" alt="${esc(name)}" />`
+            : `<div class="hist-item-ph">◆</div>`;
+          const price = p ? Number(p.price || 0) * Number(it.qty || 1) : 0;
+          return `
+            <div class="hist-item" style="cursor:default;">
+              ${img}
+              <div class="hist-item-info">
+                <div class="hist-item-name">${esc(name)}</div>
+                <div class="hist-item-meta">&times; ${Number(it.qty || 1)}</div>
+              </div>
+              ${price ? `<div class="hist-item-price">${fmtPrice(price)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
       const modal = document.getElementById("orderConfirmModal");
       modal.style.direction = lang === "en" ? "ltr" : "rtl";
       modal.classList.add("open");
@@ -2524,11 +2569,12 @@
       const btn = document.getElementById("orderBtn");
       btn.disabled = true; btn.textContent = t("sending");
       try {
+        const orderedSnapshot = cart.map(x => ({ sku: x.sku, qty: x.qty }));
         const { data, error } = await sb.rpc("place_order", {
           p_name: name, p_phone: phone, p_city: city,
           p_address: address || null, p_note: note || null,
           p_promo_code: appliedPromo?.code || null,
-          p_items: cart.map(x => ({ sku: x.sku, qty: x.qty }))
+          p_items: orderedSnapshot
         });
         if (error) throw error;
         const refs = getOrderRefs();
@@ -2542,7 +2588,7 @@
         document.getElementById("custNote").value = "";
         renderCart();
         await loadStoreData();
-        openOrderConfirmModal(data.order_id);
+        openOrderConfirmModal(data.order_id, orderedSnapshot);
       } catch (err) {
         msg.innerHTML = `<div class="error-box">${esc(err.message || t("orderFail"))}</div>`;
       } finally {
@@ -2558,18 +2604,38 @@
       const refs = getOrderRefs();
       if (!refs.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;text-align:center;">${esc(t("noOrders"))}</p>`; return; }
       list.innerHTML = `<p style="color:var(--muted);padding:12px 0;text-align:center;">...</p>`;
+      if (!products.length) await loadStoreData();
       const { data, error } = await sb.rpc("get_my_orders", { p_refs: refs });
       if (error || !Array.isArray(data) || !data.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;text-align:center;">${esc(t("noOrders"))}</p>`; return; }
       const visible = data.filter(o => o.status !== "Cancelled");
       if (!visible.length) { list.innerHTML = `<p style="color:var(--muted);padding:12px 0;text-align:center;">${esc(t("noOrders"))}</p>`; return; }
       list.innerHTML = visible.map(o => {
-        const itemsText = (o.items || []).map(it => `${it.sku} × ${it.qty}`).join(", ");
+        const itemsHtml = (o.items || []).map(it => {
+          const p = products.find(x => x.sku === it.sku);
+          const name = p ? pName(p) : (it.name || it.sku);
+          const img = p?.img_url
+            ? `<img src="${esc(p.img_url)}" alt="${esc(name)}" loading="lazy" />`
+            : `<div class="hist-item-ph">◆</div>`;
+          const qty = Number(it.qty || 1);
+          const linePrice = Number(it.unit_price || p?.price || 0) * qty;
+          return `
+            <div class="hist-item" ${p ? `onclick="closeHistory(); openProduct('${esc(p.sku)}', { resetStack: true })"` : ""}>
+              ${img}
+              <div class="hist-item-info">
+                <div class="hist-item-name">${esc(name)}</div>
+                <div class="hist-item-meta">${esc(p?.model || "")}${p?.model ? " • " : ""}&times; ${qty}</div>
+              </div>
+              ${linePrice ? `<div class="hist-item-price">${fmtPrice(linePrice)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
         const dt = new Date(o.created_at).toLocaleString();
         return `
           <div class="order-card">
             <div class="order-top"><strong>${esc(o.order_id)}</strong><span class="pill ${esc(o.status)}">${esc(o.status)}</span></div>
             <div style="font-size:0.78rem;color:var(--muted);">${esc(dt)}</div>
-            <div style="margin-top:6px;font-size:0.86rem;">${esc(itemsText)}</div>
+            <div class="hist-items">${itemsHtml}</div>
+            ${Number(o.discount || 0) > 0 ? `<div style="font-size:0.76rem;color:var(--green);font-weight:700;">${esc(t("discount"))}: −${fmtPrice(o.discount)}</div>` : ""}
             <div style="font-weight:800;color:var(--gold);margin-top:4px;">${fmtPrice(o.total)}</div>
             ${o.status === "Pending"
               ? `<button class="btn-cancel" onclick="openCancelReasonModal('${esc(o.order_id)}', this)">${esc(t("cancelOrder"))}</button>`
