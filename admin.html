@@ -274,6 +274,7 @@
             <button class="chip" data-st="Pending" onclick="setOrderFilter('Pending')">Pending</button>
             <button class="chip" data-st="Approved" onclick="setOrderFilter('Approved')">Approved</button>
             <button class="chip" data-st="Cancelled" onclick="setOrderFilter('Cancelled')">Cancelled</button>
+            <button class="chip" style="border-color:rgba(239,68,68,0.45);color:#fca5a5;" onclick="openBlockedModal()">🚫 Blocked (<span id="blockedCount">0</span>)</button>
           </div>
         </div>
 
@@ -611,6 +612,38 @@
     </div>
   </div>
 
+  <!-- Blocked Customers Modal -->
+  <div id="blockedModal" class="modal-bg" onclick="if(event.target===this)closeBlockedModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>🚫 Blocked Phones &amp; IPs</h3>
+        <button class="close-btn" onclick="closeBlockedModal()">&times;</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Anyone on this list cannot place new orders. Phone blocking is best (mobile IPs change often).</p>
+      <form id="addBlockForm" style="margin-bottom:14px;">
+        <div class="row-2">
+          <div class="field">
+            <label for="blockType">Type</label>
+            <select id="blockType">
+              <option value="phone">Phone Number</option>
+              <option value="ip">IP Address</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="blockValue">Value *</label>
+            <input id="blockValue" type="text" required placeholder="0750..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="blockReason">Reason (optional)</label>
+          <input id="blockReason" type="text" placeholder="Fake orders / spam" />
+        </div>
+        <button type="submit" class="btn-danger" style="width:100%;">Block</button>
+      </form>
+      <div id="blockedList"></div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = "https://yukajayrgorzgbydatfk.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HMFmGRHONjlzewDpUc4alA_-K1S8loJ";
@@ -623,6 +656,7 @@
     let allProducts = [];
     let allOrders = [];
     let allPromos = [];
+    let allBlocked = [];
     let orderFilter = "All";
     let prodCatFilter = "All";
     let statsRange = "all";
@@ -760,21 +794,26 @@
       btn.disabled = true;
       btn.textContent = "...";
       try {
-        const [prodRes, ordRes, promoRes] = await Promise.all([
+        const [prodRes, ordRes, promoRes, blkRes] = await Promise.all([
           sb.from("products").select("*").order("sort_order", { ascending: true }).order("sku", { ascending: true }),
           sb.from("orders").select("*, order_items(id, sku, qty, unit_price, unit_cost)").order("created_at", { ascending: false }),
-          sb.from("promo_codes").select("*").order("created_at", { ascending: false })
+          sb.from("promo_codes").select("*").order("created_at", { ascending: false }),
+          sb.from("blocked_customers").select("*").order("created_at", { ascending: false })
         ]);
         if (prodRes.error) throw prodRes.error;
         if (ordRes.error) throw ordRes.error;
         allProducts = prodRes.data || [];
         allOrders = ordRes.data || [];
         allPromos = promoRes.error ? [] : (promoRes.data || []);
+        allBlocked = blkRes.error ? [] : (blkRes.data || []);
+        const bcEl = document.getElementById("blockedCount");
+        if (bcEl) bcEl.textContent = allBlocked.length;
         renderStats();
         renderOrders();
         renderProducts();
         renderStatsTab();
         renderPromos();
+        renderBlocked();
         if (currentTab === "add") suggestNextSku();
       } catch (err) {
         toast(err.message || "Failed to load data", true);
@@ -1054,6 +1093,7 @@
             <div class="cust-box">
               <div><strong>${esc(o.customer_name)}</strong></div>
               <div>Phone: <strong>${esc(o.phone)}</strong></div>
+              ${o.client_ip ? `<div style="font-size:11px;color:var(--muted);">IP: <span style="font-family:monospace;cursor:pointer;" onclick="copyText('${esc(o.client_ip)}')">${esc(o.client_ip)}</span></div>` : ""}
               ${o.address ? `<div>Address: ${esc(o.address)}</div>` : ""}
               ${o.note ? `<div style="color:#fcd34d;">Note: ${esc(o.note)}</div>` : ""}
               ${Number(o.bundle_discount || 0) > 0 ? `<div style="color:#fde68a;">Set Offer Discount: <strong>−${fmtIQD(o.bundle_discount)}</strong></div>` : ""}
@@ -1063,6 +1103,7 @@
               <div class="cust-links">
                 <a class="link-pill call" href="tel:${esc(o.phone)}">📞 Call</a>
                 <a class="link-pill wa" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent('Hi ' + o.customer_name + ', regarding your urvan.show order ' + o.order_id)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+                <button type="button" class="link-pill" style="background:rgba(239,68,68,0.16);color:#fca5a5;border:1px solid rgba(239,68,68,0.42);" onclick="quickBlockFromOrder('${esc(o.phone)}', '${esc(o.client_ip || "")}', '${esc(o.customer_name)}')">🚫 Block</button>
               </div>
             </div>
             <div class="items-box">${itemsHtml}</div>
@@ -1452,6 +1493,81 @@
         btn.disabled = false;
         btn.textContent = "Create Promo Code";
       }
+    });
+
+    function openBlockedModal() {
+      renderBlocked();
+      document.getElementById("blockedModal").classList.add("open");
+    }
+    function closeBlockedModal() {
+      document.getElementById("blockedModal").classList.remove("open");
+    }
+    function normPhone(p) {
+      let d = String(p || "").replace(/\D/g, "");
+      if (d.startsWith("00964")) d = "0" + d.slice(5);
+      else if (d.startsWith("964") && d.length >= 12) d = "0" + d.slice(3);
+      else if (d.length === 10 && d.startsWith("7")) d = "0" + d;
+      return d;
+    }
+    function renderBlocked() {
+      const box = document.getElementById("blockedList");
+      if (!box) return;
+      if (!allBlocked.length) {
+        box.innerHTML = `<div class="empty-state">No blocked phones or IPs yet.</div>`;
+        return;
+      }
+      box.innerHTML = allBlocked.map(b => `
+        <div class="promo-row">
+          <div>
+            <div>
+              <span style="font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(239,68,68,0.18);color:#fca5a5;margin-right:6px;">${esc(b.block_type.toUpperCase())}</span>
+              <strong style="font-family:monospace;font-size:13px;">${esc(b.value)}</strong>
+            </div>
+            ${b.reason ? `<div class="row-sub">${esc(b.reason)}</div>` : ""}
+          </div>
+          <button class="btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="unblockEntry(${Number(b.id)})">Unblock</button>
+        </div>
+      `).join("");
+    }
+    async function unblockEntry(id) {
+      const { error } = await sb.from("blocked_customers").delete().eq("id", id);
+      if (error) return toast(error.message, true);
+      toast("Unblocked!");
+      await refreshAll();
+    }
+    async function quickBlockFromOrder(phone, ip, name) {
+      const msg = ip
+        ? `Block ${name} (${phone}) AND their IP (${ip})?\n\nPress OK to block phone` + (ip ? " + IP." : ".")
+        : `Block ${name} (${phone}) from placing orders?`;
+      if (!confirm(msg)) return;
+      const reason = prompt("Reason (optional):", "Spam / fake orders") ?? "";
+      const norm = normPhone(phone);
+      const rows = [];
+      if (norm) rows.push({ block_type: "phone", value: norm, reason: reason.trim() || null });
+      if (ip && confirm(`Also block IP ${ip}? (Note: mobile IPs change often)`)) {
+        rows.push({ block_type: "ip", value: ip.trim(), reason: reason.trim() || null });
+      }
+      if (!rows.length) return;
+      const { error } = await sb.from("blocked_customers").upsert(rows, { onConflict: "block_type,value" });
+      if (error) return toast(error.message || "Run add_blocking.sql in Supabase first", true);
+      toast(`Blocked ${norm || ip}`);
+      await refreshAll();
+    }
+    document.getElementById("addBlockForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const blockType = document.getElementById("blockType").value;
+      let val = document.getElementById("blockValue").value.trim();
+      const reason = document.getElementById("blockReason").value.trim() || null;
+      if (blockType === "phone") val = normPhone(val);
+      if (!val) return toast("Enter a valid phone or IP", true);
+      const { error } = await sb.from("blocked_customers").upsert(
+        { block_type: blockType, value: val, reason },
+        { onConflict: "block_type,value" }
+      );
+      if (error) return toast(error.message || "Run add_blocking.sql in Supabase first", true);
+      document.getElementById("addBlockForm").reset();
+      toast(`Blocked ${val}`);
+      await refreshAll();
     });
 
     sb.auth.onAuthStateChange((event) => {
