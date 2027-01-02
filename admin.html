@@ -1010,6 +1010,7 @@
             </div>
           `;
         }).join("");
+        orderProfit -= Number(o.discount || 0);
 
         let actionsHtml = "";
         if (o.status === "Pending") {
@@ -1040,7 +1041,9 @@
               <div>Phone: <strong>${esc(o.phone)}</strong></div>
               ${o.address ? `<div>Address: ${esc(o.address)}</div>` : ""}
               ${o.note ? `<div style="color:#fcd34d;">Note: ${esc(o.note)}</div>` : ""}
-              ${o.promo_code ? `<div style="color:#86efac;">Promo: <strong>${esc(o.promo_code)}</strong> (−${fmtIQD(o.discount || 0)})</div>` : ""}
+              ${Number(o.bundle_discount || 0) > 0 ? `<div style="color:#fde68a;">Set Offer Discount: <strong>−${fmtIQD(o.bundle_discount)}</strong></div>` : ""}
+              ${o.promo_code ? `<div style="color:#86efac;">Promo: <strong>${esc(o.promo_code)}</strong> (−${fmtIQD(Math.max(0, Number(o.discount || 0) - Number(o.bundle_discount || 0)))})</div>` : ""}
+              ${!o.promo_code && Number(o.discount || 0) > 0 && Number(o.bundle_discount || 0) === 0 ? `<div style="color:#fde68a;">Discount: <strong>−${fmtIQD(o.discount)}</strong></div>` : ""}
               ${o.cancel_reason ? `<div style="color:#fca5a5;">Cancel reason: ${esc(o.cancel_reason)}</div>` : ""}
               <div class="cust-links">
                 <a class="link-pill call" href="tel:${esc(o.phone)}">📞 Call</a>

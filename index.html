@@ -659,6 +659,101 @@
     .promo-status { font-size: 0.76rem; font-weight: 700; margin-top: 4px; }
     .promo-status.ok { color: var(--green); }
     .promo-status.err { color: var(--red); }
+
+    /* Set Offer Banner & Interactive Builder */
+    .set-promo-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 15px 18px; margin-bottom: 22px; border-radius: 22px;
+      background:
+        radial-gradient(400px 140px at 0% 50%, var(--gold-glow), transparent 70%),
+        linear-gradient(135deg, rgba(230, 194, 108, 0.14) 0%, var(--surface) 60%);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .set-promo-strip:hover { transform: translateY(-2px); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--gold-glow); }
+    .set-promo-badge {
+      display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: rgba(230, 194, 108, 0.2); color: var(--gold); border: 1px solid var(--border-gold);
+      margin-bottom: 5px;
+    }
+    .set-promo-title { font-size: 0.96rem; font-weight: 800; color: var(--text); }
+    .set-promo-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .set-price-chip {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: var(--input-bg); border: 1px solid var(--border); color: var(--text-soft);
+    }
+    .set-price-chip strong { color: var(--gold); }
+    .set-promo-cta {
+      padding: 9px 18px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;
+      background: linear-gradient(135deg, #e6c26c 0%, #c89a38 100%); color: #0b0f19;
+      white-space: nowrap; box-shadow: 0 6px 18px var(--gold-glow);
+    }
+
+    .set-builder {
+      display: none; margin-bottom: 22px; padding: 18px; border-radius: 24px;
+      background: var(--surface); border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-card);
+    }
+    .set-builder.open { display: block; }
+    .sb-head { margin-bottom: 14px; }
+    .sb-head h3 { font-size: 1.08rem; font-weight: 800; color: var(--gold); }
+    .sb-head p { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .sb-step { margin-bottom: 14px; }
+    .sb-step-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; font-weight: 800; color: var(--text); margin-bottom: 8px;
+    }
+    .sb-step-hint { font-size: 0.72rem; font-weight: 600; color: var(--gold); }
+    .sb-picker {
+      display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none;
+    }
+    .sb-picker::-webkit-scrollbar { display: none; }
+    .sb-item {
+      flex: 0 0 98px; border-radius: 14px; overflow: hidden; cursor: pointer;
+      background: var(--input-bg); border: 1.5px solid var(--border);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+    }
+    .sb-item.selected { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-glow); transform: translateY(-2px); }
+    .sb-item.skip-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 118px; padding: 8px; text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--muted);
+    }
+    .sb-item img { width: 100%; height: 78px; object-fit: cover; display: block; }
+    .sb-item-name {
+      padding: 5px 6px; font-size: 0.65rem; font-weight: 700; line-height: 1.25;
+      color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sb-check {
+      position: absolute; top: 5px; inset-inline-end: 5px;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: var(--gold); color: #0b0f19; font-size: 0.66rem; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+    }
+    .sb-item.selected .sb-check { display: inline-flex; }
+    .sb-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 14px; border-radius: 16px;
+      background: var(--input-bg); border: 1px solid var(--border-gold); margin-top: 6px;
+    }
+    .sb-price-old { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; margin-inline-end: 6px; }
+    .sb-price-new { font-size: 1.18rem; font-weight: 800; color: var(--green); }
+    .sb-save-tag { font-size: 0.72rem; font-weight: 800; color: var(--gold); }
+    .sb-add-btn {
+      padding: 11px 20px; border-radius: 999px; font-size: 0.84rem; font-weight: 800;
+      background: linear-gradient(135deg, #e6c26c 0%, #c89a38 100%); color: #0b0f19;
+      box-shadow: 0 8px 20px var(--gold-glow);
+    }
+    .cart-set-tip {
+      margin-top: 10px; padding: 9px 12px; border-radius: 12px;
+      font-size: 0.76rem; font-weight: 700; line-height: 1.45;
+      background: rgba(230, 194, 108, 0.12); border: 1px solid var(--border-gold); color: var(--gold);
+    }
+    .cart-set-tip.applied {
+      background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4); color: var(--green);
+    }
     #cartModal .urvan-summary {
       margin-top: 16px; padding: 14px; border-radius: 16px;
       background: var(--input-bg); border: 1px solid var(--border);
@@ -832,6 +927,19 @@
     <!-- Story Bubbles -->
     <div class="stories-row" id="storiesRow"></div>
 
+    <!-- Set Offer Strip -->
+    <div class="set-promo-strip" id="setPromoStrip" onclick="openSetBuilder()">
+      <div>
+        <div class="set-promo-badge" id="setStripBadge">🎁 SET OFFER</div>
+        <div class="set-promo-title" id="setStripTitle">Mix &amp; Match Bundle Deal</div>
+        <div class="set-promo-pills">
+          <span class="set-price-chip" id="setStripDuo">Watch + Bracelet = <strong>12,000</strong></span>
+          <span class="set-price-chip" id="setStripFull">Full Set (+ Necklace) = <strong>15,000</strong></span>
+        </div>
+      </div>
+      <span class="set-promo-cta" id="setStripCta">Build Set →</span>
+    </div>
+
     <!-- Watch Collections -->
     <div id="collectionsSection">
       <div class="section-head">
@@ -908,6 +1016,7 @@
         </div>
       </div>
 
+      <div class="set-builder" id="setBuilderBox"></div>
       <div class="grid" id="productGrid"></div>
     </section>
   </main>
@@ -949,6 +1058,7 @@
         </div>
       </div>
       <div id="cartItems"></div>
+      <div id="cartSetTip" class="cart-set-tip" style="display:none;"></div>
       <div class="urvan-fields">
         <h3 id="deliveryHeading">زانیاریێن گەهاندنێ</h3>
         <label for="custName" id="lblName">ناڤێ تە</label><input id="custName" type="text" placeholder="ناڤێ تە">
@@ -966,6 +1076,7 @@
       <div class="urvan-summary">
         <div class="row"><span id="lblSubtotal">کۆیی کاڵایان</span><span id="subtotalVal">0 د.ع</span></div>
         <div class="row"><span id="lblDelivery">گەهاندن</span><span id="deliveryVal">0 د.ع</span></div>
+        <div class="row" id="setDiscountRow" style="display:none;color:var(--gold);font-weight:700;"><span id="lblSetDiscount">ئۆفەرا سێتێ</span><span id="setDiscountVal">0 د.ع</span></div>
         <div class="row" id="discountRow" style="display:none;color:var(--green);font-weight:700;"><span id="lblDiscount">داشکاندن</span><span id="discountVal">0 د.ع</span></div>
         <div class="row total"><span id="lblTotal">سەرجەم</span><span id="cartTotal">0 د.ع</span></div>
         <div class="cod-note" id="lblCodNote">پارەدان دەمی وەرگرتنێ (COD)</div>
@@ -1067,6 +1178,9 @@
     let currentCat = "All";
     let currentVariant = "All";
     let appliedPromo = null;
+    let setSelWatch = null;
+    let setSelBracelet = null;
+    let setSelNecklace = null;
     let cart = loadCart();
     let favs = loadFavs();
     let products = [];
@@ -1158,6 +1272,25 @@
         customPlaceholder: "Write your reason...", backBtn: "Keep Order", confirmCancelBtn: "Confirm Cancel",
         soldOut: "Sold out", backNav: "Back",
         promoPh: "Promo code (optional)", promoApply: "Apply", discount: "Discount",
+        setDiscountLabel: "Set Offer Savings",
+        setStripBadge: "🎁 BUNDLE OFFER",
+        setStripTitle: "Save Automatically on Sets",
+        setStripDuo: "Watch + Bracelet = <strong>12,000 IQD</strong>",
+        setStripFull: "Full Set (+ Necklace) = <strong>15,000 IQD</strong>",
+        setStripCta: "Build Set →",
+        sbTitle: "Build Your Set & Save",
+        sbSub: "Pick 1 watch + 1 bracelet for 12,000 IQD, or add a necklace for the whole set at 15,000 IQD!",
+        sbStepWatch: "1. Choose Watch", sbStepBracelet: "2. Choose Bracelet", sbStepNecklace: "3. Add Necklace (Optional)",
+        sbSkipNecklace: "No necklace (12,000 Duo)", sbAddSet: "Add Set to Cart",
+        sbPickBoth: "Pick a watch & bracelet",
+        sbSave: "You save",
+        sbDuoApplied: "Duo Set applied (12,000)! Add a necklace to upgrade to the 15,000 Full Set.",
+        sbFullApplied: "Full Set applied (15,000)! You saved",
+        sbTipAddBraceletForDuo: "Add any bracelet → Watch + Bracelet for just 12,000!",
+        sbTipAddWatchForDuo: "Add any watch → Watch + Bracelet for just 12,000!",
+        sbTipAddBraceletForFull: "Add any bracelet → whole set for just 15,000!",
+        sbTipAddWatchForFull: "Add any watch → whole set for just 15,000!",
+        sbTipAddWatchAndBracelet: "Add a watch & bracelet → whole set for just 15,000!",
         promoRemoved: "Promo code removed",
         stAll: "All", stRolex: "Rolex", stSport: "Sport", stTwoTone: "Two-Tone", stBracelets: "Bracelets", stNecklaces: "Necklaces", stSets: "Sets", stSaved: "Saved"
       },
@@ -1213,6 +1346,25 @@
         customPlaceholder: "ئەگەری بنڤیسە...", backBtn: "بەردەوام بە", confirmCancelBtn: "پشتڕاست بکە و هەلوەشێنە",
         soldOut: "خلاس بوو", backNav: "زڤڕین",
         promoPh: "کۆدی داشکاندنێ (ئەگەر هەبیت)", promoApply: "بکاربینە", discount: "داشکاندن",
+        setDiscountLabel: "داشکاندنا سێتێ",
+        setStripBadge: "🎁 ئۆفەرا سێتێ",
+        setStripTitle: "دەمژمێر + بازنگ + ڕستک ب بهایێ ئۆفەرێ",
+        setStripDuo: "دەمژمێر + بازنگ = <strong>12,000 د.ع</strong>",
+        setStripFull: "سێتا تەمام (+ ڕستک) = <strong>15,000 د.ع</strong>",
+        setStripCta: "سێتا خۆ دروست بکە ←",
+        sbTitle: "سێتا خۆ دروست بکە و پاشەکەوت بکە",
+        sbSub: "دەمژمێرەک + بازنگەک = 12,000 د.ع، یان ڕستکەکێ ژی زێدە بکە هەمی سێت = 15,000 د.ع!",
+        sbStepWatch: "1. دەمژمێرێ هەلبژێرە", sbStepBracelet: "2. بازنگێ هەلبژێرە", sbStepNecklace: "3. ڕستکێ زێدە بکە (نە پێدڤییە)",
+        sbSkipNecklace: "بێ ڕستک (12,000 د.ع)", sbAddSet: "سێتێ زێدە بکە د سەلکێ دا",
+        sbPickBoth: "دەمژمێر و بازنگێ هەلبژێرە",
+        sbSave: "تۆ پاشەکەوت دکەی",
+        sbDuoApplied: "ئۆفەرا دوو پارچە (12,000) هاتە بکارئینان! ڕستکەکێ زێدە بکە بۆ سێتا تەمام ب 15,000.",
+        sbFullApplied: "ئۆفەرا سێتا تەمام (15,000) هاتە بکارئینان! تە پاشەکەوت کر",
+        sbTipAddBraceletForDuo: "بازنگەکێ زێدە بکە ← هەردوو ب تنێ 12,000 د.ع!",
+        sbTipAddWatchForDuo: "دەمژمێرەکێ زێدە بکە ← هەردوو ب تنێ 12,000 د.ع!",
+        sbTipAddBraceletForFull: "بازنگەکێ زێدە بکە ← هەمی سێت ب تنێ 15,000 د.ع!",
+        sbTipAddWatchForFull: "دەمژمێرەکێ زێدە بکە ← هەمی سێت ب تنێ 15,000 د.ع!",
+        sbTipAddWatchAndBracelet: "دەمژمێر و بازنگەکێ زێدە بکە ← هەمی سێت ب تنێ 15,000 د.ع!",
         promoRemoved: "کۆدی داشکاندنێ هاتە راکرن",
         stAll: "هەمی", stRolex: "ڕۆلێکس", stSport: "سپۆرت", stTwoTone: "دوو ڕەنگ", stBracelets: "بازنگ", stNecklaces: "ڕستک", stSets: "سێت", stSaved: "دڵخواز"
       },
@@ -1268,6 +1420,25 @@
         customPlaceholder: "اكتب السبب...", backBtn: "الاحتفاظ بالطلب", confirmCancelBtn: "تأكيد الإلغاء",
         soldOut: "نفد المخزون", backNav: "رجوع",
         promoPh: "كود الخصم (اختياري)", promoApply: "تطبيق", discount: "الخصم",
+        setDiscountLabel: "خصم الطقم",
+        setStripBadge: "🎁 عرض الطقم",
+        setStripTitle: "وفّر تلقائياً عند طلب الطقم",
+        setStripDuo: "ساعة + سوار = <strong>12,000 د.ع</strong>",
+        setStripFull: "الطقم الكامل (+ قلادة) = <strong>15,000 د.ع</strong>",
+        setStripCta: "كوّن طقمك ←",
+        sbTitle: "كوّن طقمك ووفّر",
+        sbSub: "اختر ساعة + سوار بـ 12,000 د.ع، أو أضف قلادة للطقم الكامل بـ 15,000 د.ع فقط!",
+        sbStepWatch: "1. اختر الساعة", sbStepBracelet: "2. اختر السوار", sbStepNecklace: "3. أضف قلادة (اختياري)",
+        sbSkipNecklace: "بدون قلادة (12,000 د.ع)", sbAddSet: "أضف الطقم إلى السلة",
+        sbPickBoth: "اختر ساعة وسوار",
+        sbSave: "وفّرت",
+        sbDuoApplied: "تم تطبيق عرض القطعتين (12,000)! أضف قلادة لتحصل على الطقم الكامل بـ 15,000.",
+        sbFullApplied: "تم تطبيق عرض الطقم الكامل (15,000)! وفّرت",
+        sbTipAddBraceletForDuo: "أضف أي سوار ← الاثنان بـ 12,000 د.ع فقط!",
+        sbTipAddWatchForDuo: "أضف أي ساعة ← الاثنان بـ 12,000 د.ع فقط!",
+        sbTipAddBraceletForFull: "أضف أي سوار ← الطقم الكامل بـ 15,000 د.ع فقط!",
+        sbTipAddWatchForFull: "أضف أي ساعة ← الطقم الكامل بـ 15,000 د.ع فقط!",
+        sbTipAddWatchAndBracelet: "أضف ساعة وسوار ← الطقم الكامل بـ 15,000 د.ع فقط!",
         promoRemoved: "تمت إزالة كود الخصم",
         stAll: "الكل", stRolex: "رولكس", stSport: "سبورت", stTwoTone: "ثنائي اللون", stBracelets: "أساور", stNecklaces: "قلائد", stSets: "أطقم", stSaved: "المفضلة"
       }
@@ -1436,6 +1607,7 @@
       renderCityOptions();
       renderStories();
       renderFilters();
+      renderSetBuilder();
       renderProducts();
       updateCartBadge();
       renderCart();
@@ -1552,6 +1724,12 @@
       document.getElementById("promoCodeInput").placeholder = t("promoPh");
       document.getElementById("applyPromoBtn").textContent = t("promoApply");
       document.getElementById("lblDiscount").textContent = t("discount");
+      document.getElementById("lblSetDiscount").textContent = t("setDiscountLabel");
+      document.getElementById("setStripBadge").textContent = t("setStripBadge");
+      document.getElementById("setStripTitle").textContent = t("setStripTitle");
+      document.getElementById("setStripDuo").innerHTML = t("setStripDuo");
+      document.getElementById("setStripFull").innerHTML = t("setStripFull");
+      document.getElementById("setStripCta").textContent = t("setStripCta");
       document.getElementById("lblSubtotal").textContent = t("subtotal");
       document.getElementById("lblDelivery").textContent = t("delivery");
       document.getElementById("lblTotal").textContent = t("total");
@@ -1581,6 +1759,7 @@
       closeLangModal();
       applyLanguageUI();
       renderFilters();
+      renderSetBuilder();
       renderProducts();
       if (document.getElementById("productModal")?.classList.contains("open") && currentProductView) {
         if (currentProductView.type === "collection") renderCollectionView("Watches", "collectionModalTitle", "collectionModalSub", "https://raw.githubusercontent.com/urvanshow/urvan-show/main/Screenshot%202026-12-30%20110736.png");
@@ -1653,7 +1832,164 @@
       syncRstkSelect(currentCat, currentVariant);
       renderStories();
       renderFilters();
+      renderSetBuilder();
       renderProducts();
+    }
+
+    function openSetBuilder() {
+      setCat("Sets");
+      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function isWatchCat(cat) {
+      return cat === "Watches" || cat === "RubberWatches" || cat === "TwoToneWatches";
+    }
+
+    // Mirrors the exact server-side SQL bundle pricing in place_order()
+    function calcBundleOffer(cartItems) {
+      const watches = [];
+      const bracelets = [];
+      const necklaces = [];
+      let subtotal = 0;
+
+      (cartItems || []).forEach(item => {
+        const p = products.find(x => x.sku === item.sku);
+        if (!p) return;
+        const price = Number(p.price || 0);
+        const qty = Math.max(0, Math.floor(Number(item.qty || 1)));
+        subtotal += price * qty;
+        for (let i = 0; i < qty; i++) {
+          if (isWatchCat(p.cat)) watches.push(price);
+          else if (p.cat === "Bracelets") bracelets.push(price);
+          else if (p.cat === "Necklaces") necklaces.push(price);
+        }
+      });
+
+      watches.sort((a, b) => b - a);
+      bracelets.sort((a, b) => b - a);
+      necklaces.sort((a, b) => b - a);
+
+      const duoCount = Math.min(watches.length, bracelets.length);
+      const fullSets = Math.min(duoCount, necklaces.length);
+      const duoSets = duoCount - fullSets;
+
+      let bundleDiscount = 0;
+      for (let i = 0; i < fullSets; i++) {
+        bundleDiscount += Math.max(0, (watches[i] + bracelets[i] + necklaces[i]) - 15000);
+      }
+      for (let i = fullSets; i < duoCount; i++) {
+        bundleDiscount += Math.max(0, (watches[i] + bracelets[i]) - 12000);
+      }
+
+      return {
+        subtotal,
+        bundleDiscount,
+        afterSet: Math.max(0, subtotal - bundleDiscount),
+        fullSets,
+        duoSets,
+        watchCount: watches.length,
+        braceletCount: bracelets.length,
+        necklaceCount: necklaces.length
+      };
+    }
+
+    function renderSetBuilder() {
+      const box = document.getElementById("setBuilderBox");
+      if (!box) return;
+      const show = currentCat === "Sets";
+      box.classList.toggle("open", show);
+      if (!show || !products.length) return;
+
+      const watchList = products.filter(p => isWatchCat(p.cat) && Number(p.stock || 0) > 0);
+      const braceletList = products.filter(p => p.cat === "Bracelets" && Number(p.stock || 0) > 0);
+      const necklaceList = products.filter(p => p.cat === "Necklaces" && Number(p.stock || 0) > 0);
+
+      if (!setSelWatch || !watchList.some(p => p.sku === setSelWatch)) setSelWatch = watchList[0]?.sku || null;
+      if (!setSelBracelet || !braceletList.some(p => p.sku === setSelBracelet)) setSelBracelet = braceletList[0]?.sku || null;
+      if (setSelNecklace && !necklaceList.some(p => p.sku === setSelNecklace)) setSelNecklace = null;
+
+      const w = watchList.find(p => p.sku === setSelWatch);
+      const b = braceletList.find(p => p.sku === setSelBracelet);
+      const n = necklaceList.find(p => p.sku === setSelNecklace);
+
+      const rawPrice = (w ? Number(w.price || 0) : 0) + (b ? Number(b.price || 0) : 0) + (n ? Number(n.price || 0) : 0);
+      const offerPrice = (w && b) ? (n ? Math.min(rawPrice, 15000) : Math.min(rawPrice, 12000)) : rawPrice;
+      const savings = Math.max(0, rawPrice - offerPrice);
+
+      const makeCards = (list, selectedSku, type) => list.map(p => `
+        <div class="sb-item ${selectedSku === p.sku ? "selected" : ""}" onclick="pickSetItem('${type}', '${esc(p.sku)}')">
+          <span class="sb-check">✓</span>
+          <img src="${esc(p.img_url || "")}" alt="${esc(p.name_en)}" loading="lazy" />
+          <div class="sb-item-name">${esc(pName(p))}</div>
+        </div>
+      `).join("");
+
+      box.innerHTML = `
+        <div class="sb-head">
+          <h3>${esc(t("sbTitle"))}</h3>
+          <p>${esc(t("sbSub"))}</p>
+        </div>
+        <div class="sb-step">
+          <div class="sb-step-label"><span>${esc(t("sbStepWatch"))}</span><span class="sb-step-hint">${w ? fmtPrice(w.price) : ""}</span></div>
+          <div class="sb-picker">${makeCards(watchList, setSelWatch, "watch")}</div>
+        </div>
+        <div class="sb-step">
+          <div class="sb-step-label"><span>${esc(t("sbStepBracelet"))}</span><span class="sb-step-hint">${b ? fmtPrice(b.price) : ""}</span></div>
+          <div class="sb-picker">${makeCards(braceletList, setSelBracelet, "bracelet")}</div>
+        </div>
+        <div class="sb-step">
+          <div class="sb-step-label"><span>${esc(t("sbStepNecklace"))}</span><span class="sb-step-hint">${n ? fmtPrice(n.price) : ""}</span></div>
+          <div class="sb-picker">
+            <div class="sb-item skip-card ${!setSelNecklace ? "selected" : ""}" onclick="pickSetItem('necklace', null)">
+              <span class="sb-check">✓</span>
+              <div style="font-size:1.3rem;margin-bottom:4px;">−</div>
+              <div>${esc(t("sbSkipNecklace"))}</div>
+            </div>
+            ${makeCards(necklaceList, setSelNecklace, "necklace")}
+          </div>
+        </div>
+        <div class="sb-bar">
+          <div>
+            <div>
+              ${savings > 0 ? `<span class="sb-price-old">${fmtPrice(rawPrice)}</span>` : ""}
+              <span class="sb-price-new">${fmtPrice(offerPrice)}</span>
+            </div>
+            ${savings > 0 ? `<div class="sb-save-tag">${esc(t("sbSave"))} ${fmtPrice(savings)}!</div>` : ""}
+          </div>
+          <button type="button" class="sb-add-btn" ${(w && b) ? "" : "disabled"} onclick="addBuiltSetToCart()">${esc((w && b) ? t("sbAddSet") : t("sbPickBoth"))}</button>
+        </div>
+      `;
+    }
+
+    function pickSetItem(type, sku) {
+      if (type === "watch") setSelWatch = sku;
+      else if (type === "bracelet") setSelBracelet = sku;
+      else if (type === "necklace") setSelNecklace = sku;
+      renderSetBuilder();
+    }
+
+    function addBuiltSetToCart() {
+      const skus = [setSelWatch, setSelBracelet, setSelNecklace].filter(Boolean);
+      if (skus.length < 2) return;
+      let addedCount = 0;
+      skus.forEach(sku => {
+        const p = products.find(x => x.sku === sku);
+        if (!p) return;
+        const maxStock = Math.max(0, Number(p.stock || 0));
+        const existing = cart.find(x => x.sku === sku);
+        if (existing) {
+          if (existing.qty < maxStock) { existing.qty += 1; addedCount++; }
+        } else if (maxStock > 0) {
+          cart.push({ sku, qty: 1 });
+          addedCount++;
+        }
+      });
+      if (addedCount > 0) {
+        saveCart();
+        updateCartBadge();
+        renderCart();
+        openCart();
+      }
     }
 
     function renderProducts() {
@@ -1703,7 +2039,11 @@
       }
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty-grid">${esc(currentCat === "Saved" ? t("noFavs") : t("noResults"))}</div>`;
+        if (currentCat === "Sets") {
+          grid.innerHTML = "";
+        } else {
+          grid.innerHTML = `<div class="empty-grid">${esc(currentCat === "Saved" ? t("noFavs") : t("noResults"))}</div>`;
+        }
         return;
       }
 
@@ -1878,17 +2218,14 @@
 
     function updateCartBadge() {
       const count = cart.reduce((s, x) => s + Number(x.qty || 1), 0);
-      const subtotal = cart.reduce((s, x) => {
-        const p = products.find(prod => prod.sku === x.sku);
-        return s + (p ? Number(p.price || 0) * Number(x.qty || 1) : 0);
-      }, 0);
+      const bundle = calcBundleOffer(cart);
       document.getElementById("cartCount").textContent = count;
       const bar = document.getElementById("floatCartBar");
       if (bar) {
         bar.classList.toggle("show", count > 0);
         document.getElementById("fcbCount").textContent =
           lang === "en" ? `${count} item${count === 1 ? "" : "s"}` : (lang === "ar" ? `${count} منتج` : `${count} بەرهەم`);
-        document.getElementById("fcbTotal").textContent = fmtPrice(subtotal);
+        document.getElementById("fcbTotal").textContent = fmtPrice(bundle.afterSet);
       }
     }
 
@@ -1935,16 +2272,20 @@
       if (!box) return;
       if (!cart.length) {
         box.innerHTML = `<p style="color:var(--muted);padding:12px 0;text-align:center;">${esc(t("emptyCart"))}</p>`;
+        const tipEl = document.getElementById("cartSetTip");
+        if (tipEl) tipEl.style.display = "none";
+        const setRow = document.getElementById("setDiscountRow");
+        if (setRow) setRow.style.display = "none";
+        const dRow = document.getElementById("discountRow");
+        if (dRow) dRow.style.display = "none";
         document.getElementById("subtotalVal").textContent = fmtPrice(0);
         document.getElementById("deliveryVal").textContent = fmtPrice(0);
         if (totalEl) totalEl.textContent = fmtPrice(0);
         return;
       }
-      let subtotal = 0;
       box.innerHTML = cart.map(item => {
         const p = products.find(x => x.sku === item.sku);
         if (!p) return "";
-        subtotal += Number(p.price || 0) * Number(item.qty || 1);
         return `
           <div class="cart-item">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
@@ -1962,27 +2303,65 @@
           </div>
         `;
       }).join("");
+
+      const bundle = calcBundleOffer(cart);
+      const { subtotal, bundleDiscount, afterSet, fullSets, duoSets, watchCount, braceletCount, necklaceCount } = bundle;
+
+      // Smart Set Offer banner inside Cart
+      const tipEl = document.getElementById("cartSetTip");
+      if (tipEl) {
+        let tipText = "";
+        let isApplied = false;
+        if (fullSets > 0 && duoSets === 0 && bundleDiscount > 0) {
+          tipText = `✓ ${t("sbFullApplied")} ${fmtPrice(bundleDiscount)}!`;
+          isApplied = true;
+        } else if (duoSets > 0) {
+          tipText = `✓ ${t("sbDuoApplied")}`;
+          isApplied = true;
+        } else if (watchCount > 0 && braceletCount === 0 && necklaceCount > 0) {
+          tipText = `🎁 ${t("sbTipAddBraceletForFull")}`;
+        } else if (watchCount === 0 && braceletCount > 0 && necklaceCount > 0) {
+          tipText = `🎁 ${t("sbTipAddWatchForFull")}`;
+        } else if (watchCount > 0 && braceletCount === 0) {
+          tipText = `🎁 ${t("sbTipAddBraceletForDuo")}`;
+        } else if (watchCount === 0 && braceletCount > 0) {
+          tipText = `🎁 ${t("sbTipAddWatchForDuo")}`;
+        } else if (watchCount === 0 && braceletCount === 0 && necklaceCount > 0) {
+          tipText = `🎁 ${t("sbTipAddWatchAndBracelet")}`;
+        }
+        tipEl.style.display = tipText ? "block" : "none";
+        tipEl.classList.toggle("applied", isApplied);
+        tipEl.textContent = tipText;
+      }
+
+      const setRow = document.getElementById("setDiscountRow");
+      const setVal = document.getElementById("setDiscountVal");
+      if (setRow && setVal) {
+        setRow.style.display = bundleDiscount > 0 ? "flex" : "none";
+        setVal.textContent = `−${fmtPrice(bundleDiscount)}`;
+      }
+
       const delivery = getDeliveryFee();
-      let discount = 0;
+      let promoDiscount = 0;
       const discRow = document.getElementById("discountRow");
       const discVal = document.getElementById("discountVal");
       if (appliedPromo && appliedPromo.valid) {
-        if (subtotal < Number(appliedPromo.min_order || 0)) {
+        if (afterSet < Number(appliedPromo.min_order || 0)) {
           appliedPromo = null;
           document.getElementById("promoStatus").textContent = "";
         } else {
-          discount = appliedPromo.discount_type === "percent"
-            ? Math.floor((subtotal * Math.min(Number(appliedPromo.discount_value || 0), 100)) / 100)
-            : Math.min(Number(appliedPromo.discount_value || 0), subtotal);
+          promoDiscount = appliedPromo.discount_type === "percent"
+            ? Math.floor((afterSet * Math.min(Number(appliedPromo.discount_value || 0), 100)) / 100)
+            : Math.min(Number(appliedPromo.discount_value || 0), afterSet);
         }
       }
       if (discRow && discVal) {
-        discRow.style.display = discount > 0 ? "flex" : "none";
-        discVal.textContent = `−${fmtPrice(discount)}`;
+        discRow.style.display = promoDiscount > 0 ? "flex" : "none";
+        discVal.textContent = `−${fmtPrice(promoDiscount)}`;
       }
       document.getElementById("subtotalVal").textContent = fmtPrice(subtotal);
       document.getElementById("deliveryVal").textContent = fmtPrice(delivery);
-      if (totalEl) totalEl.textContent = fmtPrice(Math.max(0, subtotal + delivery - discount));
+      if (totalEl) totalEl.textContent = fmtPrice(Math.max(0, afterSet + delivery - promoDiscount));
     }
 
     async function applyPromoCode() {
@@ -1996,15 +2375,12 @@
         renderCart();
         return;
       }
-      const subtotal = cart.reduce((s, item) => {
-        const p = products.find(x => x.sku === item.sku);
-        return s + (p ? Number(p.price || 0) * Number(item.qty || 1) : 0);
-      }, 0);
+      const { afterSet } = calcBundleOffer(cart);
       btn.disabled = true;
       try {
         const { data, error } = await sb.rpc("check_promo_code", {
           p_code: code,
-          p_subtotal: subtotal
+          p_subtotal: afterSet
         });
         if (error) throw error;
         if (data && data.valid) {
